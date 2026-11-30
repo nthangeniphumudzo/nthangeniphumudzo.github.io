@@ -23,7 +23,6 @@ export default function Home() {
       <main>
         {/* Hero: the headline, then a real lesson running in the phone */}
         <section className="relative overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] bg-gradient-to-b from-[var(--accent-soft)] to-transparent" />
           <div className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pt-20">
             <div className="max-w-3xl">
               <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{HERO.headline}</h1>
