@@ -32,9 +32,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="/#get-the-app" className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white hover:opacity-90">
-            Get the app
-          </a>
           <details className="group relative md:hidden">
             <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--border)]" aria-label="Open menu">
               <span className="block h-0.5 w-5 bg-[var(--text)] shadow-[0_6px_0_var(--text),0_-6px_0_var(--text)]" />

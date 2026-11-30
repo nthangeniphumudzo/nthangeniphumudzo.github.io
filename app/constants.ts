@@ -11,3 +11,8 @@ export const LAST_UPDATED = "14 November 2026";
 
 export const APP_STORE_URL = "";
 export const PLAY_STORE_URL = "";
+
+/* Where the waiting-list form sends sign-ups: QWILO's API (qwilo-api, POST /api/waitlist).
+   Set VITE_API_URL at build time to point the site at another API, e.g. a local one for testing. */
+export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "https://api.qwilo.co.za/api";
+export const WAITLIST_ENDPOINT = `${API_URL}/waitlist`;

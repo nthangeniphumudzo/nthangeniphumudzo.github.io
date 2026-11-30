@@ -38,6 +38,11 @@ export default function Privacy() {
         </ul>
       </section>
 
+      <section id="waiting-list">
+        <h2>The waiting list</h2>
+        <p>If you join the waiting list on this website, we keep your name and email address, encrypted, only to email you when Qwilo launches. We do not use them for anything else or share them. Ask us at any time and we will remove them. Learners under 18 should ask a parent or guardian to sign up for them.</p>
+      </section>
+
       <section>
         <h2>Why we use it</h2>
         <p>To run your learning roadmap and quizzes, keep your progress in sync across devices, run moderated communities, keep learners safe, and fix problems. We do not sell personal information and do not use it for advertising.</p>

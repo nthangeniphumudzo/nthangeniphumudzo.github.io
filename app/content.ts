@@ -6,14 +6,39 @@
    Accuracy rule: only describe what the app does or is being built to do. Voice narration
    is not live yet, so the copy says "subtitles" and never promises a narrator. The AI tutor
    needs a connection. Subjects and grades follow the curriculum drafts (Grades 10–12,
-   Mathematics, Physical Sciences and Life Sciences); confirm before launch. */
+   Mathematics, Physical Sciences, Life Sciences and Geography); confirm before launch. */
 
 export const HERO = {
-  eyebrow: "A study app for high-performing learners",
-  headline: "QWILO is a study companion for your school subjects.",
-  sub: "Short animated lessons, quizzes and an AI tutor, all following the CAPS curriculum.",
-  primaryCta: "Get the app",
-  secondaryCta: "See how it works",
+  headline: "Watch your lesson come to life with illustrations.",
+  sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
+  primaryCta: "Join the waiting list",
+  secondaryCta: "Try a lesson",
+};
+
+/* What one lesson is made of, as the demo phone shows it. */
+export const LESSON_PARTS = {
+  title: "What a QWILO lesson is made of",
+  intro: "Every topic in the term is taught the same way, so a learner always knows where to look.",
+  parts: [
+    {
+      title: "Five short scenes",
+      body: "A topic is split into five scenes, each one idea. A scene's diagram builds up in small steps: parts appear, arrows move and labels arrive in order.",
+    },
+    {
+      title: "Narration under the drawing",
+      body: "Each scene has a few sentences underneath that say what the drawing shows. Go back a scene to watch it again, at your own pace.",
+    },
+    {
+      title: "Ask Qwilo and a quiz",
+      body: "Stuck on a scene? Ask Qwilo explains it again, from another angle. A five-question quiz then checks what you understood.",
+    },
+  ],
+};
+
+/* The waiting list at the foot of the home page. */
+export const WAITLIST = {
+  title: "Join the waiting list",
+  intro: "QWILO is coming to iPhone, Android and the web. Leave your name and email and we'll tell you when it's ready to download.",
 };
 
 /* The AI tutor, described as it works. */
@@ -100,7 +125,8 @@ export const SCREENS = [
     id: "lesson",
     label: "Lesson player",
     caption: "A lesson with subtitles. Pause, replay or ask the tutor.",
-    src: "/screens/lesson.png",
+    // Left out: this screenshot is the old player. The home page now shows the current one live.
+    src: undefined,
   },
   {
     id: "quiz",
@@ -120,9 +146,9 @@ export const CURRICULUM = {
   intro:
     "QWILO follows the Department of Basic Education's CAPS curriculum and the annual teaching plan for each grade. Content is loaded by the QWILO team, and each topic appears in the term it is taught.",
   grades: [
-    { grade: "Grade 10", subjects: ["Mathematics", "Physical Sciences", "Life Sciences"] },
-    { grade: "Grade 11", subjects: ["Mathematics", "Physical Sciences", "Life Sciences"] },
-    { grade: "Grade 12", subjects: ["Mathematics", "Physical Sciences", "Life Sciences"] },
+    { grade: "Grade 10", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
+    { grade: "Grade 11", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
+    { grade: "Grade 12", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
   ],
   example: {
     title: "Example: Grade 10 Physical Sciences, Waves",
@@ -157,7 +183,7 @@ export const FAQS = [
   },
   {
     q: "Which grades and subjects does it cover?",
-    a: "Grades 10 to 12 Mathematics, Physical Sciences and Life Sciences, following CAPS. More subjects and grades are added as the content is ready.",
+    a: "Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, following CAPS. More subjects and grades are added as the content is ready.",
   },
   {
     q: "Can I study without data?",
