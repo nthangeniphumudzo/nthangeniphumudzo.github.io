@@ -11,8 +11,6 @@
 export const HERO = {
   headline: "Watch your lesson come to life with illustrations.",
   sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
-  primaryCta: "Join the waiting list",
-  secondaryCta: "Try a lesson",
 };
 
 /* What one lesson is made of, as the demo phone shows it. */

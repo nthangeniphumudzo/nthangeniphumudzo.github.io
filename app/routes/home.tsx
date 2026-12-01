@@ -27,17 +27,9 @@ export default function Home() {
             <div className="max-w-3xl">
               <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{HERO.headline}</h1>
               <p className="mt-6 max-w-2xl text-lg text-[var(--text-muted)]">{HERO.sub}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#waitlist" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
-                  {HERO.primaryCta}
-                </a>
-                <a href="#try" className="inline-flex min-h-12 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-7 font-semibold hover:border-ink">
-                  {HERO.secondaryCta}
-                </a>
-              </div>
             </div>
 
-            <div id="try" className="mt-14 scroll-mt-24">
+            <div id="try" className="mt-10 scroll-mt-24 lg:mt-14">
               <h2 className="sr-only">Try a lesson</h2>
               <LessonDemo />
             </div>
