@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import { APP_NAME, SITE_URL, TAGLINE } from "./constants";
+import SplashScreen from "./components/SplashScreen";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -59,8 +60,15 @@ const jsonLd = {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA">
+    <html lang="en-ZA" suppressHydrationWarning>
       <head>
+        {/* The gear splash shows once per visit: after the first page, mark it seen so it stays hidden. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('qwilo-splash')){document.documentElement.setAttribute('data-splash-seen','')}else{sessionStorage.setItem('qwilo-splash','1')}}catch(e){}",
+          }}
+        />
+        <link rel="preload" as="image" href="/splash/head-static.png" />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#111111" />
@@ -70,6 +78,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+        <SplashScreen />
         {children}
         <ScrollRestoration />
         <Scripts />

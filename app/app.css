@@ -58,3 +58,34 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
+
+/* The launch splash (components/SplashScreen.tsx): the logo's gears turn for a moment, then the page shows.
+   Fades out by itself after 2.2 s, the app's hold time. Hidden after the first page of a visit, and for
+   visitors who ask to limit motion (the rule above would stop the fade, so it must not show at all). */
+.qwilo-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  animation: qwilo-splash-out 0.35s ease 2.2s forwards;
+}
+.qwilo-gear {
+  position: absolute;
+  max-width: none;
+  animation-name: qwilo-gear-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes qwilo-gear-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes qwilo-splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+html[data-splash-seen] .qwilo-splash { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .qwilo-splash { display: none; }
+}
