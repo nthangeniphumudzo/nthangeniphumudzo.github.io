@@ -13,6 +13,55 @@ export const HERO = {
   sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
 };
 
+/* The home page's sections, one feature each (routes/home.tsx). Plain and accurate: describe what the app does. */
+export const HOME = {
+  hero: {
+    title: "Watch your lesson come to life.",
+    body: "Animated CAPS lessons for Grades 10 to 12, in Mathematics, Physical Sciences, Life Sciences and Geography. On your phone and tablet.",
+  },
+  lessons: {
+    eyebrow: "Lessons",
+    title: "Five scenes. One idea at a time.",
+    body: "Each topic is five short scenes. The diagram builds itself on screen, and a few sentences underneath say what you are looking at. Try three real lessons from the app.",
+  },
+  ask: {
+    eyebrow: "Ask Qwilo",
+    title: "Stuck? Ask about the slide you are on.",
+    body: "Ask Qwilo knows your grade, your subject and the scene on screen. It explains in plain words, with a diagram when one helps, and you can ask again until it makes sense.",
+    note: "Ask Qwilo is part of Qwilo Plus.",
+  },
+  notes: {
+    eyebrow: "Notes",
+    title: "Your notes, right where you learnt it.",
+    body: "Write a note on any slide, in your own words. It stays on that slide, and every note on a topic waits for you on its page.",
+  },
+  quiz: {
+    eyebrow: "Quizzes",
+    title: "Find out what you really know.",
+    body: "Every topic has a quiz. Choose an answer and you see at once whether it is right, with the working that gets there.",
+  },
+  planner: {
+    eyebrow: "Planner",
+    title: "Your study week, planned.",
+    body: "Add study sessions, tests and exams. Upcoming shows what is next, and times that have already passed are greyed out, so every plan is still to come.",
+  },
+  papers: {
+    eyebrow: "Exams",
+    title: "Past papers and memos, in one place.",
+    body: "Question papers and memoranda by year and term, for your grade and subject. Open a paper in the app, then jump straight to its memo to check your answers.",
+  },
+  offline: {
+    eyebrow: "Offline",
+    title: "Study without data.",
+    body: "Download a term over Wi-Fi. Its lessons, quizzes and your progress then work offline, and everything syncs when you are back online.",
+  },
+  community: {
+    eyebrow: "Community",
+    title: "Learn together, safely.",
+    body: "Each grade and subject has its own moderated community. There are no private messages and no strangers to find, and anything can be reported.",
+  },
+};
+
 /* What one lesson is made of, as the demo phone shows it. */
 export const LESSON_PARTS = {
   title: "What a QWILO lesson is made of",

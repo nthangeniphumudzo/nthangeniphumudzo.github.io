@@ -1,157 +1,180 @@
 import type { Route } from "./+types/home";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import ScreenGallery from "../components/ScreenGallery";
 import LessonDemo from "../components/LessonDemo";
+import NotesShowcase from "../components/NotesShowcase";
+import PhoneShot from "../components/PhoneShot";
+import Reveal from "../components/Reveal";
 import WaitlistForm from "../components/WaitlistForm";
 import { pageMeta } from "../lib/seo";
-import { FAQS, FEATURES, HERO, HOW_IT_WORKS, LESSON_PARTS, TUTOR, WAITLIST } from "../content";
+import { HOME, WAITLIST } from "../content";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Understand your school subjects",
     description:
-      "QWILO, a tutor in your pocket. Animated lessons, quizzes and an AI tutor help high school learners understand their school subjects, in Mathematics, Physical Sciences, Life Sciences and Geography, following the CAPS curriculum. Try real lessons from the app and join the waiting list.",
+      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Try real lessons from the app and join the waiting list.",
     path: "/",
   });
 }
 
+/*
+ * The home page, one idea at a time: each section is a single feature with a short headline, one line under it and
+ * the product shown large. The screenshots are real ones from the app (public/screens/app); the lessons and the notes
+ * walkthrough are drawn live. Copy lives in content.ts (HOME).
+ */
+
+/** A section's heading block: a small teal label, a large headline and one or two lines under it. */
+function Heading({ eyebrow, title, body, align = "center", dark = false }: { eyebrow: string; title: string; body: string; align?: "center" | "left"; dark?: boolean }) {
+  const centred = align === "center";
+  return (
+    <Reveal className={centred ? "mx-auto max-w-3xl text-center" : "max-w-xl"}>
+      <p className={`text-sm font-semibold sm:text-base ${dark ? "text-teal-on-dark" : "text-[var(--accent)]"}`}>{eyebrow}</p>
+      <h2 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
+      <p className={`mt-5 text-lg sm:text-xl ${centred ? "mx-auto max-w-2xl" : ""} ${dark ? "text-white/70" : "text-[var(--text-muted)]"}`}>{body}</p>
+    </Reveal>
+  );
+}
+
 export default function Home() {
+  const h = HOME;
   return (
     <>
       <Navbar />
       <main>
-        {/* Hero: the headline, then a real lesson running in the phone */}
-        <section className="relative overflow-hidden">
-          <div className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pt-20">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{HERO.headline}</h1>
-              <p className="mt-6 max-w-2xl text-lg text-[var(--text-muted)]">{HERO.sub}</p>
+        {/* Hero: the headline, then the app on a tablet with the phone in front of it */}
+        <section className="overflow-hidden pb-16 pt-16 sm:pt-24">
+          <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <p className="font-heading text-base font-medium tracking-[0.3em] text-[var(--text-muted)] sm:text-lg">QWILO</p>
+            <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              <a href="#waitlist" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
+                Join the waiting list
+              </a>
+              <a href="#lessons" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
+                Try a lesson ›
+              </a>
             </div>
 
-            <div id="try" className="mt-10 scroll-mt-24 lg:mt-14">
-              <h2 className="sr-only">Try a lesson</h2>
-              <LessonDemo />
-            </div>
-          </div>
-        </section>
-
-        {/* What a lesson is made of */}
-        <section className="border-t border-[var(--border)] bg-[var(--surface)] py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">{LESSON_PARTS.title}</h2>
-            <p className="mt-4 max-w-2xl text-[var(--text-muted)]">{LESSON_PARTS.intro}</p>
-            <ul className="mt-12 grid gap-5 md:grid-cols-3">
-              {LESSON_PARTS.parts.map((p, i) => (
-                <li key={p.title} className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-heading font-bold text-white">{i + 1}</span>
-                  <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-                  <p className="mt-2 text-sm text-[var(--text-muted)]">{p.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* The AI tutor */}
-        <section className="py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-2">
-              <div>
-                <h2 className="text-3xl font-bold sm:text-4xl">{TUTOR.title}</h2>
-                <p className="mt-4 max-w-md text-lg text-white/75">{TUTOR.intro}</p>
-                <ol className="mt-8 space-y-5">
-                  {TUTOR.steps.map((s, i) => (
-                    <li key={s.title} className="flex gap-4">
-                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-teal-on-dark font-heading text-sm font-bold text-ink">{i + 1}</span>
-                      <div>
-                        <h3 className="font-bold">{s.title}</h3>
-                        <p className="mt-1 text-sm text-white/70">{s.body}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+            <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
+              <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5">
+                <img
+                  src="/screens/app/tablet10-heart.jpg"
+                  alt="The QWILO lesson on the structure of the heart, on a tablet: a labelled diagram above, the narration below"
+                  width={1600}
+                  height={1000}
+                  className="block h-auto w-full rounded-[1.5rem]"
+                />
               </div>
-              <img
-                src="/screens/tutor.png"
-                alt="The AI tutor answering a question about amplitude, with a short animation of a transverse wave"
-                loading="lazy"
-                className="mx-auto max-h-[36rem] w-auto rounded-3xl"
-              />
+              <div className="absolute -bottom-10 right-2 w-[28%] max-w-[15rem] sm:-bottom-14 sm:right-6">
+                <PhoneShot src="/screens/app/parabola.jpg" alt="A QWILO Mathematics lesson on a phone: sketching a parabola" className="!max-w-none" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="border-t border-[var(--border)] bg-[var(--surface)] py-20">
+        {/* Lessons: the live demo, three subjects */}
+        <section id="lessons" className="scroll-mt-16 bg-[var(--surface)] py-24 sm:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">How learning with QWILO works</h2>
-            {/* The syllabus spine: steps run down one line, the way a term roadmap does in the app. */}
-            <ol className="mt-12 max-w-3xl">
-              {HOW_IT_WORKS.map((s, i) => {
-                const last = i === HOW_IT_WORKS.length - 1;
-                return (
-                  <li key={s.step} className="relative flex gap-6 pb-12 last:pb-0">
-                    {last ? null : <span aria-hidden="true" className="absolute left-5 top-10 bottom-0 w-0.5 bg-[var(--accent)]" />}
-                    <span className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full bg-ink font-heading font-bold text-white">{s.step}</span>
-                    <div className="pt-1">
-                      <h3 className="text-xl font-bold">{s.title}</h3>
-                      <p className="mt-2 text-[var(--text-muted)]">{s.body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+            <Heading eyebrow={h.lessons.eyebrow} title={h.lessons.title} body={h.lessons.body} />
+            <Reveal className="mt-16">
+              <LessonDemo />
+            </Reveal>
           </div>
         </section>
 
-        {/* Screens */}
-        <section className="py-20">
+        {/* Ask Qwilo */}
+        <section className="bg-ink py-24 text-white sm:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div>
+              <Heading eyebrow={h.ask.eyebrow} title={h.ask.title} body={h.ask.body} align="left" dark />
+              <Reveal>
+                <p className="mt-6 text-sm text-white/50">{h.ask.note}</p>
+              </Reveal>
+            </div>
+            <Reveal>
+              <PhoneShot src="/screens/app/ask.jpg" alt="Ask Qwilo answering why the left ventricle has a thicker wall, with a labelled diagram of the double circulation" />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Notes */}
+        <section className="py-24 sm:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Around the lesson</h2>
-            <p className="mt-4 max-w-2xl text-[var(--text-muted)]">The term roadmap, topic quizzes and exam preparation.</p>
-            <div className="mt-12">
-              <ScreenGallery />
+            <Heading eyebrow={h.notes.eyebrow} title={h.notes.title} body={h.notes.body} />
+            <Reveal className="mt-16">
+              <NotesShowcase />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Quizzes */}
+        <section className="bg-[var(--surface)] py-24 sm:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <Reveal className="order-2 lg:order-1">
+              <PhoneShot src="/screens/app/quiz.jpg" alt="A topic quiz: the wrong choice marked, the right answer ticked and the working shown" />
+            </Reveal>
+            <div className="order-1 lg:order-2">
+              <Heading eyebrow={h.quiz.eyebrow} title={h.quiz.title} body={h.quiz.body} align="left" />
             </div>
           </div>
         </section>
 
-        {/* Features */}
-        <section className="border-t border-[var(--border)] py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Everything your term needs, in one place</h2>
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(f => (
-                <li key={f.title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <h3 className="text-lg font-bold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-[var(--text-muted)]">{f.body}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-10">
-              <a href="/features" className="font-semibold text-[var(--accent)] underline">See all features</a>
-            </p>
+        {/* Planner */}
+        <section className="py-24 sm:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <Heading eyebrow={h.planner.eyebrow} title={h.planner.title} body={h.planner.body} align="left" />
+            <Reveal>
+              <PhoneShot src="/screens/app/planner.jpg" alt="The planner: three upcoming plans and the month's calendar, with today and planned days marked" width={1080} height={2341} />
+            </Reveal>
           </div>
         </section>
 
-        {/* FAQ preview */}
-        <section className="py-20">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold sm:text-4xl">Questions parents and learners ask, answered</h2>
-            <div className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-              {FAQS.slice(0, 4).map(f => (
-                <details key={f.q} className="group py-5">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                    {f.q}
-                    <span aria-hidden="true" className="text-xl text-[var(--text-muted)] group-open:rotate-45 transition-transform">+</span>
-                  </summary>
-                  <p className="mt-3 text-[var(--text-muted)]">{f.a}</p>
-                </details>
-              ))}
+        {/* Past papers */}
+        <section className="bg-[var(--surface)] py-24 sm:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            {/* The question paper open in the app, with its memorandum one tap away behind it. */}
+            <Reveal className="order-2 lg:order-1">
+              <div className="mx-auto flex max-w-[30rem] items-start">
+                <div className="relative z-10 w-[58%]">
+                  <PhoneShot
+                    src="/screens/app/paper-questions.jpg"
+                    alt="A Grade 10 Mathematics question paper open in QWILO, with a Go to memorandum button"
+                    width={1080}
+                    height={2341}
+                    className="!max-w-none"
+                  />
+                </div>
+                <div className="-ml-[16%] mt-[22%] w-[58%]">
+                  <PhoneShot
+                    src="/screens/app/paper-memo.jpg"
+                    alt="The memorandum for the same paper, with the marks for each step and a Go to questions button"
+                    width={1080}
+                    height={2341}
+                    className="!max-w-none"
+                  />
+                </div>
+              </div>
+            </Reveal>
+            <div className="order-1 lg:order-2">
+              <Heading eyebrow={h.papers.eyebrow} title={h.papers.title} body={h.papers.body} align="left" />
             </div>
-            <p className="mt-8">
-              <a href="/faq" className="font-semibold text-[var(--accent)] underline">All questions</a>
-            </p>
+          </div>
+        </section>
+
+        {/* Offline and community: two tiles side by side */}
+        <section className="py-24 sm:py-32">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+            {[h.offline, h.community].map((tile, i) => (
+              <Reveal key={tile.title} delay={i * 120}>
+                <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] p-10 sm:p-12">
+                  <p className="text-sm font-semibold text-[var(--accent)]">{tile.eyebrow}</p>
+                  <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{tile.title}</h2>
+                  <p className="mt-4 text-lg text-[var(--text-muted)]">{tile.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
@@ -159,13 +182,18 @@ export default function Home() {
         <section id="waitlist" className="scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8">
           {/* The old "Get the app" link still lands here. */}
           <span id="get-the-app" className="block scroll-mt-24" aria-hidden="true" />
-          <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16">
-            <h2 className="text-3xl font-bold sm:text-4xl">{WAITLIST.title}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-white/75">{WAITLIST.intro}</p>
-            <div className="mt-10">
-              <WaitlistForm />
+          <Reveal>
+            <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{WAITLIST.title}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{WAITLIST.intro}</p>
+              <div className="mt-10">
+                <WaitlistForm />
+              </div>
             </div>
-          </div>
+          </Reveal>
+          <p className="mt-10 text-center">
+            <a href="/faq" className="font-semibold text-[var(--accent)] hover:underline">Questions parents and learners ask ›</a>
+          </p>
         </section>
       </main>
       <Footer />

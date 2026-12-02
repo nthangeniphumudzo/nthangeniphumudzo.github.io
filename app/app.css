@@ -89,3 +89,11 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .qwilo-splash { display: none; }
 }
+
+/* Home page sections fade up as they arrive (components/Reveal.tsx). Only blocks that start below the fold wait;
+   with reduced motion nothing moves. */
+.qwilo-reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.qwilo-reveal-wait { opacity: 0; transform: translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .qwilo-reveal-wait { opacity: 1; transform: none; }
+}
