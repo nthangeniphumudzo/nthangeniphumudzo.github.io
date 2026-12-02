@@ -40,7 +40,7 @@ export default function Privacy() {
 
       <section id="waiting-list">
         <h2>The waiting list</h2>
-        <p>If you join the waiting list on this website, we keep your name and email address, encrypted, only to email you when Qwilo launches. We do not use them for anything else or share them. Ask us at any time and we will remove them. Learners under 18 should ask a parent or guardian to sign up for them.</p>
+        <p>If you join the waiting list on this website, we keep your name and email address, encrypted, only to email you when Qwilo is on the App Store. We do not use them for anything else or share them. Ask us at any time and we will remove them. Learners under 18 should ask a parent or guardian to sign up for them.</p>
       </section>
 
       <section>

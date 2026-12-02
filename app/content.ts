@@ -84,8 +84,10 @@ export const LESSON_PARTS = {
 
 /* The waiting list at the foot of the home page. */
 export const WAITLIST = {
-  title: "Join the waiting list",
-  intro: "QWILO is coming to iPhone, Android and the web. Leave your name and email and we'll tell you when it's ready to download.",
+  title: "Get the app",
+  intro: "QWILO is on Google Play now. The iPhone and iPad app is coming soon.",
+  iosTitle: "On iPhone or iPad?",
+  iosIntro: "Join the waiting list and we'll email you when QWILO is on the App Store.",
 };
 
 /* The AI tutor, described as it works. */

@@ -73,7 +73,7 @@ export default function WaitlistForm() {
       <label className="mt-4 flex items-start gap-3 text-sm text-white/80">
         <input name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 flex-none accent-teal-on-dark" />
         <span>
-          Email me when QWILO launches. I can ask to be removed at any time. See the{" "}
+          Email me when QWILO is on the App Store. I can ask to be removed at any time. See the{" "}
           <a href="/privacy#waiting-list" className="font-semibold text-white underline">privacy policy</a>.
         </span>
       </label>

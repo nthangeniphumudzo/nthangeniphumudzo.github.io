@@ -10,7 +10,7 @@ export const TAGLINE = "Getting smarter by day.";
 export const LAST_UPDATED = "14 November 2026";
 
 export const APP_STORE_URL = "";
-export const PLAY_STORE_URL = "";
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phcreations.qwilo";
 
 /* Where the waiting-list form sends sign-ups: QWILO's API (qwilo-api, POST /api/waitlist).
    Set VITE_API_URL at build time to point the site at another API, e.g. a local one for testing. */

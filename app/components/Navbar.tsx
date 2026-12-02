@@ -16,7 +16,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-[0.2em]">
           <Logo className="h-8 w-8 text-[var(--text)]" />
-          {/* On narrow phones the head logo stands alone, so the waiting-list button has room. */}
+          {/* On narrow phones the head logo stands alone, so the "Get the app" button has room. */}
           <span className="max-[399px]:sr-only">{APP_NAME.toUpperCase()}</span>
         </a>
 
@@ -33,9 +33,9 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* The one call to action: it takes the visitor to the waiting-list form at the foot of the home page. */}
-          <a href="/#waitlist" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 sm:px-5">
-            Join the waiting list
+          {/* The one call to action: it takes the visitor to "Get the app" at the foot of the home page (Google Play, and the iPhone waiting list). */}
+          <a href="/#get-the-app" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 sm:px-5">
+            Get the app
           </a>
           <details className="group relative md:hidden">
             <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--border)]" aria-label="Open menu">

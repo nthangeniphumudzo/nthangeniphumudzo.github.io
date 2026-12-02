@@ -54,7 +54,7 @@ export default function Features() {
 
         <div className="mt-24 rounded-3xl bg-ink p-10 text-center text-white">
           <p className="text-2xl font-bold">Ready to try it?</p>
-          <a href="/#waitlist" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink">Join the waiting list</a>
+          <a href="/#get-the-app" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink">Get the app</a>
         </div>
       </main>
       <Footer />

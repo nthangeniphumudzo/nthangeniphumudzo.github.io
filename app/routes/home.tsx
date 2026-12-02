@@ -6,6 +6,7 @@ import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
 import Reveal from "../components/Reveal";
 import WaitlistForm from "../components/WaitlistForm";
+import { PLAY_STORE_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
 import { HOME, WAITLIST } from "../content";
 
@@ -13,7 +14,7 @@ export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Understand your school subjects",
     description:
-      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Try real lessons from the app and join the waiting list.",
+      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Get it on Google Play; the iPhone app is coming soon.",
     path: "/",
   });
 }
@@ -49,8 +50,8 @@ export default function Home() {
             <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <a href="#waitlist" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
-                Join the waiting list
+              <a href="#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
+                Get the app
               </a>
               <a href="#lessons" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
                 Try a lesson ›
@@ -178,16 +179,28 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Waiting list */}
-        <section id="waitlist" className="scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8">
-          {/* The old "Get the app" link still lands here. */}
-          <span id="get-the-app" className="block scroll-mt-24" aria-hidden="true" />
+        {/* Get the app: Google Play now, and the waiting list for iPhone and iPad */}
+        <section id="get-the-app" className="scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8">
+          {/* Older links to the waiting list still land here. */}
+          <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>
             <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
               <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{WAITLIST.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{WAITLIST.intro}</p>
-              <div className="mt-10">
-                <WaitlistForm />
+              <a
+                href={PLAY_STORE_URL}
+                rel="noopener"
+                className="mt-10 inline-block transition-opacity hover:opacity-85"
+              >
+                <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
+              </a>
+
+              <div className="mx-auto mt-16 max-w-xl border-t border-white/15 pt-14">
+                <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{WAITLIST.iosTitle}</h3>
+                <p className="mx-auto mt-3 max-w-md text-white/75">{WAITLIST.iosIntro}</p>
+                <div className="mt-8">
+                  <WaitlistForm />
+                </div>
               </div>
             </div>
           </Reveal>
