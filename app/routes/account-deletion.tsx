@@ -1,7 +1,7 @@
 import type { Route } from "./+types/account-deletion";
 import PageShell from "../components/PageShell";
 import { pageMeta } from "../lib/seo";
-import { LAST_UPDATED, SUPPORT_EMAIL } from "../constants";
+import { POLICIES_UPDATED, SUPPORT_EMAIL } from "../constants";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -16,13 +16,13 @@ export default function AccountDeletion() {
     <PageShell
       title="Delete your Qwilo account"
       intro="You can delete your account from inside the app, or ask us to do it by email if you can no longer open the app."
-      updated={LAST_UPDATED}
+      updated={POLICIES_UPDATED}
     >
       <section>
         <h2>In the app</h2>
         <ol className="list-decimal space-y-2 pl-5">
-          <li>Open the <strong>Me</strong> tab and choose <strong>Settings</strong>.</li>
-          <li>Tap <strong>Delete account</strong> and confirm.</li>
+          <li>Open the <strong>Me</strong> tab and scroll to the bottom.</li>
+          <li>Tap <strong>Delete account</strong>, then confirm with <strong>Delete account</strong>.</li>
         </ol>
       </section>
       <section>
@@ -32,18 +32,22 @@ export default function AccountDeletion() {
         </p>
       </section>
       <section>
-        <h2>What is deleted</h2>
+        <h2>What happens</h2>
         <ul>
-          <li>Your sign-in link to Qwilo, your progress, quiz answers, bookmarks and reactions.</li>
-          <li>Your display name and avatar.</li>
+          <li>Straight away, we delete your sign-in links to Google and Apple, your notes on lesson slides and your notifications, and sign you out. Your display name is replaced with "Deleted learner".</li>
+          <li>Your other learning records, such as quiz answers and progress, are kept without anything that can identify you, so our learning statistics stay accurate. They can no longer be linked to you.</li>
+          <li>Comments you posted in a community stay, shown as written by "Deleted learner". Reports and moderation records are kept for as long as we need them to keep learners safe or the law requires.</li>
+          <li>Backups are kept for a limited time for recovery, and are then overwritten.</li>
         </ul>
         <p>
-          Posts and comments you wrote may remain, shown as posted by a deleted learner, where they are needed for the community record. Moderation records are kept for as long as the law requires. See the <a className="font-medium text-[var(--accent)] underline" href="/privacy">privacy policy</a> for details.
+          If you sign in again with the same Google or Apple account later, you start with a new, empty account.
         </p>
       </section>
       <section>
-        <h2>Timing</h2>
-        <p>Deletion takes effect straight away in the app. Backups are cleared within the retention period stated in the privacy policy.</p>
+        <h2>Qwilo Plus</h2>
+        <p>
+          Deleting your account does not cancel a Qwilo Plus subscription bought in the App Store or Google Play. Cancel it first in your App Store or Google Play account settings, under Subscriptions. See the <a className="font-medium text-[var(--accent)] underline" href="/privacy">privacy policy</a> for more about your information.
+        </p>
       </section>
     </PageShell>
   );

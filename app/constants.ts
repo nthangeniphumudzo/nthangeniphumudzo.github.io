@@ -8,6 +8,10 @@ export const SUPPORT_EMAIL = "learn@qwilo.co.za";
 export const APP_NAME = "Qwilo";
 export const TAGLINE = "Getting smarter by day.";
 export const LAST_UPDATED = "14 November 2026";
+/* The date shown on the privacy policy, terms of use and account deletion pages. */
+export const POLICIES_UPDATED = "3 December 2026";
+/* The company that runs Qwilo, as it appears in the policies. */
+export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 
 export const APP_STORE_URL = "";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phcreations.qwilo";

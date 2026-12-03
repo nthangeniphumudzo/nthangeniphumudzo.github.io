@@ -1,76 +1,165 @@
 import type { Route } from "./+types/privacy";
 import PageShell from "../components/PageShell";
 import { pageMeta } from "../lib/seo";
-import { LAST_UPDATED, SUPPORT_EMAIL } from "../constants";
+import { COMPANY_NAME, POLICIES_UPDATED, SUPPORT_EMAIL } from "../constants";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Privacy policy",
-    description: "What Qwilo collects, why, how long we keep it, and your rights under POPIA.",
+    description: "What Qwilo collects, why, who helps us process it, how long we keep it, and your rights under POPIA.",
     path: "/privacy",
   });
 }
+
+const link = "font-medium text-[var(--accent)] underline";
+const Email = () => <a className={link} href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
 
 export default function Privacy() {
   return (
     <PageShell
       title="Privacy policy"
-      intro="Qwilo collects as little personal information as possible. This page explains what we collect, why, and what you can ask us to do."
-      updated={LAST_UPDATED}
+      intro="Qwilo collects as little personal information as it can. This policy explains what we collect, why, who helps us process it, how long we keep it, and what you can ask us to do. It applies to the Qwilo app on iPhone, iPad and Android, and to this website."
+      updated={POLICIES_UPDATED}
     >
-      <p className="rounded-xl bg-orange-soft p-4 text-sm text-orange">
-        Draft for legal review. This policy must be checked against POPIA, including section 35 on children's personal information, before the apps launch.
-      </p>
-
       <section>
         <h2>Who we are</h2>
-        <p>Qwilo is operated by PH Creations. Contact us at <a className="font-medium text-[var(--accent)] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+        <p>
+          Qwilo is run by {COMPANY_NAME} ("Qwilo", "we", "us"), a company in South Africa. We are the responsible party for your
+          personal information under the Protection of Personal Information Act, 2013 (POPIA). For any privacy question or request,
+          email our information officer at <Email />.
+        </p>
+      </section>
+
+      <section>
+        <h2>Who Qwilo is for</h2>
+        <p>
+          Qwilo is a study app for South African high school learners in Grades 10 to 12, so most of our users are under 18. If you are
+          under 18, use Qwilo with the knowledge and permission of a parent or guardian, and ask them before you buy Qwilo Plus. A parent or
+          guardian can contact us at any time to ask what we hold about their child, or to have it corrected or deleted.
+        </p>
       </section>
 
       <section>
         <h2>What we collect</h2>
         <ul>
-          <li><strong>Sign-in:</strong> a hashed reference to your Google or Apple account. We do not store your email address, phone number or real name.</li>
-          <li><strong>Profile:</strong> a display name you choose, your grade, and an optional small avatar.</li>
-          <li><strong>Learning:</strong> the lessons you open, quiz answers, topic status and your understanding level. This is what makes the roadmap and levels work.</li>
-          <li><strong>Community:</strong> comments, questions, reactions, reports and any study files you upload.</li>
-          <li><strong>Device and app:</strong> basic technical data needed to keep the app working and to fix crashes.</li>
+          <li>
+            <strong>Sign-in.</strong> You sign in with Google or Apple. We keep only a scrambled (hashed) reference to that account, and a
+            keyed hash of its verified email address so we can recognise you if you sign in with the other provider. We never store your
+            email address, phone number, real name, photo, age or location. For Sign in with Apple we also keep an encrypted token so we
+            can disconnect your Apple account when you delete Qwilo.
+          </li>
+          <li><strong>Profile.</strong> The display name you choose and your grade.</li>
+          <li>
+            <strong>Learning.</strong> The lessons you open, your quiz and challenge answers, topic status, understanding levels, streak and
+            XP, bookmarks, notes you add to lesson slides, and plans you add to the planner. This is what makes your roadmap, levels and
+            progress work, also when you switch phones.
+          </li>
+          <li>
+            <strong>Ask Qwilo.</strong> The questions you ask and the answers you receive, kept against your account so you can read them
+            again. Without your name or account, the questions are also kept so our content team can improve lessons.
+          </li>
+          <li>
+            <strong>Feedback and community.</strong> Feedback you send on a lesson (read only by the Qwilo team), your votes on community
+            discussions (only totals are ever shown), your comments and reactions on community tips, and reports you make.
+          </li>
+          <li><strong>Qwilo Plus.</strong> Whether you have a plan, which plan, and when it renews or ends. We never see your card or bank details.</li>
+          <li>
+            <strong>Device and app.</strong> Your device type (iPhone, iPad or Android) and app version for your signed-in session, and, if
+            the app crashes, the error message, the screen and the app version, without your name or account.
+          </li>
         </ul>
+        <p>We do not use advertising, advertising identifiers or tracking, we do not sell personal information, and we do not build profiles of you for marketing.</p>
       </section>
 
       <section id="waiting-list">
         <h2>The waiting list</h2>
-        <p>If you join the waiting list on this website, we keep your name and email address, encrypted, only to email you when Qwilo is on the App Store. We do not use them for anything else or share them. Ask us at any time and we will remove them. Learners under 18 should ask a parent or guardian to sign up for them.</p>
+        <p>
+          If you join the waiting list on this website, we keep your name and email address, encrypted, only to email you when Qwilo is
+          available. We do not use them for anything else or share them. Ask us at any time and we will remove them. Learners under 18
+          should ask a parent or guardian to sign up for them.
+        </p>
       </section>
 
       <section>
         <h2>Why we use it</h2>
-        <p>To run your learning roadmap and quizzes, keep your progress in sync across devices, run moderated communities, keep learners safe, and fix problems. We do not sell personal information and do not use it for advertising.</p>
+        <ul>
+          <li>To run your account, lessons, quizzes, roadmap, notes, planner and progress, and keep them in sync between devices.</li>
+          <li>To answer your questions in Ask Qwilo and show you your earlier answers.</li>
+          <li>To provide Qwilo Plus and check whether your plan is active.</li>
+          <li>To run moderated communities and keep learners safe, including handling reports.</li>
+          <li>To improve lessons and quizzes using learning results across all learners, and to fix problems.</li>
+          <li>To meet our legal obligations.</li>
+        </ul>
+        <p>We process this information because it is needed to provide the app you asked to use, because of our legitimate interest in running a safe and working service, or because the law requires it.</p>
       </section>
 
       <section>
-        <h2>Uploads</h2>
-        <p>Uploaded files are checked automatically before they appear. Files that cannot be checked are held back. Photos of people are not allowed.</p>
+        <h2>Who helps us process it</h2>
+        <p>We use a small number of service providers (operators). They may only use your information to provide their service to us.</p>
+        <ul>
+          <li><strong>Microsoft Azure</strong> hosts our servers, and <strong>MongoDB Atlas</strong> our database, in Microsoft's South Africa North region.</li>
+          <li>
+            <strong>Anthropic</strong> provides the AI model behind Ask Qwilo. It receives your question, the lesson you are on and your
+            recent questions in that conversation, but not your name or account. Ask Qwilo may look things up on a short list of
+            educational websites to answer a question.
+          </li>
+          <li><strong>Google and Apple</strong> confirm who you are when you sign in.</li>
+          <li><strong>Apple (App Store) and Google (Google Play)</strong> take payment for Qwilo Plus under their own terms.</li>
+          <li><strong>RevenueCat</strong> manages Qwilo Plus subscriptions. It receives your Qwilo account reference and your store purchases, not your name.</li>
+        </ul>
+        <p>
+          Anthropic and RevenueCat process information in the United States. When information leaves South Africa we only use providers that
+          are bound to protect it to a standard comparable to POPIA, as section 72 of POPIA requires.
+        </p>
       </section>
 
       <section>
-        <h2>Where data is stored</h2>
-        <p>Data is stored in South Africa's Azure region (South Africa North), with provider terms reviewed before launch.</p>
+        <h2>Who can see what</h2>
+        <p>
+          Other learners see only your display name and grade, and only next to comments you post in a community. There are no public
+          profiles, private messages, "online" indicators or location features. Your notes, planner, Ask Qwilo conversations, quiz results and
+          lesson feedback are private to you and to the Qwilo team members who need them to run the service.
+        </p>
       </section>
 
       <section>
         <h2>How long we keep it</h2>
-        <p>Your account and learning data are kept while your account is active. You can delete your account at any time (see <a className="font-medium text-[var(--accent)] underline" href="/account-deletion">account deletion</a>). Retention periods for backups and moderation records will be confirmed in the final version of this policy.</p>
+        <p>
+          We keep your information while your account is open. When you delete your account (see{" "}
+          <a className={link} href="/account-deletion">delete your account</a>), we delete your sign-in links, your notes and your
+          notifications straight away and replace your display name with "Deleted learner". Your other learning records, such as quiz answers
+          and progress, stay without anything that can identify you, to keep our learning statistics accurate. Reports and moderation records
+          are kept for as long as we need them to keep learners safe or the law requires. Backups are kept for a limited time for recovery,
+          and are then overwritten.
+        </p>
+      </section>
+
+      <section>
+        <h2>How we protect it</h2>
+        <p>
+          Information travels encrypted (HTTPS), sign-in references are stored as hashes, and sensitive values are encrypted at rest. Access is
+          limited to the Qwilo team members who need it, and every admin action is logged. Each account can be signed in on one device at a time.
+        </p>
       </section>
 
       <section>
         <h2>Your rights</h2>
-        <p>Under POPIA you can ask what we hold about you, ask us to correct it, and ask us to delete it. Email us to make a request.</p>
+        <p>
+          Under POPIA you can ask what personal information we hold about you, ask us to correct or delete it, object to how we use it, and
+          complain if you are unhappy. Email <Email /> and we will reply within 30 days. You can delete your account in the app at any time. If
+          you are not satisfied with our answer, you can complain to the Information Regulator of South Africa at{" "}
+          <a className={link} href="https://inforegulator.org.za" target="_blank" rel="noreferrer">inforegulator.org.za</a>.
+        </p>
       </section>
 
       <section>
         <h2>Changes</h2>
-        <p>If we change this policy, we will update the date above and, for material changes, tell learners in the app.</p>
+        <p>If we change this policy, we will update the date at the top. For important changes, we will also tell learners in the app before they take effect.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>{COMPANY_NAME}, information officer: <Email />.</p>
       </section>
     </PageShell>
   );

@@ -228,7 +228,7 @@ export const COMMUNITY_POINTS = [
 export const FAQS = [
   {
     q: "Is QWILO free?",
-    a: "Downloading the app is free, and so is reading and taking part in the community. The second and third challenge levels, and attaching files to community posts, will need a subscription. Pricing will be published before launch.",
+    a: "Yes. Downloading Qwilo is free, and so are the lessons, topic quizzes, Easy challenges, past papers, the planner and the community. Qwilo Plus is an optional subscription (monthly, every 3 months or yearly) that adds Ask Qwilo, Advanced challenges and a second note on each lesson slide. Prices are shown in the app before you buy.",
   },
   {
     q: "Which grades and subjects does it cover?",
