@@ -33,7 +33,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* The one call to action: it takes the visitor to "Get the app" at the foot of the home page (Google Play, and the iPhone waiting list). */}
+          {/* The one call to action: it takes the visitor to "Get the app" at the foot of the home page (the App Store and Google Play). */}
           <a href="/#get-the-app" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 sm:px-5">
             Get the app
           </a>

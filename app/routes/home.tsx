@@ -5,16 +5,15 @@ import LessonDemo from "../components/LessonDemo";
 import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
 import Reveal from "../components/Reveal";
-import WaitlistForm from "../components/WaitlistForm";
-import { PLAY_STORE_URL } from "../constants";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
-import { HOME, WAITLIST } from "../content";
+import { GET_THE_APP, HOME } from "../content";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Understand your school subjects",
     description:
-      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Get it on Google Play; the iPhone app is coming soon.",
+      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Get it on the App Store and Google Play.",
     path: "/",
   });
 }
@@ -179,28 +178,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Get the app: Google Play now, and the waiting list for iPhone and iPad */}
+        {/* Get the app: the App Store and Google Play, side by side */}
         <section id="get-the-app" className="scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8">
           {/* Older links to the waiting list still land here. */}
           <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>
             <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
-              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{WAITLIST.title}</h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{WAITLIST.intro}</p>
-              <a
-                href={PLAY_STORE_URL}
-                rel="noopener"
-                className="mt-10 inline-block transition-opacity hover:opacity-85"
-              >
-                <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
-              </a>
-
-              <div className="mx-auto mt-16 max-w-xl border-t border-white/15 pt-14">
-                <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{WAITLIST.iosTitle}</h3>
-                <p className="mx-auto mt-3 max-w-md text-white/75">{WAITLIST.iosIntro}</p>
-                <div className="mt-8">
-                  <WaitlistForm />
-                </div>
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{GET_THE_APP.title}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{GET_THE_APP.intro}</p>
+              {/* The stores' own badges (public/badges/), at the same height. Both have a grey outline, so they read on the dark card. */}
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <a href={APP_STORE_URL} rel="noopener" className="inline-block transition-opacity hover:opacity-85">
+                  <img src="/badges/app-store.svg" alt="Download on the App Store" width={120} height={40} className="block h-14 w-auto" />
+                </a>
+                <a href={PLAY_STORE_URL} rel="noopener" className="inline-block transition-opacity hover:opacity-85">
+                  <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
+                </a>
               </div>
             </div>
           </Reveal>

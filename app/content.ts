@@ -82,12 +82,10 @@ export const LESSON_PARTS = {
   ],
 };
 
-/* The waiting list at the foot of the home page. */
-export const WAITLIST = {
+/* "Get the app" at the foot of the home page. */
+export const GET_THE_APP = {
   title: "Get the app",
-  intro: "QWILO is on Google Play now. The iPhone and iPad app is coming soon.",
-  iosTitle: "On iPhone or iPad?",
-  iosIntro: "Join the waiting list and we'll email you when QWILO is on the App Store.",
+  intro: "QWILO is on the App Store for iPhone and iPad, and on Google Play for Android.",
 };
 
 /* The AI tutor, described as it works. */
@@ -110,7 +108,7 @@ export const TUTOR = {
   ],
 };
 
-export const STORE_NOTE = "Coming soon to the App Store and Google Play.";
+export const STORE_NOTE = "On the App Store and Google Play.";
 
 export const HOW_IT_WORKS = [
   {
@@ -255,8 +253,8 @@ export const FAQS = [
     a: "Only what the app needs to run lessons, quizzes and the community. The privacy policy has the full details.",
   },
   {
-    q: "Which devices will it work on?",
-    a: "iPhone and Android phones first, with a web version for phone, tablet and laptop.",
+    q: "Which devices does it work on?",
+    a: "iPhone, iPad and Android phones. A web version for phone, tablet and laptop will follow.",
   },
 ];
 
