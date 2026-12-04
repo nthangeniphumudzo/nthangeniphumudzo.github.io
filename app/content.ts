@@ -1,7 +1,8 @@
 /* All site copy in one place. Pages and components read from here.
 
    Voice: plain and descriptive. Describe what the app contains and how a learner uses it,
-   and let the reader decide. No slogans, no urgency, no selling lines.
+   and let the reader decide. No slogans, no urgency, no selling lines. The one exception is
+   STORY (why QWILO exists), which speaks from the heart, still in plain words.
 
    Accuracy rule: only describe what the app does or is being built to do. Voice narration
    is not live yet, so the copy says "subtitles" and never promises a narrator. The AI tutor
@@ -259,6 +260,7 @@ export const FAQS = [
 ];
 
 export const FOOTER_LINKS = [
+  { href: "/our-story", label: "Our story" },
   { href: "/features", label: "Features" },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/child-safety", label: "Learn together" },
@@ -272,3 +274,47 @@ export const LEGAL_LINKS = [
   { href: "/community-guidelines", label: "Community guidelines" },
   { href: "/account-deletion", label: "Delete account" },
 ];
+
+/* Why QWILO exists: the founder's story (routes/our-story.tsx, and the short version on the home page).
+   The one place the site speaks from the heart. Keep it true: no names, places or events beyond what
+   the founder has told us, and nothing that identifies his sister, who is a learner. */
+export const STORY = {
+  teaser: {
+    eyebrow: "Why QWILO exists",
+    title: "It began with a brother, far from home.",
+    body: "Our founder grew up in a remote, rural part of Limpopo, where a learner's results can depend on signal, data and money as much as on effort. When his little sister reached high school, he built QWILO so he could be there for her from the other side of the country. Then he built it for every learner like her.",
+    link: "Read our story",
+  },
+  title: "Why QWILO exists",
+  intro: "QWILO began as one brother's way of being there for his little sister. It became a way of being there for every learner who has had to make do with less.",
+  sections: [
+    {
+      heading: "Where it started",
+      paragraphs: [
+        "Our founder grew up in a remote, deeply rural part of Limpopo. There, how well you did at school was never only about how hard you worked. It also depended on what you could reach: a signal strong enough to load a page, data your family could afford, a textbook you did not have to share, extra help when a topic would not make sense.",
+        "He remembers studying science from pages he had to imagine his way through, with no one to show him what a wave or an atom really looks like, and no money for the extra classes other learners take for granted. The learners around him were as able as learners anywhere. What they lacked was access.",
+      ],
+    },
+    {
+      heading: "A sister in high school",
+      paragraphs: [
+        "Today he lives and works in another part of the country. Back home, his little sister is in high school now, facing the same subjects, and many of the same gaps, that he once faced.",
+        "He could not be beside her when she got stuck on a problem late at night. So he set out to build something that could be. QWILO was his way of being there for her: lessons that show an idea instead of only describing it, quizzes that explain the working, past papers to practise with, and a tutor to ask when she is stuck. The lessons and quizzes work on the phone she already has, even without data.",
+      ],
+    },
+    {
+      heading: "For every learner like her",
+      paragraphs: [
+        "It did not stay a gift for one person for long. There are learners like her in every province, in villages and townships, on farms and in small towns, far from the resources that learners elsewhere can count on. They deserve the same material, at the same standard, as anyone else in the country.",
+        "That is why QWILO follows CAPS, the curriculum their schools teach. It is why lessons download once over Wi-Fi and then work offline. And it is why every explanation is drawn and animated, so a learner can see what a textbook can only describe.",
+      ],
+    },
+    {
+      heading: "Bringing back imagination",
+      paragraphs: [
+        "Science and mathematics are meant to be wonderful. They explain how a heart pumps, why a wave moves the way it does, what holds an atom together. Too often, for learners without resources, they shrink into lists to memorise for an exam. We want to give the wonder back: to let a learner watch the idea happen and think, \"I understand this. I can do this.\"",
+        "QWILO is our attempt to level the playing field, one lesson at a time. It is still what a brother built for his sister. We built it for yours too.",
+      ],
+    },
+  ],
+};

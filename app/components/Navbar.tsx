@@ -6,6 +6,7 @@ const links = [
   { href: "/curriculum", label: "Curriculum" },
   { href: "/child-safety", label: "Learn together" },
   { href: "/faq", label: "FAQ" },
+  { href: "/our-story", label: "Our story" },
 ];
 
 /* Plain HTML, no JavaScript: the menu is a <details> element on phones so the

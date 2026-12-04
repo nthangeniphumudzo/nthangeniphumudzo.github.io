@@ -7,7 +7,7 @@ import PhoneShot from "../components/PhoneShot";
 import Reveal from "../components/Reveal";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
-import { GET_THE_APP, HOME } from "../content";
+import { GET_THE_APP, HOME, STORY } from "../content";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -178,8 +178,20 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Why QWILO exists: the short version of the founder's story, leading to /our-story */}
+        <section className="bg-[var(--surface)] py-24 sm:py-32">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Heading eyebrow={STORY.teaser.eyebrow} title={STORY.teaser.title} body={STORY.teaser.body} />
+            <Reveal className="mt-8 text-center">
+              <a href="/our-story" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+                {STORY.teaser.link} ›
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
         {/* Get the app: the App Store and Google Play, side by side */}
-        <section id="get-the-app" className="scroll-mt-24 px-4 pb-24 sm:px-6 lg:px-8">
+        <section id="get-the-app" className="scroll-mt-24 px-4 pb-24 pt-24 sm:px-6 sm:pt-32 lg:px-8">
           {/* Older links to the waiting list still land here. */}
           <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>

@@ -7,5 +7,5 @@ import type { Config } from "@react-router/dev/config";
  */
 export default {
   ssr: false,
-  prerender: ["/", "/features", "/curriculum", "/child-safety", "/faq", "/support", "/privacy", "/terms", "/community-guidelines", "/account-deletion"],
+  prerender: ["/", "/our-story", "/features", "/curriculum", "/child-safety", "/faq", "/support", "/privacy", "/terms", "/community-guidelines", "/account-deletion"],
 } satisfies Config;
