@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import LessonDemo from "../components/LessonDemo";
 import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
+import InAppBrowserHint from "../components/InAppBrowserHint";
 import Reveal from "../components/Reveal";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
@@ -198,6 +199,7 @@ export default function Home() {
             <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
               <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{GET_THE_APP.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{GET_THE_APP.intro}</p>
+              <InAppBrowserHint />
               {/* The stores' own badges (public/badges/), at the same height. Both have a grey outline, so they read on the dark card. */}
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a href={APP_STORE_URL} rel="noopener" className="inline-block transition-opacity hover:opacity-85">
