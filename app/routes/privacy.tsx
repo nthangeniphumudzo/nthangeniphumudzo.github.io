@@ -80,6 +80,17 @@ export default function Privacy() {
         </p>
       </section>
 
+      <section id="website-visits">
+        <h2>Visits to this website</h2>
+        <p>
+          When you open a page on this website, we count the visit, so we know how many people the website reaches each day and each
+          month. We do not use cookies for this, and we do not store your IP address. To count each visitor once, we keep a scrambled
+          code made from your IP address that cannot be turned back into it. The code is different every day and every month, so your
+          visits on different days cannot be linked, and it is deleted the day after that day or month ends. After that we keep only the
+          totals. If your browser asks not to be tracked (Global Privacy Control or Do Not Track), your visits are not counted.
+        </p>
+      </section>
+
       <section>
         <h2>Why we use it</h2>
         <ul>

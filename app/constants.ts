@@ -4,12 +4,14 @@
    confirmed (see the handover notes). A store link left empty shows that
    store's badge dimmed, as "Coming soon". */
 export const SITE_URL = "https://qwilo.co.za";
+/* The Qwilo API, used only to count page views (lib/visits.ts). */
+export const API_URL = "https://api.qwilo.co.za/api";
 export const SUPPORT_EMAIL = "learn@qwilo.co.za";
 export const APP_NAME = "Qwilo";
 export const TAGLINE = "Getting smarter by day.";
 export const LAST_UPDATED = "14 November 2026";
 /* The date shown on the privacy policy, terms of use and account deletion pages. */
-export const POLICIES_UPDATED = "3 December 2026";
+export const POLICIES_UPDATED = "7 December 2026";
 /* The company that runs Qwilo, as it appears in the policies. */
 export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 
