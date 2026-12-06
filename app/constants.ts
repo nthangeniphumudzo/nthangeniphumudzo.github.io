@@ -15,3 +15,9 @@ export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 
 export const APP_STORE_URL = "https://apps.apple.com/app/qwilo/id6835755392";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phcreations.qwilo";
+
+/* Qwilo's own social accounts, shown in the footer and given to search engines. */
+export const SOCIAL_LINKS = [
+  { name: "TikTok", handle: "@qwiloapp", url: "https://www.tiktok.com/@qwiloapp" },
+  { name: "Instagram", handle: "@qwilo_app", url: "https://www.instagram.com/qwilo_app/" },
+] as const;

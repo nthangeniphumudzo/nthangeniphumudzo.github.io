@@ -8,7 +8,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { APP_NAME, SITE_URL, TAGLINE } from "./constants";
+import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import "./app.css";
 
@@ -35,6 +35,7 @@ const jsonLd = {
       name: APP_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
+      sameAs: SOCIAL_LINKS.map(s => s.url),
     },
     {
       "@type": "WebSite",
