@@ -6,7 +6,7 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "preview": "npm run build && vite preview",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "node -e \"console.error('qwilo.co.za is published by GitHub Pages: commit and push to main, and .github/workflows/pages.yml builds and publishes it. Do not use wrangler deploy.'); process.exit(1)\"",
     "cf-typegen": "wrangler types",
     "typecheck": "react-router typegen && tsc"
   },

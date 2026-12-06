@@ -1,3 +1,5 @@
+// Used only by the build (@cloudflare/vite-plugin). The site is NOT deployed to Cloudflare:
+// qwilo.co.za is served by GitHub Pages, published when main is pushed (.github/workflows/pages.yml).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "qwilo-website",
