@@ -12,9 +12,9 @@ import { GET_THE_APP, HOME, STORY } from "../content";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
-    title: "Understand your school subjects",
+    title: "CAPS lessons that work without data",
     description:
-      "QWILO: animated CAPS lessons for Grades 10 to 12 in Mathematics, Physical Sciences, Life Sciences and Geography, with Ask Qwilo, notes, quizzes, a study planner and past papers. Get it on the App Store and Google Play.",
+      "QWILO: animated CAPS lessons for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, with quizzes that show the working, past papers and memos, notes and a study planner. Download a term on Wi-Fi and study offline. Free on the App Store and Google Play.",
     path: "/",
   });
 }
@@ -72,6 +72,25 @@ export default function Home() {
                 <PhoneShot src="/screens/app/parabola.jpg" alt="A QWILO Mathematics lesson on a phone: sketching a parabola" className="!max-w-none" />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Made for learners in South Africa: what learners look for in a study app, and what QWILO does about each */}
+        <section className="py-24 sm:py-32">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Heading eyebrow={h.southAfrica.eyebrow} title={h.southAfrica.title} body={h.southAfrica.body} />
+            <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {h.southAfrica.items.map((item, i) => (
+                <li key={item.title}>
+                  <Reveal delay={(i % 3) * 100} className="h-full">
+                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] p-8 sm:p-10">
+                      <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
+                      <p className="mt-3 text-lg text-[var(--text-muted)]">{item.body}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -8,7 +8,7 @@ import { FEATURES, HOW_IT_WORKS } from "../content";
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Features",
-    description: "Animated lessons, topic quizzes, an AI tutor, CAPS understanding levels, exam prep and moderated subject communities. See everything Qwilo does.",
+    description: "Animated CAPS lessons, topic quizzes with worked answers, past papers and memos, offline study, an AI tutor and moderated subject communities. See everything Qwilo does.",
     path: "/features",
   });
 }

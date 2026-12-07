@@ -17,8 +17,43 @@ export const HERO = {
 /* The home page's sections, one feature each (routes/home.tsx). Plain and accurate: describe what the app does. */
 export const HOME = {
   hero: {
-    title: "Watch your lesson come to life.",
-    body: "Animated CAPS lessons for Grades 10 to 12, in Mathematics, Physical Sciences, Life Sciences and Geography. On your phone and tablet.",
+    title: "Your CAPS lessons come to life. Even without data.",
+    body: "Animated lessons, quizzes and past papers for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, in the order your class teaches them. Download a term on Wi-Fi, then study offline.",
+  },
+  /* What South African learners look for in a study app, and what QWILO does about each. The six needs come from
+     learners' reviews of study apps and from research on how they study (December 2026): data costs and load shedding,
+     content that follows CAPS for every grade (not only matric), worked answers rather than bare memos, practice that
+     shows what to revise, past papers kept on the phone, and a free start. Describe only what the app does. */
+  southAfrica: {
+    eyebrow: "Made for learners in South Africa",
+    title: "Built for how you study.",
+    body: "A study app is judged on a few things: does it work without data, follow your syllabus, show how an answer is reached, and cost nothing to start? Here is how QWILO handles each.",
+    items: [
+      {
+        title: "Little or no data",
+        body: "Download a term once over Wi-Fi, at home, at school or at a library. Its lessons, quizzes and your progress then work offline, also when load shedding takes the Wi-Fi down, and sync when you are back online.",
+      },
+      {
+        title: "Your syllabus, your term",
+        body: "Every topic follows CAPS and the annual teaching plan, so the roadmap matches what your class is doing this term. Grades 10 and 11 are covered, not only matric.",
+      },
+      {
+        title: "The working, not just the answer",
+        body: "Every quiz answer shows the working that gets there, and each lesson draws the idea one step at a time. With Qwilo Plus you can also ask about the exact slide you are stuck on.",
+      },
+      {
+        title: "Practice that shows what to revise",
+        body: "Topic quizzes and challenges give a different set of questions each attempt, and your results show which topics still need work, so revision goes where it is needed.",
+      },
+      {
+        title: "Past papers and memos together",
+        body: "Question papers and memoranda by year and term, for your grade and subject. Save the ones you need to your phone and open them without data.",
+      },
+      {
+        title: "Free to start, no adverts",
+        body: "Lessons, quizzes, past papers, the planner and the community are free, with no adverts. Qwilo Plus is optional, and its price is shown in the app before you pay.",
+      },
+    ],
   },
   lessons: {
     eyebrow: "Lessons",
@@ -54,7 +89,7 @@ export const HOME = {
   offline: {
     eyebrow: "Offline",
     title: "Study without data.",
-    body: "Download a term over Wi-Fi. Its lessons, quizzes and your progress then work offline, and everything syncs when you are back online.",
+    body: "Download a term over Wi-Fi. Its lessons, quizzes and your progress then work offline, through load shedding too, and everything syncs when you are back online.",
   },
   community: {
     eyebrow: "Community",
@@ -86,7 +121,7 @@ export const LESSON_PARTS = {
 /* "Get the app" at the foot of the home page. */
 export const GET_THE_APP = {
   title: "Get the app",
-  intro: "QWILO is on the App Store for iPhone and iPad, and on Google Play for Android.",
+  intro: "QWILO is free to download on the App Store for iPhone and iPad, and on Google Play for Android.",
 };
 
 /* The AI tutor, described as it works. */
@@ -147,8 +182,8 @@ export const FEATURES = [
   },
   {
     icon: "exams",
-    title: "Exam preparation",
-    body: "The date of the next term test, past papers with memoranda, and quizzes built from the topics that need practice.",
+    title: "Past papers",
+    body: "Question papers and memoranda by year and term, for your grade and subject. Save the ones you need to your phone and open them without data.",
   },
   {
     icon: "community",
@@ -157,8 +192,8 @@ export const FEATURES = [
   },
   {
     icon: "progress",
-    title: "Progress across devices",
-    body: "Your progress is the same on your phone, tablet and laptop.",
+    title: "Progress kept safe",
+    body: "Your progress is saved to your account, so it is still there when you move to a new phone or tablet.",
   },
 ];
 
@@ -185,7 +220,7 @@ export const SCREENS = [
   {
     id: "exams",
     label: "Exams",
-    caption: "The term test date, past papers, and quizzes for the topics that need practice.",
+    caption: "Past papers and memoranda by year and term, ready to save for offline use.",
     src: "/screens/exams.png",
   },
 ];
@@ -234,8 +269,20 @@ export const FAQS = [
     a: "Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, following CAPS. More subjects and grades are added as the content is ready.",
   },
   {
-    q: "Can I study without data?",
-    a: "On the phone app, a term can be downloaded over Wi-Fi, and its lessons, quizzes and progress then work without data. The AI tutor, new downloads and community posts need a connection. The web version needs a connection for now.",
+    q: "Is QWILO only for matric?",
+    a: "No. It covers Grades 10, 11 and 12, and each grade's topics appear in the term your class teaches them, so you can use it from the start of Grade 10.",
+  },
+  {
+    q: "Can I study without data, or during load shedding?",
+    a: "Yes, on the phone app. Download a term over Wi-Fi, and its lessons, quizzes and your progress then work without data or a connection. Past papers you save also open offline. Ask Qwilo, new downloads and community posts need a connection, and anything you do offline syncs when you are back online.",
+  },
+  {
+    q: "How much data does it use?",
+    a: "Downloading a term uses data once, so it is best done on Wi-Fi. After that, studying what you downloaded uses no data. A lesson is drawn by the app rather than streamed as a video, which keeps the download small.",
+  },
+  {
+    q: "Is QWILO in Afrikaans or my home language?",
+    a: "Lessons are in English for now. Other South African languages are planned but not available yet.",
   },
   {
     q: "How do I sign in?",
