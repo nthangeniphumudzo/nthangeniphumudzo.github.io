@@ -98,11 +98,58 @@ html[data-splash-seen] .qwilo-splash { display: none; }
   .qwilo-reveal-wait { opacity: 1; transform: none; }
 }
 
-/* The board behind every page (components/ScienceBackdrop.tsx): the electrons turn slowly round the nucleus. */
+/* The board (components/Board.tsx, BoardSketches.tsx): graph paper fixed behind every page, and on it each
+   section's drawings from the app's subjects. Colours follow the lessons' board; the dark set is for the ink bands. */
+.graph-paper {
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+}
+.board {
+  --b-ink: #111111;
+  --b-line: #0f766e;
+  --b-bg: #fafafa;
+  --b-coral: #e05a47;
+  --b-blue: #2563eb;
+  --b-grey: #9ca3af;
+  --b-green: #15803d;
+  --b-amber: #d97706;
+}
+.board-dark {
+  --b-ink: #ffffff;
+  --b-line: #5eead4;
+  --b-bg: #111111;
+  --b-coral: #fb7185;
+  --b-blue: #60a5fa;
+  --b-grey: #a1a1aa;
+  --b-green: #4ade80;
+  --b-amber: #fbbf24;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+}
+/* Strong enough to read on the light page; quieter on phones, where they sit behind the text. */
+.board-spot { opacity: 0.5; }
+@media (min-width: 1024px) { .board-spot { opacity: 0.85; } }
+.board-dark .board-spot { opacity: 0.45; }
+@media (min-width: 1024px) { .board-dark .board-spot { opacity: 0.7; } }
+
+/* The electrons turn slowly round the nucleus; the wave's particle moves up and down. */
 .qw-orbit {
   transform-box: view-box;
   animation: qw-orbit linear infinite;
 }
 @keyframes qw-orbit {
   to { transform: rotate(360deg); }
+}
+.qw-bob { animation: qw-bob 1.6s ease-in-out infinite alternate; }
+@keyframes qw-bob {
+  from { transform: translateY(-44px); }
+  to { transform: translateY(44px); }
 }

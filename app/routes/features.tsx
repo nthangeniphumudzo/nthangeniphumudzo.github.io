@@ -2,6 +2,7 @@ import type { Route } from "./+types/features";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ScreenGallery from "../components/ScreenGallery";
+import Board from "../components/Board";
 import { pageMeta } from "../lib/seo";
 import { FEATURES, HOW_IT_WORKS } from "../content";
 
@@ -17,6 +18,8 @@ export default function Features() {
   return (
     <>
       <Navbar />
+      <div className="relative isolate">
+      <Board spots={[{ sketch: "periodic", at: "rt" }, { sketch: "cosGraph", at: "lb" }, { sketch: "cell", at: "rm", className: "max-lg:hidden" }]} />
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
         <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">Everything Qwilo does, in one place</h1>
         <p className="mt-5 max-w-2xl text-lg text-[var(--text-muted)]">
@@ -57,6 +60,7 @@ export default function Features() {
           <a href="/#get-the-app" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink">Get the app</a>
         </div>
       </main>
+      </div>
       <Footer />
     </>
   );

@@ -10,7 +10,6 @@ import {
 import type { Route } from "./+types/root";
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
-import ScienceBackdrop from "./components/ScienceBackdrop";
 import { useVisitCounter } from "./lib/visits";
 import "./app.css";
 
@@ -82,7 +81,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <SplashScreen />
-        <ScienceBackdrop />
+        {/* Graph paper behind every page; each section draws its own subject diagrams on it (components/Board.tsx). */}
+        <div aria-hidden="true" className="graph-paper pointer-events-none fixed inset-0 -z-20" />
         {children}
         <ScrollRestoration />
         <Scripts />

@@ -6,6 +6,7 @@ import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
 import InAppBrowserHint from "../components/InAppBrowserHint";
 import Reveal from "../components/Reveal";
+import Board from "../components/Board";
 import { APP_STORE_URL, PLAY_STORE_URL, WEB_APP_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
 import { GET_THE_APP, HOME, STORY } from "../content";
@@ -44,7 +45,8 @@ export default function Home() {
       <Navbar />
       <main>
         {/* Hero: the headline, then the app on a tablet with the phone in front of it */}
-        <section className="overflow-hidden pb-16 pt-16 sm:pt-24">
+        <section className="relative isolate overflow-hidden pb-16 pt-16 sm:pt-24">
+          <Board spots={[{ sketch: "parabola", at: "lt" }, { sketch: "atom", at: "rt" }]} />
           <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
             <p className="font-heading text-base font-medium tracking-[0.3em] text-[var(--text-muted)] sm:text-lg">QWILO</p>
             <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
@@ -76,7 +78,8 @@ export default function Home() {
         </section>
 
         {/* Made for learners in South Africa: what learners look for in a study app, and what QWILO does about each */}
-        <section className="py-24 sm:py-32">
+        <section className="relative isolate py-24 sm:py-32">
+          <Board spots={[{ sketch: "contours", at: "lt" }, { sketch: "cell", at: "rb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.southAfrica.eyebrow} title={h.southAfrica.title} body={h.southAfrica.body} />
             <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -95,7 +98,8 @@ export default function Home() {
         </section>
 
         {/* Lessons: the live demo, three subjects */}
-        <section id="lessons" className="scroll-mt-16 bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section id="lessons" className="relative isolate scroll-mt-16 bg-[var(--surface)]/70 py-24 sm:py-32">
+          <Board spots={[{ sketch: "wave", at: "lt" }, { sketch: "dna", at: "rb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.lessons.eyebrow} title={h.lessons.title} body={h.lessons.body} />
             <Reveal className="mt-16">
@@ -105,7 +109,8 @@ export default function Home() {
         </section>
 
         {/* Ask Qwilo */}
-        <section className="bg-ink py-24 text-white sm:py-32">
+        <section className="relative isolate bg-ink py-24 text-white sm:py-32">
+          <Board dark spots={[{ sketch: "mathsFormulas", at: "lb" }, { sketch: "unitCircle", at: "rt" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
               <Heading eyebrow={h.ask.eyebrow} title={h.ask.title} body={h.ask.body} align="left" dark />
@@ -120,7 +125,8 @@ export default function Home() {
         </section>
 
         {/* Notes */}
-        <section className="py-24 sm:py-32">
+        <section className="relative isolate py-24 sm:py-32">
+          <Board spots={[{ sketch: "synoptic", at: "rt" }, { sketch: "freeBody", at: "lb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.notes.eyebrow} title={h.notes.title} body={h.notes.body} />
             <Reveal className="mt-16">
@@ -130,7 +136,8 @@ export default function Home() {
         </section>
 
         {/* Quizzes */}
-        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+          <Board spots={[{ sketch: "punnett", at: "lt" }, { sketch: "velocityTime", at: "rb" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Reveal className="order-2 lg:order-1">
               <PhoneShot src="/screens/app/quiz.jpg" alt="A topic quiz: the wrong choice marked, the right answer ticked and the working shown" />
@@ -142,7 +149,8 @@ export default function Home() {
         </section>
 
         {/* Planner */}
-        <section className="py-24 sm:py-32">
+        <section className="relative isolate py-24 sm:py-32">
+          <Board spots={[{ sketch: "climate", at: "lb" }, { sketch: "hyperbola", at: "rt" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Heading eyebrow={h.planner.eyebrow} title={h.planner.title} body={h.planner.body} align="left" />
             <Reveal>
@@ -152,7 +160,8 @@ export default function Home() {
         </section>
 
         {/* Past papers */}
-        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+          <Board spots={[{ sketch: "boxPlot", at: "rt" }, { sketch: "mitosis", at: "lb" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             {/* The question paper open in the app, with its memorandum one tap away behind it. */}
             <Reveal className="order-2 lg:order-1">
@@ -184,7 +193,8 @@ export default function Home() {
         </section>
 
         {/* Offline and community: two tiles side by side */}
-        <section className="py-24 sm:py-32">
+        <section className="relative isolate py-24 sm:py-32">
+          <Board spots={[{ sketch: "compass", at: "lt" }, { sketch: "circuit", at: "rb" }]} />
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
             {[h.offline, h.community].map((tile, i) => (
               <Reveal key={tile.title} delay={i * 120}>
@@ -199,7 +209,8 @@ export default function Home() {
         </section>
 
         {/* Why QWILO exists: the short version of the founder's story, leading to /our-story */}
-        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+          <Board spots={[{ sketch: "foodWeb", at: "lm" }, { sketch: "refraction", at: "rm" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={STORY.teaser.eyebrow} title={STORY.teaser.title} body={STORY.teaser.body} />
             <Reveal className="mt-8 text-center">
@@ -215,7 +226,8 @@ export default function Home() {
           {/* Older links to the waiting list still land here. */}
           <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>
-            <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
+            <div className="relative isolate mx-auto overflow-hidden max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
+              <Board dark spots={[{ sketch: "river", at: "lb" }, { sketch: "water", at: "rt" }]} />
               <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{GET_THE_APP.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{GET_THE_APP.intro}</p>
               <InAppBrowserHint />
