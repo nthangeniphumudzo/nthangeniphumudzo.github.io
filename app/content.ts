@@ -22,8 +22,6 @@ export const HOME = {
   hero: {
     title: "CAPS lessons, one idea at a time.",
     body: "Short animated lessons, quizzes and past papers for Mathematics, Physical Sciences, Life Sciences and Geography. Topics follow the school teaching plan, term by term.",
-    /* The facts strip under the buttons: information, not slogans. */
-    facts: ["Grades 10 to 12", "CAPS", "Works offline, also during load shedding", "Sign in with Google or Apple, no password"],
   },
   how: {
     eyebrow: "How it works",

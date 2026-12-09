@@ -96,14 +96,6 @@ export default function Home() {
                 See how it works ›
               </a>
             </div>
-            <ul aria-label="At a glance" className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[var(--text-muted)] sm:text-[15px]">
-              {h.hero.facts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  {fact}
-                </li>
-              ))}
-            </ul>
 
             <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
               <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5 dark:ring-1 dark:ring-white/15">
