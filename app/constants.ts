@@ -8,7 +8,7 @@ export const SITE_URL = "https://qwilo.co.za";
 export const API_URL = "https://api.qwilo.co.za/api";
 export const SUPPORT_EMAIL = "learn@qwilo.co.za";
 export const APP_NAME = "Qwilo";
-export const TAGLINE = "Getting smarter by day.";
+export const TAGLINE = "Getting smarter by the day.";
 export const LAST_UPDATED = "14 November 2026";
 /* The date shown on the privacy policy, terms of use and account deletion pages. */
 export const POLICIES_UPDATED = "7 December 2026";
