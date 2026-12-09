@@ -10,6 +10,7 @@ import {
 import type { Route } from "./+types/root";
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
+import ScienceBackdrop from "./components/ScienceBackdrop";
 import { useVisitCounter } from "./lib/visits";
 import "./app.css";
 
@@ -81,6 +82,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <SplashScreen />
+        <ScienceBackdrop />
         {children}
         <ScrollRestoration />
         <Scripts />

@@ -97,3 +97,12 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .qwilo-reveal-wait { opacity: 1; transform: none; }
 }
+
+/* The board behind every page (components/ScienceBackdrop.tsx): the electrons turn slowly round the nucleus. */
+.qw-orbit {
+  transform-box: view-box;
+  animation: qw-orbit linear infinite;
+}
+@keyframes qw-orbit {
+  to { transform: rotate(360deg); }
+}

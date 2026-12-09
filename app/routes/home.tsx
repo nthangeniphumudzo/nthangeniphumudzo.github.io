@@ -83,7 +83,7 @@ export default function Home() {
               {h.southAfrica.items.map((item, i) => (
                 <li key={item.title}>
                   <Reveal delay={(i % 3) * 100} className="h-full">
-                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] p-8 sm:p-10">
+                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 p-8 sm:p-10">
                       <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
                       <p className="mt-3 text-lg text-[var(--text-muted)]">{item.body}</p>
                     </div>
@@ -95,7 +95,7 @@ export default function Home() {
         </section>
 
         {/* Lessons: the live demo, three subjects */}
-        <section id="lessons" className="scroll-mt-16 bg-[var(--surface)] py-24 sm:py-32">
+        <section id="lessons" className="scroll-mt-16 bg-[var(--surface)]/70 py-24 sm:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.lessons.eyebrow} title={h.lessons.title} body={h.lessons.body} />
             <Reveal className="mt-16">
@@ -130,7 +130,7 @@ export default function Home() {
         </section>
 
         {/* Quizzes */}
-        <section className="bg-[var(--surface)] py-24 sm:py-32">
+        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Reveal className="order-2 lg:order-1">
               <PhoneShot src="/screens/app/quiz.jpg" alt="A topic quiz: the wrong choice marked, the right answer ticked and the working shown" />
@@ -152,7 +152,7 @@ export default function Home() {
         </section>
 
         {/* Past papers */}
-        <section className="bg-[var(--surface)] py-24 sm:py-32">
+        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             {/* The question paper open in the app, with its memorandum one tap away behind it. */}
             <Reveal className="order-2 lg:order-1">
@@ -188,7 +188,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
             {[h.offline, h.community].map((tile, i) => (
               <Reveal key={tile.title} delay={i * 120}>
-                <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] p-10 sm:p-12">
+                <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 p-10 sm:p-12">
                   <p className="text-sm font-semibold text-[var(--accent)]">{tile.eyebrow}</p>
                   <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{tile.title}</h2>
                   <p className="mt-4 text-lg text-[var(--text-muted)]">{tile.body}</p>
@@ -199,7 +199,7 @@ export default function Home() {
         </section>
 
         {/* Why QWILO exists: the short version of the founder's story, leading to /our-story */}
-        <section className="bg-[var(--surface)] py-24 sm:py-32">
+        <section className="bg-[var(--surface)]/70 py-24 sm:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={STORY.teaser.eyebrow} title={STORY.teaser.title} body={STORY.teaser.body} />
             <Reveal className="mt-8 text-center">
