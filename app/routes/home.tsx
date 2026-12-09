@@ -21,8 +21,8 @@ export function meta(_: Route.MetaArgs) {
 }
 
 /*
- * The home page, one idea at a time: each section is a single feature with a short headline, one line under it and
- * the product shown large. The screenshots are real ones from the app (public/screens/app); the lessons and the notes
+ * The home page tells one story: what QWILO is, then the six steps a learner takes through a topic (each with the
+ * real screen), then what else is in the app, why it exists and where to get it. The screenshots are real ones from the app (public/screens/app); the lessons and the notes
  * walkthrough are drawn live. Copy lives in content.ts (HOME).
  */
 
@@ -56,8 +56,8 @@ export default function Home() {
               <a href="#get-the-app" className="max-sm:hidden inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
                 Get the app
               </a>
-              <a href="#lessons" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
-                Try a lesson ›
+              <a href="#how-it-works" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
+                See how it works ›
               </a>
             </div>
 
@@ -78,24 +78,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Made for learners in South Africa: what learners look for in a study app, and what QWILO does about each */}
-        <section className="relative isolate py-24 sm:py-32">
-          <Board spots={[{ sketch: "contours", at: "lt" }, { sketch: "cell", at: "rb" }]} />
+        {/* How it works: the opener for the six steps below */}
+        <section id="how-it-works" className="relative isolate scroll-mt-16 pb-4 pt-24 sm:pt-32">
+          <Board spots={[{ sketch: "contours", at: "lm" }, { sketch: "cell", at: "rm" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Heading eyebrow={h.southAfrica.eyebrow} title={h.southAfrica.title} body={h.southAfrica.body} />
-            {/* Five cards: three on the first row, the last two centred under them. */}
-            <ul className="mt-16 flex flex-wrap justify-center gap-6">
-              {h.southAfrica.items.map((item, i) => (
-                <li key={item.title} className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-                  <Reveal delay={(i % 3) * 100} className="h-full">
-                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 dark:ring-white/10 p-8 sm:p-10">
-                      <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
-                      <p className="mt-3 text-lg text-[var(--text-muted)]">{item.body}</p>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+            <Heading eyebrow={h.how.eyebrow} title={h.how.title} body={h.how.body} />
           </div>
         </section>
 
@@ -197,6 +184,9 @@ export default function Home() {
         {/* Offline and community: two tiles side by side */}
         <section className="relative isolate py-24 sm:py-32">
           <Board spots={[{ sketch: "compass", at: "lt" }, { sketch: "circuit", at: "rb" }]} />
+          <Reveal className="mx-auto mb-10 max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+            <p className="text-sm font-semibold text-[var(--accent)] sm:text-base">{h.also.eyebrow}</p>
+          </Reveal>
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
             {[h.offline, h.community].map((tile, i) => (
               <Reveal key={tile.title} delay={i * 120}>

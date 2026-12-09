@@ -14,83 +14,62 @@ export const HERO = {
   sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
 };
 
-/* The home page's sections, one feature each (routes/home.tsx). Plain and accurate: describe what the app does. */
+/* The home page (routes/home.tsx) tells one story, top to bottom: what QWILO is, then the steps a learner takes
+   through a topic, in order (learn, ask, note, check, plan, practise), then what else is in the app, why QWILO
+   exists, and where to get it. Describe what the app does; no selling lines. */
 export const HOME = {
   hero: {
-    title: "Your CAPS lessons come to life. Even without data.",
-    body: "Animated lessons, quizzes and past papers for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, in the order your class teaches them. Download a term on Wi-Fi, then study offline.",
+    title: "CAPS lessons, one idea at a time.",
+    body: "QWILO is a study app for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography. It follows the school teaching plan, term by term, and works offline once a term is downloaded.",
   },
-  /* What South African learners look for in a study app, and what QWILO does about each. The five needs come from
-     learners' reviews of study apps and from research on how they study (December 2026): data costs and load shedding,
-     content that follows CAPS for every grade (not only matric), worked answers rather than bare memos, practice that
-     shows what to revise, and past papers kept on the phone. Describe only what the app does. */
-  southAfrica: {
-    eyebrow: "Made for learners in South Africa",
-    title: "Built for how you study.",
-    body: "A study app is judged on a few things: does it work without data, follow your syllabus and show how an answer is reached? Here is how QWILO handles each.",
-    items: [
-      {
-        title: "Little or no data",
-        body: "Download a term once over Wi-Fi, at home, at school or at a library. Its lessons, quizzes and your progress then work offline, also when load shedding takes the Wi-Fi down, and sync when you are back online.",
-      },
-      {
-        title: "Your syllabus, your term",
-        body: "Every topic follows CAPS and the annual teaching plan, so the roadmap matches what your class is doing this term. Grades 10 and 11 are covered, not only matric.",
-      },
-      {
-        title: "The working, not just the answer",
-        body: "Every quiz answer shows the working that gets there, and each lesson draws the idea one step at a time. With Qwilo Plus you can also ask about the exact slide you are stuck on.",
-      },
-      {
-        title: "Practice that shows what to revise",
-        body: "Topic quizzes and challenges give a different set of questions each attempt, and your results show which topics still need work, so revision goes where it is needed.",
-      },
-      {
-        title: "Past papers and memos together",
-        body: "Question papers and memoranda by year and term, for your grade and subject. Save the ones you need to your phone and open them without data.",
-      },
-    ],
+  how: {
+    eyebrow: "How it works",
+    title: "From your first lesson to the exam.",
+    body: "This is what a learner does in QWILO, step by step.",
   },
   lessons: {
-    eyebrow: "Lessons",
-    title: "Five scenes. One idea at a time.",
-    body: "Each topic is five short scenes. The diagram builds itself on screen, and a few sentences underneath say what you are looking at. Try three real lessons from the app.",
+    eyebrow: "1 · Learn a topic",
+    title: "Each topic is five short scenes.",
+    body: "Choose your grade and subject, and the topics come in the order your class teaches them. In each scene a diagram builds itself on screen, and a few sentences underneath explain it. Try three real lessons here.",
   },
   ask: {
-    eyebrow: "Ask Qwilo",
-    title: "Stuck? Ask about the slide you are on.",
-    body: "Ask Qwilo knows your grade, your subject and the scene on screen. It explains in plain words, with a diagram when one helps, and you can ask again until it makes sense.",
-    note: "Ask Qwilo is part of Qwilo Plus.",
+    eyebrow: "2 · Ask when you are stuck",
+    title: "Ask about the scene on screen.",
+    body: "Ask Qwilo knows your grade, your subject and the scene you are on. It explains in plain words, with a diagram when one helps, and you can ask again in another way.",
+    note: "Ask Qwilo is part of Qwilo Plus and needs a connection.",
   },
   notes: {
-    eyebrow: "Notes",
-    title: "Your notes, right where you learnt it.",
-    body: "Write a note on any slide, in your own words. It stays on that slide, and every note on a topic waits for you on its page.",
+    eyebrow: "3 · Write it down",
+    title: "Notes stay on the slide.",
+    body: "Write a note on any slide in your own words, with a colour and a tag. All your notes for a topic are also listed on the topic's page.",
   },
   quiz: {
-    eyebrow: "Quizzes",
-    title: "Find out what you really know.",
-    body: "Every topic has a quiz. Choose an answer and you see at once whether it is right, with the working that gets there.",
+    eyebrow: "4 · Check what you know",
+    title: "A short quiz for every topic.",
+    body: "After each answer you see whether it was right, with the working behind it. Each attempt gives a different set of questions, and your results show which topics still need revision.",
   },
   planner: {
-    eyebrow: "Planner",
-    title: "Your study week, planned.",
-    body: "Add study sessions, tests and exams. Upcoming shows what is next, and times that have already passed are greyed out, so every plan is still to come.",
+    eyebrow: "5 · Plan your study",
+    title: "Study time and tests in one planner.",
+    body: "Add study sessions, tests and exams. The planner lists what comes next and marks each planned day on the calendar.",
   },
   papers: {
-    eyebrow: "Exams",
-    title: "Past papers and memos, in one place.",
-    body: "Question papers and memoranda by year and term, for your grade and subject. Open a paper in the app, then jump straight to its memo to check your answers.",
+    eyebrow: "6 · Practise for the exam",
+    title: "Past papers with their memos.",
+    body: "Question papers and memoranda by year and term, for your grade and subject. Open a paper, then go straight to its memo to mark your answers. Papers you save open without data.",
+  },
+  also: {
+    eyebrow: "Also in the app",
   },
   offline: {
     eyebrow: "Offline",
     title: "Study without data.",
-    body: "Download a term over Wi-Fi. Its lessons, quizzes and your progress then work offline, through load shedding too, and everything syncs when you are back online.",
+    body: "Download a term over Wi-Fi. Its lessons, quizzes and your progress then work offline, also during load shedding, and sync when you are back online.",
   },
   community: {
     eyebrow: "Community",
-    title: "Learn together, safely.",
-    body: "Each grade and subject has its own moderated community. There are no private messages and no strangers to find, and anything can be reported.",
+    title: "A moderated space for each subject.",
+    body: "Each grade and subject has a community where the QWILO team posts tips, notices and questions, and learners answer under them. There are no private messages, and anything can be reported.",
   },
 };
 
