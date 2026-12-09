@@ -9,7 +9,9 @@ import Reveal from "../components/Reveal";
 import Board from "../components/Board";
 import { APP_STORE_URL, PLAY_STORE_URL, WEB_APP_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
-import { GET_THE_APP, HOME, STORY } from "../content";
+import { FAQS, GET_THE_APP, HOME, STORY } from "../content";
+import curriculum from "../data/curriculum.json";
+import { topicAnchor } from "../components/TopicList";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -66,7 +68,7 @@ function Heading({ eyebrow, title, body, align = "center", dark = false }: { eye
     <Reveal className={centred ? "mx-auto max-w-3xl text-center" : "max-w-xl"}>
       <p className={`text-sm font-semibold sm:text-base ${dark ? "text-teal-on-dark" : "text-[var(--accent)]"}`}>{eyebrow}</p>
       <h2 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
-      <p className={`mt-5 text-lg sm:text-xl ${centred ? "mx-auto max-w-2xl" : ""} ${dark ? "text-white/70" : "text-[var(--text-muted)]"}`}>{body}</p>
+      {body && <p className={`mt-5 text-lg sm:text-xl ${centred ? "mx-auto max-w-2xl" : ""} ${dark ? "text-white/70" : "text-[var(--text-muted)]"}`}>{body}</p>}
     </Reveal>
   );
 }
@@ -94,6 +96,14 @@ export default function Home() {
                 See how it works ›
               </a>
             </div>
+            <ul aria-label="At a glance" className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[var(--text-muted)] sm:text-[15px]">
+              {h.hero.facts.map((fact) => (
+                <li key={fact} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
 
             <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
               <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5 dark:ring-1 dark:ring-white/15">
@@ -234,14 +244,89 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Why QWILO exists: the short version of the founder's story, leading to /our-story */}
+        {/* Is your topic covered? Grade and subject links into the full topic list on /curriculum */}
+        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+          <Board spots={[{ sketch: "periodic", at: "lt" }, { sketch: "cosGraph", at: "rb" }]} />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Heading eyebrow={h.covered.eyebrow} title={h.covered.title} body={h.covered.body} />
+            <Reveal className="mx-auto mt-12 max-w-3xl space-y-5">
+              {curriculum.grades.map((g) => (
+                <div key={g.grade} className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                  <p className="w-24 shrink-0 font-heading font-bold sm:text-right">{g.label}</p>
+                  <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+                    {["mathematics", "physical-sciences", "life-sciences", "geography"].flatMap((code) => {
+                      const s = g.subjects.find((x) => x.code === code);
+                      return s
+                        ? [
+                            <a
+                              key={code}
+                              href={`/curriculum#${topicAnchor(g.grade, code)}`}
+                              className="inline-flex min-h-11 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                            >
+                              {s.name}
+                            </a>,
+                          ]
+                        : [];
+                    })}
+                  </div>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* For parents and guardians: how learners are kept safe */}
+        <section className="relative isolate py-24 sm:py-32">
+          <Board spots={[{ sketch: "field", at: "rt" }]} />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Heading eyebrow={h.parents.eyebrow} title={h.parents.title} body={h.parents.body} />
+            <Reveal className="mt-8 text-center">
+              <a href="/child-safety" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+                {h.parents.link} ›
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Why it exists: the short version of the founder's story, under a heart, leading to /our-story */}
         <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "foodWeb", at: "lm" }, { sketch: "refraction", at: "rm" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mb-8 flex justify-center">
+              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/20 sm:h-32 sm:w-32">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-1/2 w-1/2"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.9 1.2-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" /></svg>
+              </span>
+            </Reveal>
             <Heading eyebrow={STORY.teaser.eyebrow} title={STORY.teaser.title} body={STORY.teaser.body} />
             <Reveal className="mt-8 text-center">
               <a href="/our-story" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
                 {STORY.teaser.link} ›
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Four common questions, then the full FAQ */}
+        <section className="relative isolate py-24 sm:py-32">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <Heading eyebrow={h.faqs.eyebrow} title={h.faqs.title} body="" />
+            <Reveal className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {h.faqs.picks.map((q) => {
+                const item = FAQS.find((f) => f.q === q);
+                return item ? (
+                  <details key={q} className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                      {item.q}
+                      <span aria-hidden="true" className="text-2xl leading-none text-[var(--text-muted)] transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="pb-5 text-lg text-[var(--text-muted)]">{item.a}</p>
+                  </details>
+                ) : null;
+              })}
+            </Reveal>
+            <Reveal className="mt-8 text-center">
+              <a href="/faq" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+                {h.faqs.link} ›
               </a>
             </Reveal>
           </div>
@@ -292,9 +377,6 @@ export default function Home() {
               </a>
             </div>
           </Reveal>
-          <p className="mt-10 text-center">
-            <a href="/faq" className="font-semibold text-[var(--accent)] hover:underline">Questions parents and learners ask ›</a>
-          </p>
         </section>
       </main>
       <Footer />

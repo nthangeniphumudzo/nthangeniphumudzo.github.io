@@ -1,0 +1,1732 @@
+{
+  "exportedAt": "2026-12-09",
+  "grades": [
+    {
+      "grade": 10,
+      "label": "Grade 10",
+      "subjects": [
+        {
+          "code": "geography",
+          "name": "Geography",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Composition and structure of the atmosphere",
+                  "topics": [
+                    "Composition and importance of the atmosphere",
+                    "Layers of the atmosphere",
+                    "The ozone layer"
+                  ]
+                },
+                {
+                  "title": "Heating of the atmosphere",
+                  "topics": [
+                    "Heating processes: insolation",
+                    "Radiation, conduction and convection",
+                    "Factors that affect temperature",
+                    "The greenhouse effect and global warming",
+                    "Climate change in Africa"
+                  ]
+                },
+                {
+                  "title": "Moisture in the atmosphere",
+                  "topics": [
+                    "Water in the atmosphere",
+                    "Humidity and dew point",
+                    "Clouds",
+                    "Rainfall and other precipitation"
+                  ]
+                },
+                {
+                  "title": "Synoptic weather maps",
+                  "topics": [
+                    "Weather elements",
+                    "Station models",
+                    "Reading a synoptic map"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "The structure of the Earth",
+                  "topics": [
+                    "The internal structure of the Earth",
+                    "Rock types and the rock cycle",
+                    "Intrusive igneous features"
+                  ]
+                },
+                {
+                  "title": "Plate tectonics",
+                  "topics": [
+                    "Continental drift and the evidence",
+                    "Plate mechanics",
+                    "Plate boundaries and landforms",
+                    "World volcanic and earthquake zones"
+                  ]
+                },
+                {
+                  "title": "Folding and faulting",
+                  "topics": [
+                    "Folding",
+                    "Faulting",
+                    "Rift valleys and block mountains"
+                  ]
+                },
+                {
+                  "title": "Earthquakes",
+                  "topics": [
+                    "Causes of earthquakes",
+                    "Measuring and predicting earthquakes",
+                    "Effects of earthquakes and reducing the risk"
+                  ]
+                },
+                {
+                  "title": "Volcanoes",
+                  "topics": [
+                    "Types and structure of volcanoes",
+                    "Impacts of volcanoes"
+                  ]
+                },
+                {
+                  "title": "Map skills and topographic maps",
+                  "topics": [
+                    "Latitude and longitude",
+                    "Scale",
+                    "Map referencing and conventional signs",
+                    "Direction and bearings",
+                    "Contours and landforms",
+                    "Cross-sections and gradient",
+                    "Measuring distance on a map"
+                  ]
+                },
+                {
+                  "title": "Aerial photographs, GIS and atlases",
+                  "topics": [
+                    "Aerial photographs and orthophoto maps",
+                    "GIS and remote sensing",
+                    "Atlases and map projections"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Population distribution and density",
+                  "topics": [
+                    "Distribution and density",
+                    "Factors affecting distribution and density"
+                  ]
+                },
+                {
+                  "title": "Population structure",
+                  "topics": [
+                    "Population indicators",
+                    "Population pyramids"
+                  ]
+                },
+                {
+                  "title": "Population growth",
+                  "topics": [
+                    "World population growth",
+                    "The demographic transition model",
+                    "Overpopulation and managing growth"
+                  ]
+                },
+                {
+                  "title": "Population movements and migration",
+                  "topics": [
+                    "Types of migration",
+                    "Causes and effects of migration",
+                    "Migrants, refugees and attitudes"
+                  ]
+                },
+                {
+                  "title": "HIV and AIDS",
+                  "topics": [
+                    "Infection and prevalence",
+                    "Effects of HIV and AIDS"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Water in the world",
+                  "topics": [
+                    "Water and the hydrological cycle",
+                    "Salt water and fresh water"
+                  ]
+                },
+                {
+                  "title": "The world’s oceans",
+                  "topics": [
+                    "Importance of the oceans",
+                    "Ocean currents",
+                    "Threats and management"
+                  ]
+                },
+                {
+                  "title": "Water management in South Africa",
+                  "topics": [
+                    "Rivers, lakes and dams",
+                    "Water availability and use",
+                    "Managing water sustainably"
+                  ]
+                },
+                {
+                  "title": "Floods",
+                  "topics": [
+                    "Causes of floods",
+                    "Hydrographs",
+                    "Managing floods"
+                  ]
+                },
+                {
+                  "title": "Geographical Skills and Techniques",
+                  "topics": [
+                    "Fieldwork and practical data skills"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "life-sciences",
+          "name": "Life Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "The chemistry of life",
+                  "topics": [
+                    "Inorganic compounds",
+                    "Organic compounds",
+                    "Food tests"
+                  ]
+                },
+                {
+                  "title": "Cells: the basic units of life",
+                  "topics": [
+                    "Cells and cell theory",
+                    "Microscopes",
+                    "Cell structure",
+                    "Movement across membranes"
+                  ]
+                },
+                {
+                  "title": "Cell division: mitosis",
+                  "topics": [
+                    "The cell cycle",
+                    "Mitosis",
+                    "The importance of mitosis",
+                    "Cancer"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Plant and animal tissues",
+                  "topics": [
+                    "Tissues",
+                    "Plant tissues",
+                    "Animal tissues",
+                    "Biotechnology"
+                  ]
+                },
+                {
+                  "title": "Organs: the leaf",
+                  "topics": [
+                    "The leaf"
+                  ]
+                },
+                {
+                  "title": "Support and transport systems in plants",
+                  "topics": [
+                    "Anatomy of dicotyledonous plants",
+                    "Transpiration",
+                    "Uptake and movement of water and minerals"
+                  ]
+                },
+                {
+                  "title": "Support systems in animals",
+                  "topics": [
+                    "Skeletons",
+                    "The human skeleton",
+                    "Connective tissues and joints",
+                    "Muscles",
+                    "Diseases of the skeleton"
+                  ]
+                },
+                {
+                  "title": "Transport systems in mammals",
+                  "topics": [
+                    "The heart and circulation",
+                    "The cardiac cycle and heartbeat",
+                    "Blood vessels",
+                    "The lymphatic system",
+                    "Cardiovascular diseases"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "History of life on Earth",
+                  "topics": [
+                    "Life’s history",
+                    "Fossil formation",
+                    "Methods of dating fossils",
+                    "Life’s history: major events",
+                    "Fossils in South Africa"
+                  ]
+                },
+                {
+                  "title": "Biosphere to ecosystems",
+                  "topics": [
+                    "Biosphere and biomes",
+                    "Ecosystems",
+                    "Energy flow and trophic structure",
+                    "Nutrient cycles",
+                    "Human impact and ecotourism"
+                  ]
+                },
+                {
+                  "title": "Biodiversity and classification",
+                  "topics": [
+                    "Biodiversity",
+                    "Classification schemes",
+                    "Main groupings of living organisms",
+                    "Dichotomous keys"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "mathematics",
+          "name": "Mathematics",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Numbers and exponents",
+                  "topics": [
+                    "The real number system",
+                    "Laws of exponents",
+                    "Rational exponents and surds"
+                  ]
+                },
+                {
+                  "title": "Algebraic expressions",
+                  "topics": [
+                    "Multiplying expressions",
+                    "Factorising",
+                    "Algebraic fractions"
+                  ]
+                },
+                {
+                  "title": "Equations and inequalities",
+                  "topics": [
+                    "Linear and literal equations",
+                    "Quadratic equations",
+                    "Simultaneous equations",
+                    "Linear inequalities"
+                  ]
+                },
+                {
+                  "title": "Number patterns",
+                  "topics": [
+                    "Patterns and the constant difference",
+                    "The general term",
+                    "Solving problems with patterns"
+                  ]
+                },
+                {
+                  "title": "Functions and graphs",
+                  "topics": [
+                    "Functions and notation",
+                    "The straight line y = ax + q",
+                    "The parabola y = ax² + q",
+                    "The hyperbola y = a/x + q",
+                    "The exponential function y = bˣ + q"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Finance, growth and decay",
+                  "topics": [
+                    "Simple interest",
+                    "Compound interest, growth and decay",
+                    "Hire purchase and inflation",
+                    "Exchange rates"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "topics": [
+                    "Trigonometric ratios",
+                    "Special angles and solving triangles",
+                    "Trigonometric identities",
+                    "Problems in two dimensions",
+                    "Graphs of the trigonometric functions"
+                  ]
+                },
+                {
+                  "title": "Analytical geometry",
+                  "topics": [
+                    "The distance between two points",
+                    "The midpoint of a line segment",
+                    "Gradient, parallel lines and collinear points"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Euclidean geometry",
+                  "topics": [
+                    "Angles and parallel lines",
+                    "Triangles",
+                    "Quadrilaterals",
+                    "The midpoint theorem"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "topics": [
+                    "Measures of central tendency",
+                    "Grouped data",
+                    "Five-number summary and spread",
+                    "Comparing data sets"
+                  ]
+                },
+                {
+                  "title": "Probability",
+                  "topics": [
+                    "Probability and relative frequency",
+                    "Venn diagrams",
+                    "Mutually exclusive and complementary events"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Measurement",
+                  "topics": [
+                    "Prisms and cylinders",
+                    "Spheres, cones and pyramids",
+                    "The effect of changing dimensions"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "physical-sciences",
+          "name": "Physical Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Classification of matter",
+                  "topics": [
+                    "Materials",
+                    "Mixtures",
+                    "Pure substances",
+                    "Names and formulae of substances",
+                    "Metals, metalloids and non-metals",
+                    "Electrical conductors, semi-conductors and insulators",
+                    "Thermal conductors and insulators",
+                    "Magnetic and non-magnetic materials"
+                  ]
+                },
+                {
+                  "title": "States of matter and the KMT",
+                  "topics": [
+                    "States of matter",
+                    "The kinetic molecular theory"
+                  ]
+                },
+                {
+                  "title": "The atom",
+                  "topics": [
+                    "Models of the atom",
+                    "Atomic mass and diameter",
+                    "Structure of the atom",
+                    "Isotopes",
+                    "Electronic configuration",
+                    "Building a model of an atom"
+                  ]
+                },
+                {
+                  "title": "The periodic table",
+                  "topics": [
+                    "Groups and periods",
+                    "Trends in the table",
+                    "Chemical properties of the groups"
+                  ]
+                },
+                {
+                  "title": "Chemical bonding",
+                  "topics": [
+                    "Introduction to chemical bonding",
+                    "Lewis structures",
+                    "Covalent bonding",
+                    "Ionic bonding",
+                    "Metallic bonding",
+                    "Writing formulae"
+                  ]
+                },
+                {
+                  "title": "Transverse pulses",
+                  "topics": [
+                    "Pulses: amplitude and length",
+                    "Transverse pulses",
+                    "Superposition of pulses"
+                  ]
+                },
+                {
+                  "title": "Transverse waves",
+                  "topics": [
+                    "What is a transverse wave?",
+                    "Crests and troughs",
+                    "Amplitude",
+                    "Wavelength and phase",
+                    "Period and frequency",
+                    "Speed of a transverse wave"
+                  ]
+                },
+                {
+                  "title": "Longitudinal waves",
+                  "topics": [
+                    "Introduction and key concepts",
+                    "Compression and rarefaction",
+                    "Wavelength and amplitude",
+                    "Period and frequency",
+                    "Speed of a longitudinal wave"
+                  ]
+                },
+                {
+                  "title": "Sound",
+                  "topics": [
+                    "Introduction",
+                    "Speed of sound",
+                    "Characteristics of a sound wave",
+                    "Ultrasound"
+                  ]
+                },
+                {
+                  "title": "Electromagnetic radiation",
+                  "topics": [
+                    "What is electromagnetic radiation?",
+                    "Wave-like nature of EM radiation",
+                    "Electromagnetic spectrum",
+                    "Penetrating ability of EM radiation",
+                    "Particle-like nature of EM radiation"
+                  ]
+                },
+                {
+                  "title": "The particles that substances are made of",
+                  "topics": [
+                    "The atom as the building block of matter",
+                    "Compounds",
+                    "Representing molecules"
+                  ]
+                },
+                {
+                  "title": "Physical and chemical change",
+                  "topics": [
+                    "Introduction",
+                    "Conservation of atoms and mass in reactions",
+                    "Law of constant composition"
+                  ]
+                },
+                {
+                  "title": "Representing chemical change",
+                  "topics": [
+                    "Introduction",
+                    "Balancing chemical equations"
+                  ]
+                },
+                {
+                  "title": "Magnetism",
+                  "topics": [
+                    "Magnetic fields",
+                    "Permanent magnets",
+                    "The compass"
+                  ]
+                },
+                {
+                  "title": "Electrostatics",
+                  "topics": [
+                    "Two kinds of charge",
+                    "Conservation of charge",
+                    "Quantisation of charge"
+                  ]
+                },
+                {
+                  "title": "Electric circuits",
+                  "topics": [
+                    "Potential difference and emf",
+                    "Current",
+                    "Resistance",
+                    "Resistors in series",
+                    "Resistors in parallel"
+                  ]
+                },
+                {
+                  "title": "Reactions in aqueous solution",
+                  "topics": [
+                    "Introduction",
+                    "Ions in aqueous solution",
+                    "Electrolytes, ionisation and conductivity",
+                    "Precipitation reactions",
+                    "Other types of reactions"
+                  ]
+                },
+                {
+                  "title": "Quantitative aspects of chemical change",
+                  "topics": [
+                    "Atomic mass and the mole",
+                    "Composition",
+                    "Amount of substance",
+                    "Stoichiometric calculations"
+                  ]
+                },
+                {
+                  "title": "Vectors and scalars",
+                  "topics": [
+                    "Introduction to vectors and scalars",
+                    "Graphical representation of vectors",
+                    "Properties of vectors",
+                    "Techniques of vector addition"
+                  ]
+                },
+                {
+                  "title": "Motion in one dimension",
+                  "topics": [
+                    "Reference frame",
+                    "Speed and velocity",
+                    "Acceleration",
+                    "Instantaneous velocity and speed",
+                    "Description of motion",
+                    "Equations of motion"
+                  ]
+                },
+                {
+                  "title": "Energy",
+                  "topics": [
+                    "Potential energy",
+                    "Kinetic energy",
+                    "Mechanical energy",
+                    "Conservation of mechanical energy"
+                  ]
+                },
+                {
+                  "title": "Chemical systems",
+                  "topics": [
+                    "Introduction",
+                    "Interactions of the hydrosphere",
+                    "Exploring the hydrosphere",
+                    "The importance of the hydrosphere",
+                    "Threats to the hydrosphere",
+                    "How pure is our water?"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "label": "Grade 11",
+      "subjects": [
+        {
+          "code": "geography",
+          "name": "Geography",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "The Earth’s energy balance",
+                  "topics": [
+                    "Insolation and the energy balance",
+                    "Factors affecting insolation",
+                    "Heat transfer in the atmosphere",
+                    "Albedo and the greenhouse effect"
+                  ]
+                },
+                {
+                  "title": "Global air circulation",
+                  "topics": [
+                    "Pressure belts and the three-cell model",
+                    "Surface winds and the Coriolis effect",
+                    "Ocean currents"
+                  ]
+                },
+                {
+                  "title": "Africa’s weather and climate",
+                  "topics": [
+                    "Climate regions of Africa",
+                    "The ITCZ and seasonal rainfall",
+                    "Ocean currents and Africa’s climate",
+                    "El Niño and La Niña"
+                  ]
+                },
+                {
+                  "title": "Drought and desertification",
+                  "topics": [
+                    "Causes of drought",
+                    "Desertification",
+                    "Impacts and management of drought and desertification"
+                  ]
+                },
+                {
+                  "title": "Synoptic weather maps",
+                  "topics": [
+                    "Isobars and pressure systems",
+                    "Fronts and weather systems over South Africa",
+                    "Interpreting a synoptic weather map"
+                  ]
+                },
+                {
+                  "title": "Aerial photographs and orthophoto maps",
+                  "topics": [
+                    "Types of aerial photographs",
+                    "Scale of an aerial photograph",
+                    "Orthophoto maps and interpreting features"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Topography of horizontally layered rocks",
+                  "topics": [
+                    "Horizontally layered rock and its landforms",
+                    "Dolerite intrusions in the Karoo",
+                    "Features of horizontally layered landscapes"
+                  ]
+                },
+                {
+                  "title": "Topography of inclined rock strata",
+                  "topics": [
+                    "Folding and fold structures",
+                    "Inclined strata landforms: cuesta, hogsback and homocline",
+                    "Faulting and its landforms"
+                  ]
+                },
+                {
+                  "title": "Topography of massive igneous rocks",
+                  "topics": [
+                    "Intrusive and extrusive igneous rocks",
+                    "Granite landforms",
+                    "Dykes, sills and volcanic features"
+                  ]
+                },
+                {
+                  "title": "Slopes",
+                  "topics": [
+                    "Slope elements",
+                    "Slope profiles and gradient",
+                    "Models of slope development"
+                  ]
+                },
+                {
+                  "title": "Mass movements and human responses",
+                  "topics": [
+                    "Types of mass movement",
+                    "Causes of mass movement",
+                    "Human responses to mass movement"
+                  ]
+                },
+                {
+                  "title": "Map techniques and fieldwork",
+                  "topics": [
+                    "Cross sections and intervisibility",
+                    "Gradient, distance and area on maps",
+                    "Fieldwork"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "The concept of development",
+                  "topics": [
+                    "What is development?",
+                    "Indicators of development",
+                    "Developed and developing countries"
+                  ]
+                },
+                {
+                  "title": "Frameworks for development",
+                  "topics": [
+                    "The Sustainable Development Goals",
+                    "African frameworks: Agenda 2063 and NEPAD",
+                    "South Africa’s National Development Plan"
+                  ]
+                },
+                {
+                  "title": "Trade and development",
+                  "topics": [
+                    "Trade patterns and the balance of trade",
+                    "Free trade, protection and fair trade",
+                    "Trade blocs and globalisation"
+                  ]
+                },
+                {
+                  "title": "Development issues and challenges",
+                  "topics": [
+                    "Poverty and inequality",
+                    "Health: HIV/AIDS, malaria and tuberculosis",
+                    "Food security and debt"
+                  ]
+                },
+                {
+                  "title": "The role of development aid",
+                  "topics": [
+                    "Types of aid",
+                    "Advantages and disadvantages of aid"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Using resources",
+                  "topics": [
+                    "Types of resources",
+                    "Sustainable use of resources",
+                    "The ecological footprint"
+                  ]
+                },
+                {
+                  "title": "Soil and soil erosion",
+                  "topics": [
+                    "Soil composition and profile",
+                    "Causes of soil erosion",
+                    "Soil conservation methods"
+                  ]
+                },
+                {
+                  "title": "Conventional energy sources",
+                  "topics": [
+                    "Coal",
+                    "Oil and natural gas",
+                    "Nuclear power",
+                    "Environmental impacts of conventional energy"
+                  ]
+                },
+                {
+                  "title": "Non-conventional energy sources",
+                  "topics": [
+                    "Solar and wind energy",
+                    "Hydro-electric, geothermal and biomass energy",
+                    "Advantages and limits of renewable energy"
+                  ]
+                },
+                {
+                  "title": "Energy management in South Africa",
+                  "topics": [
+                    "South Africa’s energy mix and Eskom",
+                    "Load shedding: causes and effects",
+                    "Saving energy and the way forward"
+                  ]
+                },
+                {
+                  "title": "Geographical information systems",
+                  "topics": [
+                    "What is GIS?",
+                    "Vector and raster data, GPS and remote sensing",
+                    "Applications of GIS"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "life-sciences",
+          "name": "Life Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Micro-organisms",
+                  "topics": [
+                    "Viruses and bacteria",
+                    "Protists",
+                    "Fungi"
+                  ]
+                },
+                {
+                  "title": "Biodiversity of plants",
+                  "topics": [
+                    "Mosses and ferns",
+                    "Seed plants (spermatophytes)",
+                    "Asexual and sexual reproduction in plants"
+                  ]
+                },
+                {
+                  "title": "Biodiversity of animals",
+                  "topics": [
+                    "Body plans and modes of living",
+                    "Porifera and Cnidaria",
+                    "Platyhelminthes and Annelida",
+                    "Arthropoda and Chordata"
+                  ]
+                },
+                {
+                  "title": "Energy transformations to sustain life",
+                  "topics": [
+                    "Photosynthesis",
+                    "Factors affecting photosynthesis",
+                    "Investigating photosynthesis",
+                    "Aerobic respiration",
+                    "Anaerobic respiration"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Animal nutrition",
+                  "topics": [
+                    "Mechanical and chemical digestion",
+                    "Absorption and assimilation"
+                  ]
+                },
+                {
+                  "title": "Gaseous exchange",
+                  "topics": [
+                    "Structure of the respiratory system",
+                    "The breathing mechanism",
+                    "Gaseous exchange in the alveoli"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Excretion",
+                  "topics": [
+                    "Excretion and excretory organs",
+                    "Structure of the kidney and nephron",
+                    "Urine formation",
+                    "Kidney problems and treatment"
+                  ]
+                },
+                {
+                  "title": "Homeostasis and the nervous system",
+                  "topics": [
+                    "Homeostasis and negative feedback",
+                    "Central and peripheral nervous system",
+                    "Neuron and reflex arc",
+                    "The brain"
+                  ]
+                },
+                {
+                  "title": "Population ecology",
+                  "topics": [
+                    "Population size and density",
+                    "Population growth curves and limiting factors",
+                    "Interactions between organisms",
+                    "Social organisation and succession",
+                    "Human population growth"
+                  ]
+                },
+                {
+                  "title": "Human impact on the environment",
+                  "topics": [
+                    "Atmosphere and climate change",
+                    "Water availability and quality",
+                    "Loss of biodiversity"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "mathematics",
+          "name": "Mathematics",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Exponents and Surds",
+                  "topics": [
+                    "Rational exponents",
+                    "Simplifying and operating with surds",
+                    "Equations involving surds"
+                  ]
+                },
+                {
+                  "title": "Algebraic Expressions",
+                  "topics": [
+                    "Factorisation and algebraic fractions",
+                    "Products, identities and simplification"
+                  ]
+                },
+                {
+                  "title": "Equations and Inequalities",
+                  "topics": [
+                    "Completing the square and quadratic formula",
+                    "Nature of quadratic roots",
+                    "Quadratic inequalities and simultaneous equations"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "topics": [
+                    "Reduction formulae and identities",
+                    "Trigonometric equations",
+                    "General solutions of trigonometric equations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Functions and Graphs",
+                  "topics": [
+                    "Quadratic and hyperbola transformations",
+                    "Exponential function transformations",
+                    "Trigonometric graphs and transformations",
+                    "Average gradient and gradient at a point"
+                  ]
+                },
+                {
+                  "title": "Analytical Geometry",
+                  "topics": [
+                    "Gradient, distance and midpoint in proofs",
+                    "Equations of lines and perpendicular relationships",
+                    "Coordinate geometry of triangles and quadrilaterals"
+                  ]
+                },
+                {
+                  "title": "Euclidean Geometry",
+                  "topics": [
+                    "Chords, centre and perpendicular bisectors",
+                    "Angles in circles and cyclic quadrilaterals",
+                    "Tangents and circle theorems"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Trigonometry: Sine, Cosine and Area Rules",
+                  "topics": [
+                    "Sine rule",
+                    "Cosine rule",
+                    "Area rule and two-dimensional problems"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "topics": [
+                    "Grouped data and frequency graphs",
+                    "Ogives and cumulative frequency",
+                    "Variance, standard deviation and distribution shape",
+                    "Outliers and statistical interpretation"
+                  ]
+                },
+                {
+                  "title": "Probability",
+                  "topics": [
+                    "Addition rule and mutually exclusive events",
+                    "Independent and dependent events",
+                    "Tree diagrams and three-event problems"
+                  ]
+                },
+                {
+                  "title": "Finance, Growth and Decay",
+                  "topics": [
+                    "Compound growth and effective interest",
+                    "Simple and compound decay",
+                    "Exchange rates and financial context"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "physical-sciences",
+          "name": "Physical Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Vectors in two dimensions",
+                  "topics": [
+                    "Vectors and resultants in one dimension",
+                    "Resultant of perpendicular vectors",
+                    "Components of a vector",
+                    "Resultant by the component method",
+                    "Closed vector diagrams and equilibrium"
+                  ]
+                },
+                {
+                  "title": "Newton’s laws",
+                  "topics": [
+                    "Forces and free-body diagrams",
+                    "Static and kinetic friction",
+                    "Newton's first and second laws",
+                    "Inclined planes",
+                    "Newton's third law",
+                    "Connected objects"
+                  ]
+                },
+                {
+                  "title": "Universal gravitation",
+                  "topics": [
+                    "Gravity pulls every mass",
+                    "The gravitational force formula",
+                    "The inverse-square law",
+                    "Mass and weight",
+                    "Gravitational acceleration on planets"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Geometrical optics",
+                  "topics": [
+                    "Refraction and refractive index",
+                    "Snell’s law",
+                    "The critical angle",
+                    "Total internal reflection"
+                  ]
+                },
+                {
+                  "title": "Wavefronts and diffraction",
+                  "topics": [
+                    "Wavefronts",
+                    "Huygens’ principle",
+                    "Diffraction through a slit",
+                    "Sound and light diffraction"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Electrostatics",
+                  "topics": [
+                    "Coulomb’s law",
+                    "Coulomb’s law in two dimensions",
+                    "Electric field",
+                    "Net electric field"
+                  ]
+                },
+                {
+                  "title": "Electromagnetism",
+                  "topics": [
+                    "The magnetic field of a straight wire",
+                    "The magnetic field of a solenoid",
+                    "Magnetic flux",
+                    "Faraday’s law of induction",
+                    "Lenz’s law"
+                  ]
+                },
+                {
+                  "title": "Electric circuits",
+                  "topics": [
+                    "Ohm’s law",
+                    "Resistors in series and parallel",
+                    "Electrical power and energy",
+                    "emf and internal resistance"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Atomic combinations",
+                  "topics": [
+                    "Lewis structures, covalent and dative bonds",
+                    "Molecular shape (VSEPR)",
+                    "Electronegativity and polarity",
+                    "Bond length and bond energy"
+                  ]
+                },
+                {
+                  "title": "Intermolecular forces",
+                  "topics": [
+                    "What intermolecular forces are",
+                    "London (dispersion) forces",
+                    "Dipole-dipole forces and hydrogen bonds",
+                    "Intermolecular forces and boiling point"
+                  ]
+                },
+                {
+                  "title": "Ideal gases",
+                  "topics": [
+                    "The kinetic model and pressure",
+                    "Temperature in kelvin",
+                    "Boyle’s law",
+                    "Charles’s law",
+                    "The combined gas law"
+                  ]
+                },
+                {
+                  "title": "Quantitative aspects of chemical change",
+                  "topics": [
+                    "The mole and molar mass",
+                    "Molar volume and concentration",
+                    "Percentage composition and formulae",
+                    "Reacting quantities",
+                    "Limiting reagent and percentage yield"
+                  ]
+                },
+                {
+                  "title": "Energy and chemical change",
+                  "topics": [
+                    "Exothermic and endothermic reactions",
+                    "Reading an energy profile",
+                    "Activation energy and the activated complex",
+                    "Catalysts"
+                  ]
+                },
+                {
+                  "title": "Acids and bases",
+                  "topics": [
+                    "Acid-base theories and conjugate pairs",
+                    "Acid strength and pH",
+                    "Reactions of acids",
+                    "Neutralisation and titration"
+                  ]
+                },
+                {
+                  "title": "Oxidation and reduction",
+                  "topics": [
+                    "The rules for oxidation numbers",
+                    "Calculating oxidation numbers",
+                    "Oxidation and reduction",
+                    "Redox reactions and half-reactions"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "label": "Grade 12",
+      "subjects": [
+        {
+          "code": "geography",
+          "name": "Geography",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Geographical Skills and Techniques",
+                  "topics": [
+                    "Mapwork techniques",
+                    "Topographic maps",
+                    "Aerial photographs and orthophoto maps",
+                    "Geographical Information Systems (GIS)"
+                  ]
+                },
+                {
+                  "title": "Climate and Weather",
+                  "topics": [
+                    "Mid-latitude cyclones",
+                    "Tropical cyclones",
+                    "Subtropical anticyclones",
+                    "Urban climates"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Geomorphology",
+                  "topics": [
+                    "Drainage systems in South Africa",
+                    "Fluvial processes",
+                    "Catchment and river management"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Settlement Geography",
+                  "topics": [
+                    "Study of settlements",
+                    "Rural settlements",
+                    "Rural settlement issues",
+                    "Urban settlements",
+                    "Urban settlement issues"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Economic Geography of South Africa",
+                  "topics": [
+                    "Structure of the economy",
+                    "Agriculture",
+                    "Mining",
+                    "Secondary and tertiary sectors",
+                    "Strategies for industrial development",
+                    "Informal sector"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "life-sciences",
+          "name": "Life Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "DNA: The Code of Life",
+                  "topics": [
+                    "DNA structure and replication",
+                    "RNA and protein synthesis",
+                    "Mutations and genetic variation"
+                  ]
+                },
+                {
+                  "title": "Meiosis",
+                  "topics": [
+                    "Meiosis and chromosome behaviour",
+                    "Sources of genetic variation in meiosis",
+                    "Meiosis errors and significance"
+                  ]
+                },
+                {
+                  "title": "Reproduction in Vertebrates",
+                  "topics": [
+                    "External and internal fertilisation",
+                    "Amniotic eggs and reproductive modes",
+                    "Embryonic development and parental care"
+                  ]
+                },
+                {
+                  "title": "Human Reproduction",
+                  "topics": [
+                    "Male reproductive system and gamete formation",
+                    "Female reproductive system and ovarian cycle",
+                    "Fertilisation, pregnancy and birth",
+                    "Reproductive health and assisted reproduction"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Genetics and Inheritance",
+                  "topics": [
+                    "Key genetics concepts and Mendelian inheritance",
+                    "Monohybrid crosses and probability",
+                    "Non-Mendelian inheritance and sex determination",
+                    "Pedigrees, genetic variation and applications"
+                  ]
+                },
+                {
+                  "title": "Responding to the Environment: Humans",
+                  "topics": [
+                    "The nervous system and neurons",
+                    "Nerve impulses and synapses",
+                    "Reflex actions and coordination",
+                    "The human eye",
+                    "The human ear and balance"
+                  ]
+                },
+                {
+                  "title": "The Human Endocrine System",
+                  "topics": [
+                    "Endocrine glands and hormones",
+                    "Blood glucose regulation",
+                    "Hormones in growth, stress and reproduction",
+                    "Hormonal imbalance and feedback"
+                  ]
+                },
+                {
+                  "title": "Homeostasis in Humans",
+                  "topics": [
+                    "Negative feedback and homeostasis",
+                    "Thermoregulation",
+                    "Water and salt balance",
+                    "Blood glucose and carbon dioxide balance"
+                  ]
+                },
+                {
+                  "title": "Responding to the Environment: Plants",
+                  "topics": [
+                    "Plant growth responses and tropisms",
+                    "Auxins and plant responses",
+                    "Other plant hormones and plant defences"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Evolution",
+                  "topics": [
+                    "Evidence for evolution",
+                    "Lamarckism, Darwinism and modern explanations",
+                    "Natural selection and speciation",
+                    "Punctuated equilibrium and artificial selection",
+                    "Human evolution"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Environmental Impact: Consolidation",
+                  "topics": [
+                    "Review: human impact on the environment"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "mathematics",
+          "name": "Mathematics",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Patterns, Sequences and Series",
+                  "topics": [
+                    "Arithmetic and geometric sequences",
+                    "Sigma notation and series sums",
+                    "Infinite geometric series"
+                  ]
+                },
+                {
+                  "title": "Functions and Graphs",
+                  "topics": [
+                    "Functions, domain and range",
+                    "Inverse functions",
+                    "Exponential functions and transformations",
+                    "Logarithmic functions and laws"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "topics": [
+                    "Compound-angle identities",
+                    "Double-angle identities",
+                    "Trigonometric equations and general solutions",
+                    "Two- and three-dimensional trigonometry"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Euclidean Geometry",
+                  "topics": [
+                    "Circle theorems and angle relationships",
+                    "Euclidean geometry proofs and riders"
+                  ]
+                },
+                {
+                  "title": "Analytical Geometry",
+                  "topics": [
+                    "Gradient, distance and midpoint review",
+                    "Equation of a circle and coordinate relationships",
+                    "Analytical geometry problem solving"
+                  ]
+                },
+                {
+                  "title": "Differential Calculus",
+                  "topics": [
+                    "Average and instantaneous rate of change",
+                    "First principles and derivative rules",
+                    "Tangents and normals",
+                    "Increasing, decreasing and stationary points",
+                    "Second derivative, concavity and optimisation"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Finance, Growth and Decay",
+                  "topics": [
+                    "Annuities and future value",
+                    "Present value, loans and repayments",
+                    "Comparing financial options"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "topics": [
+                    "Measures of central tendency and dispersion",
+                    "Cumulative graphs and distribution shape",
+                    "Scatter plots, correlation and outliers"
+                  ]
+                },
+                {
+                  "title": "Counting and Probability",
+                  "topics": [
+                    "Fundamental counting principle",
+                    "Permutations and arrangements",
+                    "Probability rules and combined events"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "physical-sciences",
+          "name": "Physical Sciences",
+          "terms": [
+            {
+              "term": 1,
+              "chapters": [
+                {
+                  "title": "Momentum and impulse",
+                  "topics": [
+                    "Momentum",
+                    "Newton’s second law and change in momentum",
+                    "Conservation of momentum",
+                    "Elastic and inelastic collisions",
+                    "Impulse and road safety"
+                  ]
+                },
+                {
+                  "title": "Vertical projectile motion",
+                  "topics": [
+                    "Free fall and the equations of motion",
+                    "An object thrown upwards",
+                    "Graphs of vertical projectile motion"
+                  ]
+                },
+                {
+                  "title": "Work, energy and power",
+                  "topics": [
+                    "Work and net work",
+                    "The work–energy theorem",
+                    "Conservation of energy and non-conservative forces",
+                    "Power"
+                  ]
+                },
+                {
+                  "title": "Organic molecular structures",
+                  "topics": [
+                    "Functional groups and homologous series",
+                    "Naming organic compounds (IUPAC)",
+                    "Structural isomers"
+                  ]
+                },
+                {
+                  "title": "Physical properties of organic compounds",
+                  "topics": [
+                    "Intermolecular forces in organic compounds",
+                    "Boiling and melting points",
+                    "Vapour pressure and solubility"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "chapters": [
+                {
+                  "title": "Organic reactions",
+                  "topics": [
+                    "Substitution and combustion",
+                    "Addition reactions of alkenes",
+                    "Elimination reactions",
+                    "Esterification",
+                    "Addition polymers"
+                  ]
+                },
+                {
+                  "title": "Rates of reaction",
+                  "topics": [
+                    "Reaction rate",
+                    "Factors affecting reaction rate",
+                    "Collision theory and activation energy"
+                  ]
+                },
+                {
+                  "title": "Chemical equilibrium",
+                  "topics": [
+                    "Reversible reactions and dynamic equilibrium",
+                    "The equilibrium constant",
+                    "Le Chatelier’s principle",
+                    "Equilibrium in industry: the Haber process"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "chapters": [
+                {
+                  "title": "Acids and bases",
+                  "topics": [
+                    "Acid–base theory and conjugate pairs",
+                    "pH and the ionisation of water",
+                    "Neutralisation and titration",
+                    "Salt hydrolysis"
+                  ]
+                },
+                {
+                  "title": "Electrostatics",
+                  "topics": [
+                    "Coulomb’s law",
+                    "Electric field",
+                    "Net electric field of two charges"
+                  ]
+                },
+                {
+                  "title": "Electric circuits",
+                  "topics": [
+                    "EMF and internal resistance",
+                    "Circuit calculations with internal resistance",
+                    "Power and energy in circuits"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "chapters": [
+                {
+                  "title": "Electrodynamics",
+                  "topics": [
+                    "Faraday’s law of induction",
+                    "Generators",
+                    "Electric motors",
+                    "Alternating current and rms values"
+                  ]
+                },
+                {
+                  "title": "Electrochemistry",
+                  "topics": [
+                    "Galvanic cells",
+                    "Standard electrode potentials and cell emf",
+                    "Electrolytic cells",
+                    "Applications of electrolysis"
+                  ]
+                },
+                {
+                  "title": "The Doppler effect",
+                  "topics": [
+                    "What is the Doppler effect?",
+                    "Doppler calculations",
+                    "Applications of the Doppler effect"
+                  ]
+                },
+                {
+                  "title": "Optical phenomena and properties of matter",
+                  "topics": [
+                    "The photoelectric effect",
+                    "Photoelectric effect calculations",
+                    "Emission and absorption spectra"
+                  ]
+                },
+                {
+                  "title": "The chemical industry: fertilisers",
+                  "topics": [
+                    "Fertilisers and the nutrients plants need",
+                    "Industrial production of fertilisers and environmental effects"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

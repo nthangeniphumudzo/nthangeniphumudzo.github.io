@@ -21,7 +21,9 @@ export const HERO = {
 export const HOME = {
   hero: {
     title: "CAPS lessons, one idea at a time.",
-    body: "Short animated lessons, quizzes and past papers for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography. Topics follow the school teaching plan, term by term, and work offline once a term is downloaded.",
+    body: "Short animated lessons, quizzes and past papers for Mathematics, Physical Sciences, Life Sciences and Geography. Topics follow the school teaching plan, term by term.",
+    /* The facts strip under the buttons: information, not slogans. */
+    facts: ["Grades 10 to 12", "CAPS", "Works offline, also during load shedding", "Sign in with Google or Apple, no password"],
   },
   how: {
     eyebrow: "How it works",
@@ -71,6 +73,24 @@ export const HOME = {
     eyebrow: "Community",
     title: "A moderated space for each subject.",
     body: "Each grade and subject has a community where the team posts tips, notices and questions, and learners answer under them. There are no private messages, and anything can be reported.",
+  },
+  covered: {
+    eyebrow: "Curriculum",
+    title: "Is your topic covered?",
+    body: "Every topic is listed by grade and subject, term by term. Choose yours to see the list.",
+  },
+  parents: {
+    eyebrow: "For parents and guardians",
+    title: "No private messages.",
+    body: "Learners cannot message each other privately or look each other up. There is no location sharing and no public profile. Communities are moderated, and every post and comment can be reported.",
+    link: "How learners are kept safe",
+  },
+  faqs: {
+    eyebrow: "Questions",
+    title: "Common questions",
+    /* Shown on the home page, in this order, from FAQS below. */
+    picks: ["How much data does it use?", "How do I sign in?", "Who can learners talk to?", "Which devices does it work on?"],
+    link: "All questions",
   },
 };
 
@@ -238,7 +258,7 @@ export const COMMUNITY_POINTS = [
 export const FAQS = [
   {
     q: "Is QWILO free?",
-    a: "Yes. Downloading Qwilo is free, and so are the lessons, topic quizzes, Easy challenges, past papers, the planner and the community. Qwilo Plus is an optional subscription (monthly, every 3 months or yearly) that adds Ask Qwilo, Advanced challenges and a second note on each lesson slide. Prices are shown in the app before you buy.",
+    a: "Yes. Downloading Qwilo is free, and so are the lessons, topic quizzes, Easy challenges, past papers, the planner and the community. Qwilo Plus is an optional subscription that adds Ask Qwilo, Advanced challenges and a second note on each lesson slide. It costs R49.99 a month, R129.99 for 3 months or R399.99 a year, and the price is shown in the app before you pay.",
   },
   {
     q: "Which grades and subjects does it cover?",
@@ -266,7 +286,7 @@ export const FAQS = [
   },
   {
     q: "Who can learners talk to?",
-    a: "Other learners in the same grade and subject, in the community. Posts there come from the QWILO team.",
+    a: "Other learners in the same grade and subject, in that subject's community, and only in the open: there are no private messages. The QWILO team writes the posts, and learners answer, comment and vote under them. The community is moderated, and anything can be reported.",
   },
   {
     q: "Does QWILO replace the teacher or the textbook?",
@@ -278,7 +298,7 @@ export const FAQS = [
   },
   {
     q: "Which devices does it work on?",
-    a: "iPhone, iPad and Android phones. A web version for phone, tablet and laptop will follow.",
+    a: "iPhone, iPad and Android phones, and any web browser at learn.qwilo.co.za on a phone, tablet or computer, with the same account. Downloading a term to study offline is done in the app; the web version needs a connection.",
   },
 ];
 
