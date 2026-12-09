@@ -14,18 +14,19 @@ export const HERO = {
   sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
 };
 
-/* The home page (routes/home.tsx) tells one story, top to bottom: what QWILO is, then the steps a learner takes
+/* The home page (routes/home.tsx) tells one story, top to bottom: what the app does, then the steps a learner takes
    through a topic, in order (learn, ask, note, check, plan, practise), then what else is in the app, why QWILO
-   exists, and where to get it. Describe what the app does; no selling lines. */
+   exists, and where to get it. Describe what the app does; no selling lines, and no "QWILO is…" (the reader knows
+   where they are; feature and plan names like Ask Qwilo and Qwilo Plus are fine). */
 export const HOME = {
   hero: {
     title: "CAPS lessons, one idea at a time.",
-    body: "QWILO is a study app for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography. It follows the school teaching plan, term by term, and works offline once a term is downloaded.",
+    body: "Short animated lessons, quizzes and past papers for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography. Topics follow the school teaching plan, term by term, and work offline once a term is downloaded.",
   },
   how: {
     eyebrow: "How it works",
     title: "From your first lesson to the exam.",
-    body: "This is what a learner does in QWILO, step by step.",
+    body: "What a learner does, step by step.",
   },
   lessons: {
     eyebrow: "1 · Learn a topic",
@@ -69,7 +70,7 @@ export const HOME = {
   community: {
     eyebrow: "Community",
     title: "A moderated space for each subject.",
-    body: "Each grade and subject has a community where the QWILO team posts tips, notices and questions, and learners answer under them. There are no private messages, and anything can be reported.",
+    body: "Each grade and subject has a community where the team posts tips, notices and questions, and learners answer under them. There are no private messages, and anything can be reported.",
   },
 };
 
@@ -96,7 +97,7 @@ export const LESSON_PARTS = {
 /* "Get the app" at the foot of the home page. */
 export const GET_THE_APP = {
   title: "Get the app",
-  intro: "QWILO is free to download on the App Store for iPhone and iPad, and on Google Play for Android.",
+  intro: "Free to download on the App Store for iPhone and iPad, and on Google Play for Android.",
 };
 
 /* The AI tutor, described as it works. */
@@ -302,9 +303,9 @@ export const LEGAL_LINKS = [
    the founder has told us, and nothing that identifies his sister, who is a learner. */
 export const STORY = {
   teaser: {
-    eyebrow: "Why QWILO exists",
+    eyebrow: "Why it exists",
     title: "It began with a brother, far from home.",
-    body: "Our founder grew up in a remote, rural part of Limpopo, where a learner's results can depend on signal, data and money as much as on effort. When his little sister reached high school, he built QWILO so he could be there for her from the other side of the country. Then he built it for every learner like her.",
+    body: "Our founder grew up in a remote, rural part of Limpopo, where a learner's results can depend on signal, data and money as much as on effort. When his little sister reached high school, he built the app so he could be there for her from the other side of the country. Then he built it for every learner like her.",
     link: "Read our story",
   },
   title: "Why QWILO exists",

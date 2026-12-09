@@ -21,10 +21,43 @@ export function meta(_: Route.MetaArgs) {
 }
 
 /*
- * The home page tells one story: what QWILO is, then the six steps a learner takes through a topic (each with the
+ * The home page tells one story: what the app does, then the six steps a learner takes through a topic (each with the
  * real screen), then what else is in the app, why it exists and where to get it. The screenshots are real ones from the app (public/screens/app); the lessons and the notes
  * walkthrough are drawn live. Copy lives in content.ts (HOME).
  */
+
+/**
+ * "CAPS" wearing a cap: a blue graduation cap sits on the C of the first "CAPS" in the text. The cap is drawn in em
+ * units, so it scales with the heading on every screen; it is decoration only, and the heading reads as plain text.
+ */
+function CapsWithCap({ text }: { text: string }) {
+  const at = text.indexOf("CAPS");
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="relative inline-block">
+        C
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 72"
+          className="pointer-events-none absolute left-[-0.14em] top-[-0.3em] w-[0.9em] -rotate-[14deg] text-[#2563eb] dark:text-[#3b82f6]"
+        >
+          {/* The band that sits on the head */}
+          <path d="M26 30 V47 C26 56 74 56 74 47 V30 Z" fill="currentColor" style={{ filter: "brightness(0.7)" }} />
+          {/* The flat square board, seen at an angle */}
+          <path d="M50 4 L97 23 L50 42 L3 23 Z" fill="currentColor" />
+          <path d="M50 4 L97 23 L50 42 L3 23 Z" fill="none" stroke="#fff" strokeOpacity="0.25" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Button and tassel */}
+          <circle cx="50" cy="23" r="3.2" fill="#facc15" />
+          <path d="M50 23 L83 31 V54" fill="none" stroke="#facc15" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M79.5 52 H86.5 L88 66 H78 Z" fill="#facc15" />
+        </svg>
+      </span>
+      {text.slice(at + 1)}
+    </>
+  );
+}
 
 /** A section's heading block: a small teal label, a large headline and one or two lines under it. */
 function Heading({ eyebrow, title, body, align = "center", dark = false }: { eyebrow: string; title: string; body: string; align?: "center" | "left"; dark?: boolean }) {
@@ -48,8 +81,9 @@ export default function Home() {
         <section className="relative isolate overflow-hidden pb-16 pt-16 sm:pt-24">
           <Board spots={[{ sketch: "parabola", at: "lt" }, { sketch: "atom", at: "rt" }]} />
           <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="font-heading text-base font-medium tracking-[0.3em] text-[var(--text-muted)] sm:text-lg">QWILO</p>
-            <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
+            <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+              <CapsWithCap text={h.hero.title} />
+            </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
               {/* On phones the header already has Get the app, so the hero keeps only Try a lesson. */}
@@ -233,7 +267,7 @@ export default function Home() {
                 </a>
               </div>
               {/* Or no download at all: the web app, signed in with the same Google or Apple account. */}
-              <p className="mt-8 text-white/75">Rather use a browser? Qwilo also runs on the web.</p>
+              <p className="mt-8 text-white/75">Rather use a browser? It also runs on the web.</p>
               {/* Styled as a third badge next to the stores': black, grey hairline, the same height. */}
               <a
                 href={WEB_APP_URL}
