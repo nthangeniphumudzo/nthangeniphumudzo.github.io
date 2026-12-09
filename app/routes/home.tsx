@@ -52,7 +52,8 @@ export default function Home() {
             <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <a href="#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
+              {/* On phones the header already has Get the app, so the hero keeps only Try a lesson. */}
+              <a href="#get-the-app" className="max-sm:hidden inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
                 Get the app
               </a>
               <a href="#lessons" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
