@@ -6,7 +6,7 @@ import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
 import InAppBrowserHint from "../components/InAppBrowserHint";
 import Reveal from "../components/Reveal";
-import { APP_STORE_URL, PLAY_STORE_URL } from "../constants";
+import { APP_STORE_URL, PLAY_STORE_URL, WEB_APP_URL } from "../constants";
 import { pageMeta } from "../lib/seo";
 import { GET_THE_APP, HOME, STORY } from "../content";
 
@@ -228,6 +228,22 @@ export default function Home() {
                   <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
                 </a>
               </div>
+              {/* Or no download at all: the web app, signed in with the same Google or Apple account. */}
+              <p className="mt-8 text-white/75">Rather use a browser? Qwilo also runs on the web.</p>
+              <a
+                href={WEB_APP_URL}
+                rel="noopener"
+                className="mt-4 inline-flex min-h-14 items-center gap-3 rounded-xl border border-white/30 px-6 py-3 text-left text-lg font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" />
+                </svg>
+                <span className="flex flex-col leading-tight sm:flex-row sm:items-center sm:gap-3">
+                  Try it on the web
+                  <span className="text-[var(--color-teal-on-dark)]">learn.qwilo.co.za ›</span>
+                </span>
+              </a>
             </div>
           </Reveal>
           <p className="mt-10 text-center">

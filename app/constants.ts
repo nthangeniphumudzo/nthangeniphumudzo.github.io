@@ -17,6 +17,8 @@ export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 
 export const APP_STORE_URL = "https://apps.apple.com/app/qwilo/id6835755392";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phcreations.qwilo";
+/* The learner web app: the same account and progress as the phone app, in any browser. */
+export const WEB_APP_URL = "https://learn.qwilo.co.za";
 
 /* Qwilo's own social accounts, shown in the footer and given to search engines. */
 export const SOCIAL_LINKS = [
