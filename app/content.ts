@@ -20,14 +20,14 @@ export const HOME = {
     title: "Your CAPS lessons come to life. Even without data.",
     body: "Animated lessons, quizzes and past papers for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, in the order your class teaches them. Download a term on Wi-Fi, then study offline.",
   },
-  /* What South African learners look for in a study app, and what QWILO does about each. The six needs come from
+  /* What South African learners look for in a study app, and what QWILO does about each. The five needs come from
      learners' reviews of study apps and from research on how they study (December 2026): data costs and load shedding,
      content that follows CAPS for every grade (not only matric), worked answers rather than bare memos, practice that
-     shows what to revise, past papers kept on the phone, and a free start. Describe only what the app does. */
+     shows what to revise, and past papers kept on the phone. Describe only what the app does. */
   southAfrica: {
     eyebrow: "Made for learners in South Africa",
     title: "Built for how you study.",
-    body: "A study app is judged on a few things: does it work without data, follow your syllabus, show how an answer is reached, and cost nothing to start? Here is how QWILO handles each.",
+    body: "A study app is judged on a few things: does it work without data, follow your syllabus and show how an answer is reached? Here is how QWILO handles each.",
     items: [
       {
         title: "Little or no data",
@@ -48,10 +48,6 @@ export const HOME = {
       {
         title: "Past papers and memos together",
         body: "Question papers and memoranda by year and term, for your grade and subject. Save the ones you need to your phone and open them without data.",
-      },
-      {
-        title: "Free to start, no adverts",
-        body: "Lessons, quizzes, past papers, the planner and the community are free, with no adverts. Qwilo Plus is optional, and its price is shown in the app before you pay.",
       },
     ],
   },

@@ -82,9 +82,10 @@ export default function Home() {
           <Board spots={[{ sketch: "contours", at: "lt" }, { sketch: "cell", at: "rb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.southAfrica.eyebrow} title={h.southAfrica.title} body={h.southAfrica.body} />
-            <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Five cards: three on the first row, the last two centred under them. */}
+            <ul className="mt-16 flex flex-wrap justify-center gap-6">
               {h.southAfrica.items.map((item, i) => (
-                <li key={item.title}>
+                <li key={item.title} className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
                   <Reveal delay={(i % 3) * 100} className="h-full">
                     <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 dark:ring-white/10 p-8 sm:p-10">
                       <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
