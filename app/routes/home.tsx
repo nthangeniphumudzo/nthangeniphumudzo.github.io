@@ -230,18 +230,26 @@ export default function Home() {
               </div>
               {/* Or no download at all: the web app, signed in with the same Google or Apple account. */}
               <p className="mt-8 text-white/75">Rather use a browser? Qwilo also runs on the web.</p>
+              {/* Styled as a third badge next to the stores': black, grey hairline, the same height. */}
               <a
                 href={WEB_APP_URL}
                 rel="noopener"
-                className="mt-4 inline-flex min-h-14 items-center gap-3 rounded-xl border border-white/30 px-6 py-3 text-left text-lg font-semibold text-white transition-colors hover:bg-white/10"
+                aria-label="Try Qwilo on the web"
+                className="mt-4 inline-flex h-14 items-center gap-3 rounded-[10px] border border-[#A6A6A6] bg-black pl-3.5 pr-5 text-left text-white transition-opacity hover:opacity-85"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0">
-                  <circle cx="12" cy="12" r="9.5" />
-                  <path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" />
+                {/* A computer between two phones: the same account on every screen. */}
+                <svg width="46" height="30" viewBox="0 0 46 30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                  <rect x="8" y="1.5" width="30" height="20" rx="2" />
+                  <path d="M23 21.5v5M17.5 27.5h11" strokeLinecap="round" />
+                  <path d="M20.5 7.5v8l6.5-4z" fill="var(--color-teal-on-dark)" stroke="none" />
+                  <rect x="1" y="9" width="10" height="19" rx="2" fill="#000" />
+                  <path d="M4.5 25h3" strokeLinecap="round" />
+                  <rect x="35" y="9" width="10" height="19" rx="2" fill="#000" />
+                  <path d="M38.5 25h3" strokeLinecap="round" />
                 </svg>
-                <span className="flex flex-col leading-tight sm:flex-row sm:items-center sm:gap-3">
-                  Try it on the web
-                  <span className="text-[var(--color-teal-on-dark)]">learn.qwilo.co.za ›</span>
+                <span className="flex flex-col leading-none">
+                  <span className="text-[11px] font-medium tracking-[0.2px]">Try it on the</span>
+                  <span className="mt-1 text-[22px] font-semibold tracking-[-0.3px]">Web</span>
                 </span>
               </a>
             </div>
