@@ -71,7 +71,7 @@ export default function LessonDemo() {
                 aria-controls="lesson-demo-phone"
                 onClick={() => pickLesson(i)}
                 className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  on ? "border-ink bg-ink text-white" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-ink"
+                  on ? "border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-ink dark:hover:border-white"
                 }`}
               >
                 {l.subject}

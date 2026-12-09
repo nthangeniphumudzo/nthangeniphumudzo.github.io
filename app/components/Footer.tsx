@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import ThemeSwitch from "./ThemeSwitch";
 import { APP_NAME, SOCIAL_LINKS, SUPPORT_EMAIL, TAGLINE } from "../constants";
 import { FOOTER_LINKS, LEGAL_LINKS } from "../content";
 
@@ -74,8 +75,11 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
-      <div className="border-t border-[var(--border)] px-4 py-6 text-center text-sm text-[var(--text-muted)]">
-        © {new Date().getFullYear()} {APP_NAME}. Built for high school learners.
+      <div className="border-t border-[var(--border)]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} {APP_NAME}. Built for high school learners.</p>
+          <ThemeSwitch />
+        </div>
       </div>
     </footer>
   );

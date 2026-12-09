@@ -55,7 +55,7 @@ export default function Features() {
           </div>
         </section>
 
-        <div className="mt-24 rounded-3xl bg-ink p-10 text-center text-white">
+        <div className="mt-24 rounded-3xl bg-ink p-10 text-center text-white dark:bg-[var(--surface)] dark:ring-1 dark:ring-[var(--border)]">
           <p className="text-2xl font-bold">Ready to try it?</p>
           <a href="/#get-the-app" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink">Get the app</a>
         </div>

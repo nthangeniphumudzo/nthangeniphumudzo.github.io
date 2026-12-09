@@ -27,7 +27,7 @@ export default function OurStory() {
         </section>
       ))}
       <p className="pt-2">
-        <a href="/#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
+        <a href="/#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
           Get the app
         </a>
       </p>

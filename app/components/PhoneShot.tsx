@@ -23,7 +23,7 @@ export default function PhoneShot({
   const inner = 10.5;
   return (
     <div
-      className={`mx-auto w-full max-w-[20rem] bg-ink p-[3%] shadow-[0_30px_60px_-24px_rgba(17,17,17,0.45)] ${className}`}
+      className={`mx-auto w-full max-w-[20rem] bg-ink p-[3%] shadow-[0_30px_60px_-24px_rgba(17,17,17,0.45)] dark:ring-1 dark:ring-white/15 ${className}`}
       style={{ borderRadius: `${outer}% / ${(outer * ratio).toFixed(2)}%` }}
     >
       <img

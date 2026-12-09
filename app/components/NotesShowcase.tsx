@@ -35,7 +35,7 @@ const STEP_MS = 6500;
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[20rem] rounded-[2.75rem] bg-ink p-2.5 shadow-[0_30px_60px_-24px_rgba(17,17,17,0.45)]">
+    <div className="mx-auto w-full max-w-[20rem] rounded-[2.75rem] bg-ink p-2.5 shadow-[0_30px_60px_-24px_rgba(17,17,17,0.45)] dark:ring-1 dark:ring-white/15">
       <div className="relative flex aspect-[1290/2796] flex-col overflow-hidden rounded-[2.2rem] bg-[#FAFAFA] text-[#111]">
         <div className="relative flex h-10 flex-none items-center justify-between px-6 text-[11px] font-semibold" aria-hidden="true">
           <span>9:41</span>

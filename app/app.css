@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* The site starts dark for everyone and switches only when the visitor picks Light in the footer (saved in
+   localStorage, applied in <head> before the first paint). It does not follow the device setting. `dark:` utilities
+   key off <html data-theme="dark">. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Qwilo brand (CLAUDE.md §12). Ink on near-white with one teal accent; orange
    and amber are reserved for the understanding gauge and warnings. */
 @theme {
@@ -18,7 +23,7 @@
 }
 
 :root {
-  /* Light only. The site is not offered in a dark theme. */
+  /* Light theme (picked in the footer). Dark below is the default. */
   color-scheme: light;
   --bg: #fafafa;
   --surface: #ffffff;
@@ -29,6 +34,19 @@
   --accent: #0f766e;
   --accent-soft: #f0fdfa;
   --accent-strong: #ccfbf1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #161618;
+  --surface-muted: #202023;
+  --border: #2c2c30;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #5eead4;
+  --accent-soft: #0f2a27;
+  --accent-strong: #134e4a;
 }
 
 @layer base {
@@ -69,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fafafa;
+  background: var(--bg);
   animation: qwilo-splash-out 0.35s ease 2.2s forwards;
 }
 .qwilo-gear {
@@ -100,6 +118,13 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 
 /* The board (components/Board.tsx, BoardSketches.tsx): graph paper fixed behind every page, and on it each
    section's drawings from the app's subjects. Colours follow the lessons' board; the dark set is for the ink bands. */
+[data-theme="dark"] .graph-paper {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
 .graph-paper {
   background-image:
     linear-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 1px),
@@ -119,7 +144,8 @@ html[data-splash-seen] .qwilo-splash { display: none; }
   --b-green: #15803d;
   --b-amber: #d97706;
 }
-.board-dark {
+.board-dark,
+[data-theme="dark"] .board {
   --b-ink: #ffffff;
   --b-line: #5eead4;
   --b-bg: #111111;
@@ -128,6 +154,8 @@ html[data-splash-seen] .qwilo-splash { display: none; }
   --b-grey: #a1a1aa;
   --b-green: #4ade80;
   --b-amber: #fbbf24;
+}
+.board-dark {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
@@ -137,8 +165,12 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 /* Strong enough to read on the light page; quieter on phones, where they sit behind the text. */
 .board-spot { opacity: 0.5; }
 @media (min-width: 1024px) { .board-spot { opacity: 0.85; } }
-.board-dark .board-spot { opacity: 0.45; }
-@media (min-width: 1024px) { .board-dark .board-spot { opacity: 0.7; } }
+.board-dark .board-spot,
+[data-theme="dark"] .board-spot { opacity: 0.45; }
+@media (min-width: 1024px) {
+  .board-dark .board-spot,
+  [data-theme="dark"] .board-spot { opacity: 0.7; }
+}
 
 /* The electrons turn slowly round the nucleus; the wave's particle moves up and down. */
 .qw-orbit {
@@ -153,3 +185,7 @@ html[data-splash-seen] .qwilo-splash { display: none; }
   from { transform: translateY(-44px); }
   to { transform: translateY(44px); }
 }
+
+/* The splash and logo artwork are black on transparent: drawn white on the dark theme. */
+[data-theme="dark"] .qwilo-splash img,
+[data-theme="dark"] .qwilo-logo { filter: invert(1); }

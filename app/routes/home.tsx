@@ -52,7 +52,7 @@ export default function Home() {
             <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{h.hero.title}</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <a href="#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90">
+              <a href="#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
                 Get the app
               </a>
               <a href="#lessons" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
@@ -61,7 +61,7 @@ export default function Home() {
             </div>
 
             <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
-              <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5">
+              <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5 dark:ring-1 dark:ring-white/15">
                 <img
                   src="/screens/app/tablet10-heart.jpg"
                   alt="The QWILO lesson on the structure of the heart, on a tablet: a labelled diagram above, the narration below"
@@ -86,7 +86,7 @@ export default function Home() {
               {h.southAfrica.items.map((item, i) => (
                 <li key={item.title}>
                   <Reveal delay={(i % 3) * 100} className="h-full">
-                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 p-8 sm:p-10">
+                    <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 dark:ring-white/10 p-8 sm:p-10">
                       <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
                       <p className="mt-3 text-lg text-[var(--text-muted)]">{item.body}</p>
                     </div>
@@ -109,7 +109,7 @@ export default function Home() {
         </section>
 
         {/* Ask Qwilo */}
-        <section className="relative isolate bg-ink py-24 text-white sm:py-32">
+        <section className="relative isolate bg-ink py-24 text-white sm:py-32 dark:border-y dark:border-[var(--border)] dark:bg-[var(--surface)]">
           <Board dark spots={[{ sketch: "mathsFormulas", at: "lb" }, { sketch: "unitCircle", at: "rt" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
@@ -198,7 +198,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
             {[h.offline, h.community].map((tile, i) => (
               <Reveal key={tile.title} delay={i * 120}>
-                <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 p-10 sm:p-12">
+                <div className="flex h-full flex-col rounded-[2rem] bg-[var(--surface)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_12px_32px_-16px_rgba(17,17,17,0.18)] ring-1 ring-black/5 dark:ring-white/10 p-10 sm:p-12">
                   <p className="text-sm font-semibold text-[var(--accent)]">{tile.eyebrow}</p>
                   <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{tile.title}</h2>
                   <p className="mt-4 text-lg text-[var(--text-muted)]">{tile.body}</p>
@@ -226,7 +226,7 @@ export default function Home() {
           {/* Older links to the waiting list still land here. */}
           <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>
-            <div className="relative isolate mx-auto overflow-hidden max-w-6xl rounded-[2rem] bg-ink px-6 py-16 text-center text-white sm:px-16 sm:py-24">
+            <div className="relative isolate mx-auto overflow-hidden max-w-6xl rounded-[2rem] bg-ink dark:bg-[var(--surface)] dark:ring-1 dark:ring-[var(--border)] px-6 py-16 text-center text-white sm:px-16 sm:py-24">
               <Board dark spots={[{ sketch: "river", at: "lb" }, { sketch: "water", at: "rt" }]} />
               <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{GET_THE_APP.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{GET_THE_APP.intro}</p>

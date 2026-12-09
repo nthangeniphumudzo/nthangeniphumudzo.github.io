@@ -42,7 +42,7 @@ export default function LessonPhone({
   return (
     <div className="relative mx-auto w-full max-w-[22rem]">
       {/* The handset */}
-      <div className="rounded-[3rem] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(17,17,17,0.45)]">
+      <div className="rounded-[3rem] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(17,17,17,0.45)] dark:ring-1 dark:ring-white/15">
         <div className="relative flex flex-col overflow-hidden rounded-[2.4rem] bg-[var(--bg)]">
           {/* Status bar and the camera island */}
           <div className="flex h-11 items-center justify-between px-7 pt-1 text-[13px] font-semibold" aria-hidden="true">
@@ -107,7 +107,7 @@ export default function LessonPhone({
                   type="button"
                   onClick={onNext}
                   aria-label={scene === total - 1 ? "Start the lesson again" : "Next scene"}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white dark:bg-white dark:text-ink"
                 >
                   <svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" /></svg>
                 </button>
@@ -130,7 +130,7 @@ export default function LessonPhone({
               </span>
             ))}
           </nav>
-          <span className="absolute bottom-1.5 left-1/2 h-1 w-28 -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
+          <span className="absolute bottom-1.5 left-1/2 h-1 w-28 -translate-x-1/2 rounded-full bg-ink dark:bg-white" aria-hidden="true" />
         </div>
       </div>
     </div>
