@@ -11,7 +11,7 @@ export const APP_NAME = "Qwilo";
 export const TAGLINE = "Getting smarter by the day.";
 export const LAST_UPDATED = "14 November 2026";
 /* The date shown on the privacy policy, terms of use and account deletion pages. */
-export const POLICIES_UPDATED = "7 December 2026";
+export const POLICIES_UPDATED = "13 December 2026";
 /* The company that runs Qwilo, as it appears in the policies. */
 export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 

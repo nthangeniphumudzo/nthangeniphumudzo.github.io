@@ -23,7 +23,7 @@ function SocialIcon({ name }: { name: (typeof SOCIAL_LINKS)[number]["name"] }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
+    <footer data-track-section="footer" className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
           <a href="/" className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-[0.2em]">

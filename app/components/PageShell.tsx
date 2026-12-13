@@ -51,7 +51,7 @@ export default function PageShell({
             },
           ]}
         />
-        <main className="mx-auto max-w-3xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
+        <main data-track-section="page" className="mx-auto max-w-3xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
             {title}
           </h1>

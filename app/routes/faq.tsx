@@ -2,6 +2,7 @@ import type { Route } from "./+types/faq";
 import PageShell from "../components/PageShell";
 import { pageMeta } from "../lib/seo";
 import { FAQS } from "../content";
+import { trackSlug } from "../lib/behaviour";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -29,7 +30,7 @@ export default function Faq() {
       <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
         {FAQS.map(f => (
           <details key={f.q} className="group py-5">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
+            <summary data-track={`faq:${trackSlug(f.q)}`} className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
               {f.q}
               <span aria-hidden="true" className="text-2xl text-[var(--text-muted)] transition-transform group-open:rotate-45">+</span>
             </summary>

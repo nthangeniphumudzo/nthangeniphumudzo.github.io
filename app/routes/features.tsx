@@ -20,7 +20,7 @@ export default function Features() {
       <Navbar />
       <div className="relative isolate">
       <Board spots={[{ sketch: "periodic", at: "rt" }, { sketch: "cosGraph", at: "lb" }, { sketch: "cell", at: "rm", className: "max-lg:hidden" }]} />
-      <main className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
+      <main data-track-section="page" className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
         <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">Everything Qwilo does, in one place</h1>
         <p className="mt-5 max-w-2xl text-lg text-[var(--text-muted)]">
           Built around your school syllabus, so each part of the app points at what your class is covering this term.

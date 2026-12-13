@@ -19,10 +19,11 @@ export const topicAnchor = (grade: number, subjectCode: string) => `g${grade}-${
 
 const countTopics = (s: Subject) => s.terms.reduce((n, t) => n + t.chapters.reduce((m, c) => m + c.topics.length, 0), 0);
 
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({ on, onClick, track, children }: { on: boolean; onClick: () => void; track: string; children: React.ReactNode }) {
   return (
     <button
       type="button"
+      data-track={track}
       aria-pressed={on}
       onClick={onClick}
       className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors ${
@@ -58,9 +59,14 @@ export default function TopicList() {
     return () => window.removeEventListener("hashchange", fromHash);
   }, [grades]);
 
-  function choose(g: number, s: string) {
+  /** The subject shown for a grade: the one asked for if the grade has it, otherwise the grade's first. */
+  function resolve(g: number, s: string): string {
     const gradeEntry = grades.find((x) => x.grade === g)!;
-    const code = gradeEntry.subjects.some((x) => x.code === s) ? s : sortSubjects(gradeEntry.subjects)[0]!.code;
+    return gradeEntry.subjects.some((x) => x.code === s) ? s : sortSubjects(gradeEntry.subjects)[0]!.code;
+  }
+
+  function choose(g: number, s: string) {
+    const code = resolve(g, s);
     setGrade(g);
     setSubject(code);
     window.history.replaceState(null, "", `#${topicAnchor(g, code)}`);
@@ -70,17 +76,17 @@ export default function TopicList() {
   const published = new Date(`${data.exportedAt}T12:00:00Z`).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Johannesburg" });
 
   return (
-    <div id="topic-list" className="scroll-mt-24">
+    <div id="topic-list" data-track-section="topic-list" className="scroll-mt-24">
       <div role="group" aria-label="Grade" className="flex flex-wrap gap-2">
         {grades.map((g) => (
-          <Chip key={g.grade} on={g.grade === grade} onClick={() => choose(g.grade, subject)}>
+          <Chip key={g.grade} on={g.grade === grade} onClick={() => choose(g.grade, subject)} track={`topics:${topicAnchor(g.grade, resolve(g.grade, subject))}`}>
             {g.label}
           </Chip>
         ))}
       </div>
       <div role="group" aria-label="Subject" className="mt-3 flex flex-wrap gap-2">
         {sortSubjects(current.subjects).map((s) => (
-          <Chip key={s.code} on={s.code === subject} onClick={() => choose(grade, s.code)}>
+          <Chip key={s.code} on={s.code === subject} onClick={() => choose(grade, s.code)} track={`topics:${topicAnchor(grade, s.code)}`}>
             {s.name}
           </Chip>
         ))}

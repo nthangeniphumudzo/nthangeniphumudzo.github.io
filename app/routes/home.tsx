@@ -12,6 +12,7 @@ import { pageMeta } from "../lib/seo";
 import { FAQS, GET_THE_APP, HOME, STORY } from "../content";
 import curriculum from "../data/curriculum.json";
 import { topicAnchor } from "../components/TopicList";
+import { trackSlug } from "../lib/behaviour";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -80,7 +81,7 @@ export default function Home() {
       <Navbar />
       <main>
         {/* Hero: the headline, then the app on a tablet with the phone in front of it */}
-        <section className="relative isolate overflow-hidden pb-16 pt-16 sm:pt-24">
+        <section data-track-section="hero" className="relative isolate overflow-hidden pb-16 pt-16 sm:pt-24">
           <Board spots={[{ sketch: "parabola", at: "lt" }, { sketch: "atom", at: "rt" }]} />
           <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
             <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
@@ -89,10 +90,10 @@ export default function Home() {
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
               {/* On phones the header already has Get the app, so the hero keeps only Try a lesson. */}
-              <a href="#get-the-app" className="max-sm:hidden inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
+              <a href="#get-the-app" data-track="hero:get-the-app" className="max-sm:hidden inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
                 Get the app
               </a>
-              <a href="#how-it-works" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
+              <a href="#how-it-works" data-track="hero:how-it-works" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
                 See how it works ›
               </a>
             </div>
@@ -115,7 +116,7 @@ export default function Home() {
         </section>
 
         {/* How it works: the opener for the six steps below */}
-        <section id="how-it-works" className="relative isolate scroll-mt-16 pb-4 pt-24 sm:pt-32">
+        <section data-track-section="how-it-works" id="how-it-works" className="relative isolate scroll-mt-16 pb-4 pt-24 sm:pt-32">
           <Board spots={[{ sketch: "contours", at: "lm" }, { sketch: "cell", at: "rm" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.how.eyebrow} title={h.how.title} body={h.how.body} />
@@ -123,7 +124,7 @@ export default function Home() {
         </section>
 
         {/* Lessons: the live demo, three subjects */}
-        <section id="lessons" className="relative isolate scroll-mt-16 bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section data-track-section="lessons" id="lessons" className="relative isolate scroll-mt-16 bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "wave", at: "lt" }, { sketch: "dna", at: "rb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.lessons.eyebrow} title={h.lessons.title} body={h.lessons.body} />
@@ -134,7 +135,7 @@ export default function Home() {
         </section>
 
         {/* Ask Qwilo */}
-        <section className="relative isolate bg-ink py-24 text-white sm:py-32 dark:border-y dark:border-[var(--border)] dark:bg-[var(--surface)]">
+        <section data-track-section="ask" className="relative isolate bg-ink py-24 text-white sm:py-32 dark:border-y dark:border-[var(--border)] dark:bg-[var(--surface)]">
           <Board dark spots={[{ sketch: "mathsFormulas", at: "lb" }, { sketch: "unitCircle", at: "rt" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
@@ -150,7 +151,7 @@ export default function Home() {
         </section>
 
         {/* Notes */}
-        <section className="relative isolate py-24 sm:py-32">
+        <section data-track-section="notes" className="relative isolate py-24 sm:py-32">
           <Board spots={[{ sketch: "synoptic", at: "rt" }, { sketch: "freeBody", at: "lb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.notes.eyebrow} title={h.notes.title} body={h.notes.body} />
@@ -161,7 +162,7 @@ export default function Home() {
         </section>
 
         {/* Quizzes */}
-        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section data-track-section="quiz" className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "punnett", at: "lt" }, { sketch: "velocityTime", at: "rb" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Reveal className="order-2 lg:order-1">
@@ -174,7 +175,7 @@ export default function Home() {
         </section>
 
         {/* Planner */}
-        <section className="relative isolate py-24 sm:py-32">
+        <section data-track-section="planner" className="relative isolate py-24 sm:py-32">
           <Board spots={[{ sketch: "climate", at: "lb" }, { sketch: "hyperbola", at: "rt" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Heading eyebrow={h.planner.eyebrow} title={h.planner.title} body={h.planner.body} align="left" />
@@ -185,7 +186,7 @@ export default function Home() {
         </section>
 
         {/* Past papers */}
-        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section data-track-section="papers" className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "boxPlot", at: "rt" }, { sketch: "mitosis", at: "lb" }]} />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             {/* The question paper open in the app, with its memorandum one tap away behind it. */}
@@ -218,7 +219,7 @@ export default function Home() {
         </section>
 
         {/* Offline and community: two tiles side by side */}
-        <section className="relative isolate py-24 sm:py-32">
+        <section data-track-section="also" className="relative isolate py-24 sm:py-32">
           <Board spots={[{ sketch: "compass", at: "lt" }, { sketch: "circuit", at: "rb" }]} />
           <Reveal className="mx-auto mb-10 max-w-6xl px-4 text-center sm:px-6 lg:px-8">
             <p className="text-sm font-semibold text-[var(--accent)] sm:text-base">{h.also.eyebrow}</p>
@@ -237,7 +238,7 @@ export default function Home() {
         </section>
 
         {/* Is your topic covered? Grade and subject links into the full topic list on /curriculum */}
-        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section data-track-section="covered" className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "periodic", at: "lt" }, { sketch: "cosGraph", at: "rb" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.covered.eyebrow} title={h.covered.title} body={h.covered.body} />
@@ -253,6 +254,7 @@ export default function Home() {
                             <a
                               key={code}
                               href={`/curriculum#${topicAnchor(g.grade, code)}`}
+                              data-track={`topics:${topicAnchor(g.grade, code)}`}
                               className="inline-flex min-h-11 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)]"
                             >
                               {s.name}
@@ -268,12 +270,12 @@ export default function Home() {
         </section>
 
         {/* For parents and guardians: how learners are kept safe */}
-        <section className="relative isolate py-24 sm:py-32">
+        <section data-track-section="parents" className="relative isolate py-24 sm:py-32">
           <Board spots={[{ sketch: "field", at: "rt" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.parents.eyebrow} title={h.parents.title} body={h.parents.body} />
             <Reveal className="mt-8 text-center">
-              <a href="/child-safety" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+              <a href="/child-safety" data-track="parents:child-safety" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
                 {h.parents.link} ›
               </a>
             </Reveal>
@@ -281,7 +283,7 @@ export default function Home() {
         </section>
 
         {/* Why it exists: the short version of the founder's story, under a heart, leading to /our-story */}
-        <section className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
+        <section data-track-section="story" className="relative isolate bg-[var(--surface)]/70 py-24 sm:py-32">
           <Board spots={[{ sketch: "foodWeb", at: "lm" }, { sketch: "refraction", at: "rm" }]} />
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mb-8 flex justify-center">
@@ -291,7 +293,7 @@ export default function Home() {
             </Reveal>
             <Heading eyebrow={STORY.teaser.eyebrow} title={STORY.teaser.title} body={STORY.teaser.body} />
             <Reveal className="mt-8 text-center">
-              <a href="/our-story" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+              <a href="/our-story" data-track="story:our-story" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
                 {STORY.teaser.link} ›
               </a>
             </Reveal>
@@ -299,7 +301,7 @@ export default function Home() {
         </section>
 
         {/* Four common questions, then the full FAQ */}
-        <section className="relative isolate py-24 sm:py-32">
+        <section data-track-section="faq" className="relative isolate py-24 sm:py-32">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Heading eyebrow={h.faqs.eyebrow} title={h.faqs.title} body="" />
             <Reveal className="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
@@ -307,7 +309,7 @@ export default function Home() {
                 const item = FAQS.find((f) => f.q === q);
                 return item ? (
                   <details key={q} className="group">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    <summary data-track={`faq:${trackSlug(item.q)}`} className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                       {item.q}
                       <span aria-hidden="true" className="text-2xl leading-none text-[var(--text-muted)] transition-transform group-open:rotate-45">+</span>
                     </summary>
@@ -317,7 +319,7 @@ export default function Home() {
               })}
             </Reveal>
             <Reveal className="mt-8 text-center">
-              <a href="/faq" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
+              <a href="/faq" data-track="faq:all-questions" className="inline-flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] hover:underline">
                 {h.faqs.link} ›
               </a>
             </Reveal>
@@ -325,7 +327,7 @@ export default function Home() {
         </section>
 
         {/* Get the app: the App Store and Google Play, side by side */}
-        <section id="get-the-app" className="scroll-mt-24 px-4 pb-24 pt-24 sm:px-6 sm:pt-32 lg:px-8">
+        <section data-track-section="get-the-app" id="get-the-app" className="scroll-mt-24 px-4 pb-24 pt-24 sm:px-6 sm:pt-32 lg:px-8">
           {/* Older links to the waiting list still land here. */}
           <span id="waitlist" className="block scroll-mt-24" aria-hidden="true" />
           <Reveal>
@@ -336,10 +338,10 @@ export default function Home() {
               <InAppBrowserHint />
               {/* The stores' own badges (public/badges/), at the same height. Both have a grey outline, so they read on the dark card. */}
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <a href={APP_STORE_URL} rel="noopener" className="inline-block transition-opacity hover:opacity-85">
+                <a href={APP_STORE_URL} rel="noopener" data-track="app-store:get-the-app" className="inline-block transition-opacity hover:opacity-85">
                   <img src="/badges/app-store.svg" alt="Download on the App Store" width={120} height={40} className="block h-14 w-auto" />
                 </a>
-                <a href={PLAY_STORE_URL} rel="noopener" className="inline-block transition-opacity hover:opacity-85">
+                <a href={PLAY_STORE_URL} rel="noopener" data-track="google-play:get-the-app" className="inline-block transition-opacity hover:opacity-85">
                   <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
                 </a>
               </div>
@@ -349,6 +351,7 @@ export default function Home() {
               <a
                 href={WEB_APP_URL}
                 rel="noopener"
+                data-track="web-app:get-the-app"
                 aria-label="Try Qwilo on the web"
                 className="mt-4 inline-flex h-14 items-center gap-3 rounded-[10px] border border-[#A6A6A6] bg-black pl-3.5 pr-5 text-left text-white transition-opacity hover:opacity-85"
               >

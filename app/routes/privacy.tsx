@@ -89,6 +89,15 @@ export default function Privacy() {
           visits on different days cannot be linked, and it is deleted the day after that day or month ends. After that we keep only the
           totals. If your browser asks not to be tracked (Global Privacy Control or Do Not Track), your visits are not counted.
         </p>
+        <p>
+          To learn which parts of this website help and which confuse, we also record what happens during a visit: which parts of a
+          page are read and for how long, how far down the page you scroll, what you tap or click, and where the visit ends. We do not
+          record what you type. This is tied only to a random code your browser makes for that one tab and forgets when you close it,
+          with no cookie, no IP address and no account, along with the kind of screen (phone, tablet or computer), whether you use an
+          iPhone or Android, the app you opened the link in (such as TikTok), and the campaign named in the link, if any. These records
+          are deleted after 30 days. If your browser asks not to be tracked, nothing is recorded. The learner app and the web app do not
+          record taps this way.
+        </p>
       </section>
 
       <section>

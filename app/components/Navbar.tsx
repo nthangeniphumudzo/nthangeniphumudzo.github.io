@@ -13,7 +13,7 @@ const links = [
    page works before hydration and with scripts off. */
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur">
+    <header data-track-section="nav" className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-[0.2em]">
           <Logo className="h-8 w-8 text-[var(--text)]" />
@@ -35,7 +35,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           {/* The one call to action: it takes the visitor to "Get the app" at the foot of the home page (the App Store and Google Play). */}
-          <a href="/#get-the-app" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5">
+          <a href="/#get-the-app" data-track="nav:get-the-app" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5">
             Get the app
           </a>
           <details className="group relative md:hidden">

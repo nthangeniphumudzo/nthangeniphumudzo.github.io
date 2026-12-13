@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import { API_URL, APP_NAME, APP_STORE_URL, PLAY_STORE_URL, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import { useVisitCounter } from "./lib/visits";
+import { useBehaviourTracking } from "./lib/behaviour";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -66,7 +67,7 @@ if(!/^\\/(privacy|terms|support|community-guidelines|account-deletion)$/.test(p)
 localStorage.setItem('qwilo-first-visit','1');
 var ua=navigator.userAgent;
 if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(ua)){
-var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1&&!!window.matchMedia&&matchMedia('(any-pointer: coarse)').matches);
 var store=ios?${JSON.stringify(APP_STORE_URL)}:/Android/i.test(ua)?${JSON.stringify(PLAY_STORE_URL)}:'';
 if(store){
 if(location.origin===${JSON.stringify(SITE_URL)}&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){try{fetch(${JSON.stringify(`${API_URL}/site-visits`)},{method:'POST',keepalive:true,credentials:'omit'})}catch(e){}}
@@ -117,6 +118,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   useVisitCounter();
+  useBehaviourTracking();
   return <Outlet />;
 }
 
