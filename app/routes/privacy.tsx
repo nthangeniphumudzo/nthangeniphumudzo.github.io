@@ -94,7 +94,7 @@ export default function Privacy() {
           page are read and for how long, how far down the page you scroll, what you tap or click, and where the visit ends. We do not
           record what you type. This is tied only to a random code your browser makes for that one tab and forgets when you close it,
           with no cookie, no IP address and no account, along with the kind of screen (phone, tablet or computer), whether you use an
-          iPhone or Android, the app you opened the link in (such as TikTok), and the campaign named in the link, if any. These records
+          iPhone or Android, the app you opened the link in (such as TikTok), the website that sent you (only its name, such as google.com, never the page you were on), and the campaign named in the link, if any. These records
           are deleted after 30 days. If your browser asks not to be tracked, nothing is recorded. The learner app and the web app do not
           record taps this way.
         </p>

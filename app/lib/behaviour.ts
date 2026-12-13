@@ -128,6 +128,57 @@ function campaign(): string | null {
   }
 }
 
+/** Websites and apps known by name. Anything else is shown by its domain. */
+const KNOWN_SOURCES: [RegExp, string][] = [
+  [/(^|\.)google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox$/, "google"],
+  [/(^|\.)bing\.com$/, "bing"],
+  [/(^|\.)yahoo\.[a-z.]+$/, "yahoo"],
+  [/(^|\.)duckduckgo\.com$/, "duckduckgo"],
+  [/(^|\.)(facebook\.com|fb\.com|fb\.me)$|^com\.facebook\.katana$/, "facebook"],
+  [/(^|\.)instagram\.com$|^com\.instagram\.android$/, "instagram"],
+  [/(^|\.)tiktok\.com$|^com\.zhiliaoapp\.musically$/, "tiktok"],
+  [/(^|\.)(youtube\.com|youtu\.be)$|^com\.google\.android\.youtube$/, "youtube"],
+  [/(^|\.)(x\.com|twitter\.com|t\.co)$/, "x"],
+  [/(^|\.)(linkedin\.com|lnkd\.in)$/, "linkedin"],
+  [/(^|\.)(whatsapp\.com|wa\.me)$|^com\.whatsapp$/, "whatsapp"],
+  [/^com\.google\.android\.gm$|(^|\.)mail\.google\.com$/, "gmail"],
+  [/(^|\.)pinterest\.[a-z.]+$/, "pinterest"],
+  [/(^|\.)reddit\.com$/, "reddit"],
+  [/(^|\.)snapchat\.com$/, "snapchat"],
+  [/^learn\.qwilo\.co\.za$/, "web-app"],
+];
+
+/**
+ * Where this visit came from, worked out once when the tab arrives and kept for the visit: the app whose built-in
+ * browser opened the site, else the website (or Android app) the link was on, by name or by domain only, never the full
+ * address. "direct" when nothing says: a typed address, a bookmark, a QR code, or an app that hides it (WhatsApp, SMS).
+ */
+function visitSource(inApp: string | null): string {
+  try {
+    const kept = sessionStorage.getItem("qwilo-behaviour-source");
+    if (kept && /^[a-z0-9][a-z0-9.-]{0,59}$/.test(kept)) return kept;
+  } catch {
+    /* ignore */
+  }
+  let source = inApp ?? "direct";
+  if (!inApp && document.referrer) {
+    try {
+      const from = new URL(document.referrer);
+      const host = (from.protocol === "android-app:" ? from.hostname : from.hostname.replace(/^(www|m|l|lm|mobile)\./, "")).toLowerCase();
+      const known = KNOWN_SOURCES.find(([test]) => test.test(host));
+      source = known ? known[1] : host.replace(/[^a-z0-9.-]/g, "").replace(/^[^a-z0-9]+/, "").slice(0, 60) || "direct";
+    } catch {
+      source = "direct";
+    }
+  }
+  try {
+    sessionStorage.setItem("qwilo-behaviour-source", source);
+  } catch {
+    /* ignore */
+  }
+  return source;
+}
+
 /** `/Curriculum/` → `/curriculum`. Only the characters the API accepts. */
 function cleanPath(pathname: string): string {
   const p = pathname.toLowerCase().replace(/[^a-z0-9/_-]/g, "").replace(/\/+$/, "").slice(0, 100);
@@ -307,11 +358,13 @@ export function trackPage(pathname: string) {
     started = true;
     sessionId = getSessionId();
     const ua = navigator.userAgent;
+    const inApp = inAppBrowser(ua);
     ctx = {
       device: device(),
       os: system(ua),
-      inApp: inAppBrowser(ua),
+      inApp,
       ref: campaign(),
+      source: visitSource(inApp),
       theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
     };
     document.addEventListener("click", onClick, { capture: true, passive: true });
