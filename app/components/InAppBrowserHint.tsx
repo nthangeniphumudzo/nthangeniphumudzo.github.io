@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { detectInAppBrowser, escapeUrl, isIOS, openInPhoneBrowser } from "../lib/inApp";
 
 /* TikTok, Instagram and Facebook open links in their own built-in browser,
    which won't open the App Store or Google Play: tapping a badge there does
@@ -12,46 +13,10 @@ import { useEffect, useRef, useState } from "react";
 
    The pages are prerendered, so the check runs in the visitor's browser after
    the page loads; everywhere else this shows nothing. */
-const IN_APP_BROWSERS: { name: string; test: RegExp }[] = [
-  { name: "TikTok", test: /BytedanceWebview|musical_ly|TikTok|trill_|ByteLocale/i },
-  { name: "Instagram", test: /Instagram/i },
-  { name: "Facebook", test: /FBAN|FBAV|FB_IAB|FBIOS/i },
-];
-
-function detectInAppBrowser(): string | null {
-  if (typeof navigator === "undefined") return null;
-  // ?inapp=tiktok (or instagram, facebook) shows the hint in any browser, to preview it.
-  const preview = new URLSearchParams(window.location.search).get("inapp");
-  const forced = IN_APP_BROWSERS.find((b) => b.name.toLowerCase() === preview?.toLowerCase());
-  if (forced) return forced.name;
-  const ua = navigator.userAgent || "";
-  // These apps' browsers only exist on phones and tablets; a desktop never sees the hint.
-  // (An iPad can report itself as a Mac, so a touch screen counts too.)
-  const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || navigator.maxTouchPoints > 1;
-  if (!mobile) return null;
-  return IN_APP_BROWSERS.find((b) => b.test.test(ua))?.name ?? null;
-}
-
-/** iPhone and iPad (an iPad can report itself as a Mac with a touch screen). */
-function isIOS(): boolean {
-  const ua = navigator.userAgent || "";
-  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-}
-
-/** This page with ?via=<app>, so the visit in the real browser arrives marked. */
-function escapeUrl(app: string): URL {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("inapp");
-  url.searchParams.set("via", app.toLowerCase());
-  url.hash = "";
-  return url;
-}
-
 export default function InAppBrowserHint() {
   const [app, setApp] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [refused, setRefused] = useState(false);
-  const left = useRef(false);
 
   useEffect(() => {
     const found = detectInAppBrowser();
@@ -62,16 +27,6 @@ export default function InAppBrowserHint() {
     }
   }, []);
 
-  // If the page goes to the background, the handoff worked.
-  useEffect(() => {
-    if (!app) return;
-    const hide = () => {
-      if (document.visibilityState === "hidden") left.current = true;
-    };
-    document.addEventListener("visibilitychange", hide);
-    return () => document.removeEventListener("visibilitychange", hide);
-  }, [app]);
-
   if (!app) return null;
 
   const ios = isIOS();
@@ -79,21 +34,8 @@ export default function InAppBrowserHint() {
 
   function openInBrowser() {
     if (!app) return;
-    const url = escapeUrl(app);
-    left.current = false;
     setRefused(false);
-    if (ios) {
-      // Safari's own link scheme (iOS 17 and later). Some in-app browsers ignore it.
-      window.location.href = `x-safari-${url.href}#get-the-app`;
-    } else {
-      // An Android intent for Chrome. If Chrome is missing, the fallback opens the page in the phone's default browser.
-      const fallback = encodeURIComponent(url.href);
-      window.location.href = `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
-    }
-    // Still here after a moment: the app refused the handoff, so point to the steps.
-    window.setTimeout(() => {
-      if (!left.current && document.visibilityState === "visible") setRefused(true);
-    }, 1500);
+    openInPhoneBrowser(app, () => setRefused(true));
   }
 
   async function copyLink() {

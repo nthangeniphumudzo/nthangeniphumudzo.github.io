@@ -62,6 +62,11 @@ let queue: BehaviourEvent[] = [];
 
 // Per page view.
 let path = "";
+/**
+ * Whether this page view has been on screen. Apps such as Instagram load links in the background before anyone
+ * taps them; nothing is recorded until the page is actually shown, so those loads are not counted as visits.
+ */
+let shown = false;
 /** Time the page was on screen; time away (in a store, another app) doesn't count. */
 let activeMs = 0;
 let visibleSince = 0;
@@ -235,6 +240,7 @@ function isInteractive(el: Element): boolean {
 }
 
 function onClick(e: MouseEvent) {
+  if (!shown) return;
   const el = e.target;
   if (!(el instanceof Element)) return;
 
@@ -260,6 +266,7 @@ function onClick(e: MouseEvent) {
 }
 
 function onScroll() {
+  if (!shown) return;
   const doc = document.documentElement;
   const depth = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / doc.scrollHeight) * 100));
   if (depth <= maxDepth) return;
@@ -312,6 +319,7 @@ function sectionInView(): string | undefined {
 }
 
 function endPage() {
+  if (!shown) return;
   endDwell();
   if (visibleSince) activeMs += Date.now() - visibleSince;
   visibleSince = 0;
@@ -319,17 +327,25 @@ function endPage() {
   flush();
 }
 
-function beginPage(newPath: string) {
-  path = newPath;
-  activeMs = 0;
+/** The page is on screen for the first time: now it counts as a page view. */
+function showPage() {
+  shown = true;
   visibleSince = Date.now();
-  maxDepth = 0;
-  depthsHit = new Set();
-  recent = [];
   push({ type: "pageview" });
   onScroll();
   // After React has drawn the new page.
   requestAnimationFrame(observeSections);
+}
+
+function beginPage(newPath: string) {
+  path = newPath;
+  shown = false;
+  activeMs = 0;
+  visibleSince = 0;
+  maxDepth = 0;
+  depthsHit = new Set();
+  recent = [];
+  if (document.visibilityState === "visible") showPage();
 }
 
 function onVisibility() {
@@ -337,6 +353,8 @@ function onVisibility() {
     // Switched away: maybe to a store, maybe for good. Record where they were; if they come back it carries on as the
     // same page view (the API keeps the last end-of-visit record of each visit).
     endPage();
+  } else if (!shown) {
+    showPage();
   } else {
     visibleSince = Date.now();
     observeSections();
