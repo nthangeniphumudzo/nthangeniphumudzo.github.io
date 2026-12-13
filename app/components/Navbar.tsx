@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import GetAppLink from "./GetAppLink";
 import { APP_NAME } from "../constants";
 
 const links = [
@@ -9,8 +10,8 @@ const links = [
   { href: "/our-story", label: "Our story" },
 ];
 
-/* Plain HTML, no JavaScript: the menu is a <details> element on phones so the
-   page works before hydration and with scripts off. */
+/* Works without JavaScript: the menu is a <details> element on phones, and "Get the app" goes to the foot of the
+   home page until the script picks the phone's store. */
 export default function Navbar() {
   return (
     <header data-track-section="nav" className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur">
@@ -34,10 +35,11 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* The one call to action: it takes the visitor to "Get the app" at the foot of the home page (the App Store and Google Play). */}
-          <a href="/#get-the-app" data-track="nav:get-the-app" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5">
-            Get the app
-          </a>
+          {/* The one call to action: a phone's own store, or "Get the app" at the foot of the home page (GetAppLink). */}
+          <GetAppLink
+            where="nav"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5"
+          />
           <details className="group relative md:hidden">
             <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--border)]" aria-label="Open menu">
               <span className="block h-0.5 w-5 bg-[var(--text)] shadow-[0_6px_0_var(--text),0_-6px_0_var(--text)]" />

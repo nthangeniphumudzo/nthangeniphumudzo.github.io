@@ -2,6 +2,7 @@ import type { Route } from "./+types/our-story";
 import PageShell from "../components/PageShell";
 import { pageMeta } from "../lib/seo";
 import { STORY } from "../content";
+import GetAppLink from "../components/GetAppLink";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -30,9 +31,7 @@ export default function OurStory() {
         </section>
       ))}
       <p className="pt-2">
-        <a href="/#get-the-app" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink">
-          Get the app
-        </a>
+        <GetAppLink where="our-story" className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink" />
       </p>
     </PageShell>
   );

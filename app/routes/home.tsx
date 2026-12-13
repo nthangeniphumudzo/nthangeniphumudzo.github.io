@@ -5,7 +5,6 @@ import LessonDemo from "../components/LessonDemo";
 import NotesShowcase from "../components/NotesShowcase";
 import PhoneShot from "../components/PhoneShot";
 import InAppBrowserHint from "../components/InAppBrowserHint";
-import HeroGetApp from "../components/HeroGetApp";
 import Reveal from "../components/Reveal";
 import Board from "../components/Board";
 import { APP_STORE_URL, PLAY_STORE_URL, WEB_APP_URL } from "../constants";
@@ -90,7 +89,6 @@ export default function Home() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--text-muted)] sm:text-xl">{h.hero.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <HeroGetApp />
               <a href="#how-it-works" data-track="hero:how-it-works" className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] hover:underline">
                 See how it works ›
               </a>

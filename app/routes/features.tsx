@@ -5,6 +5,7 @@ import ScreenGallery from "../components/ScreenGallery";
 import Board from "../components/Board";
 import { pageMeta } from "../lib/seo";
 import { FEATURES, HOW_IT_WORKS } from "../content";
+import GetAppLink from "../components/GetAppLink";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
@@ -57,7 +58,7 @@ export default function Features() {
 
         <div className="mt-24 rounded-3xl bg-ink p-10 text-center text-white dark:bg-[var(--surface)] dark:ring-1 dark:ring-[var(--border)]">
           <p className="text-2xl font-bold">Ready to try it?</p>
-          <a href="/#get-the-app" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink">Get the app</a>
+          <GetAppLink where="features" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-ink" />
         </div>
       </main>
       </div>
