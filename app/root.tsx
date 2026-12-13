@@ -8,6 +8,9 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { ARRIVE_SCRIPT } from "./lib/arrive";
+
+const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap";
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import { useVisitCounter } from "./lib/visits";
@@ -20,11 +23,13 @@ export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap",
-  },
+  // Fetched early but applied without holding up the page (see FONT_LOADER below): text shows at once in the phone's
+  // own font and switches to Inter and Space Grotesk when they arrive.
+  { rel: "preload", as: "style", href: FONTS_CSS },
 ];
+
+/* Google Fonts used to block the first paint until its stylesheet arrived (seconds on a weak connection). */
+const FONT_LOADER = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTS_CSS)};document.head.appendChild(l)})()`;
 
 // Organisation and app identity for search engines. Store links are added here
 // once the apps are live (see constants.ts).
@@ -65,6 +70,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-ZA" data-theme="dark" suppressHydrationWarning>
       <head>
+        {/* First: count the arrival before anything else loads (lib/arrive.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: ARRIVE_SCRIPT }} />
         {/* Dark for everyone unless this visitor chose Light in the footer (components/ThemeSwitch.tsx). */}
         <script
           dangerouslySetInnerHTML={{
@@ -78,7 +85,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: "try{if(/BytedanceWebview|musical_ly|TikTok|trill_|ByteLocale|Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent)||sessionStorage.getItem('qwilo-splash')){document.documentElement.setAttribute('data-splash-seen','')}else{sessionStorage.setItem('qwilo-splash','1')}}catch(e){}",
           }}
         />
-        <link rel="preload" as="image" href="/splash/head-static.png" />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#111111" />
@@ -86,6 +92,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Meta />
         <Links />
+        <script dangerouslySetInnerHTML={{ __html: FONT_LOADER }} />
+        <noscript>
+          <link rel="stylesheet" href={FONTS_CSS} />
+        </noscript>
       </head>
       <body>
         <SplashScreen />

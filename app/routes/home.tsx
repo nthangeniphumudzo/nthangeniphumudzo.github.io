@@ -97,7 +97,11 @@ export default function Home() {
             <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
               <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5 dark:ring-1 dark:ring-white/15">
                 <img
-                  src="/screens/app/tablet10-heart.jpg"
+                  src="/screens/app/tablet10-heart-1600.webp"
+                  srcSet="/screens/app/tablet10-heart-800.webp 800w, /screens/app/tablet10-heart-1600.webp 1600w"
+                  sizes="(min-width: 1024px) 64rem, 92vw"
+                  fetchPriority="high"
+                  decoding="async"
                   alt="The QWILO lesson on the structure of the heart, on a tablet: a labelled diagram above, the narration below"
                   width={1600}
                   height={1000}
@@ -105,7 +109,7 @@ export default function Home() {
                 />
               </div>
               <div className="absolute -bottom-10 right-2 w-[28%] max-w-[15rem] sm:-bottom-14 sm:right-6">
-                <PhoneShot src="/screens/app/parabola.jpg" alt="A QWILO Mathematics lesson on a phone: sketching a parabola" className="!max-w-none" />
+                <PhoneShot src="/screens/app/parabola.jpg" alt="A QWILO Mathematics lesson on a phone: sketching a parabola" className="!max-w-none" sizes="(min-width: 640px) 15rem, 28vw" priority />
               </div>
             </div>
           </div>
@@ -335,10 +339,10 @@ export default function Home() {
               {/* The stores' own badges (public/badges/), at the same height. Both have a grey outline, so they read on the dark card. */}
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a href={APP_STORE_URL} rel="noopener" data-track="app-store:get-the-app" className="inline-block transition-opacity hover:opacity-85">
-                  <img src="/badges/app-store.svg" alt="Download on the App Store" width={120} height={40} className="block h-14 w-auto" />
+                  <img src="/badges/app-store.svg" alt="Download on the App Store" width={120} height={40} loading="lazy" className="block h-14 w-auto" />
                 </a>
                 <a href={PLAY_STORE_URL} rel="noopener" data-track="google-play:get-the-app" className="inline-block transition-opacity hover:opacity-85">
-                  <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} className="block h-14 w-auto" />
+                  <img src="/badges/google-play.png" alt="Get it on Google Play" width={134} height={40} loading="lazy" className="block h-14 w-auto" />
                 </a>
               </div>
               {/* Or no download at all: the web app, signed in with the same Google or Apple account. */}

@@ -22,7 +22,8 @@ export default function SplashScreen() {
   return (
     <div className="qwilo-splash" aria-hidden="true">
       <div className="relative" style={{ width: SIZE, height: SIZE }}>
-        <img src="/splash/head-static.png" alt="" width={SIZE} height={SIZE} className="block" />
+        {/* Lazy: a hidden splash (inside TikTok, Instagram, Facebook, or after the first page) then downloads nothing. */}
+        <img src="/splash/head-static.png" alt="" width={SIZE} height={SIZE} loading="lazy" className="block" />
         {GEARS.map(g => {
           const side = g.size * SIZE;
           return (
@@ -32,6 +33,7 @@ export default function SplashScreen() {
               alt=""
               width={side}
               height={side}
+              loading="lazy"
               className="qwilo-gear"
               style={{
                 left: g.x * SIZE - side / 2,

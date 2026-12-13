@@ -10,13 +10,23 @@ export default function PhoneShot({
   className = "",
   width = 1080,
   height = 2400,
+  sizes = "(min-width: 640px) 20rem, 70vw",
+  priority = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   width?: number;
   height?: number;
+  /** How wide the phone is drawn, so the browser picks the smallest picture that is still sharp. */
+  sizes?: string;
+  /** On screen as the page opens: load it now, not when scrolled to. */
+  priority?: boolean;
 }) {
+  // Each app screenshot has phone-sized WebP copies next to it (name-400.webp, name-720.webp), about a fifth of the
+  // JPEG's size. The JPEG stays as the fallback for anything else.
+  const base = /^\/screens\/app\/[a-z0-9-]+\.jpg$/.test(src) ? src.replace(/\.jpg$/, "") : null;
+  const srcSet = base ? `${base}-400.webp 400w, ${base}-720.webp 720w` : undefined;
   // Corner radius as a share of the width, turned into the matching share of the height so the curve is a circle.
   const ratio = width / height;
   const outer = 13;
@@ -27,11 +37,13 @@ export default function PhoneShot({
       style={{ borderRadius: `${outer}% / ${(outer * ratio).toFixed(2)}%` }}
     >
       <img
-        src={src}
+        src={base ? `${base}-720.webp` : src}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
         alt={alt}
         width={width}
         height={height}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
         decoding="async"
         className="block h-auto w-full bg-[var(--bg)]"
         style={{ borderRadius: `${inner}% / ${(inner * ratio).toFixed(2)}%` }}

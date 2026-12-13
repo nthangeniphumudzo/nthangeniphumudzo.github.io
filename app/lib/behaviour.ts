@@ -67,6 +67,10 @@ let path = "";
  * taps them; nothing is recorded until the page is actually shown, so those loads are not counted as visits.
  */
 let shown = false;
+/** Still the page the tab opened on (later pages open without a reload). */
+let firstLoad = true;
+/** The tab's first page was on screen from the moment it opened. */
+let openedVisible = typeof document !== "undefined" && document.visibilityState === "visible";
 /** Time the page was on screen; time away (in a store, another app) doesn't count. */
 let activeMs = 0;
 let visibleSince = 0;
@@ -331,7 +335,11 @@ function endPage() {
 function showPage() {
   shown = true;
   visibleSince = Date.now();
-  push({ type: "pageview" });
+  // The tab's first page, on screen from the start: how long it took to load (from the tap on the link until the
+  // site's code ran). Later pages open without a reload, and a page first loaded in the background has no fair time.
+  const loadMs = firstLoad && openedVisible ? Math.round(performance.now()) : undefined;
+  firstLoad = false;
+  push({ type: "pageview", durationMs: loadMs });
   onScroll();
   // After React has drawn the new page.
   requestAnimationFrame(observeSections);
