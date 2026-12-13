@@ -71,10 +71,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: "try{if(localStorage.getItem('qwilo-theme')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}",
           }}
         />
-        {/* The gear splash shows once per visit: after the first page, mark it seen so it stays hidden. */}
+        {/* The gear splash shows once per visit: after the first page, mark it seen so it stays hidden. Never inside
+            TikTok, Instagram or Facebook: visitors from a post leave if the first thing they see is a 2-second splash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(sessionStorage.getItem('qwilo-splash')){document.documentElement.setAttribute('data-splash-seen','')}else{sessionStorage.setItem('qwilo-splash','1')}}catch(e){}",
+            __html: "try{if(/BytedanceWebview|musical_ly|TikTok|trill_|ByteLocale|Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent)||sessionStorage.getItem('qwilo-splash')){document.documentElement.setAttribute('data-splash-seen','')}else{sessionStorage.setItem('qwilo-splash','1')}}catch(e){}",
           }}
         />
         <link rel="preload" as="image" href="/splash/head-static.png" />

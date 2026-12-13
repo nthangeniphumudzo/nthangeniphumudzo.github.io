@@ -5,7 +5,7 @@
  * Plain HTML and CSS (app.css, .qwilo-splash), so it is in the prerendered page and turns from the very first
  * paint, before any JavaScript loads; it also clears itself by CSS, so a script failure can never leave it on
  * screen. It shows once per visit: a small script in <head> (root.tsx) hides it on later pages and reloads.
- * Visitors who ask their device to limit motion never see it.
+ * Visitors who ask their device to limit motion never see it, and nor does anyone inside TikTok, Instagram or Facebook.
  *
  * Images are the app's own layers (public/splash/), and the gear positions, sizes, directions and speeds are
  * the app's numbers, as fractions of the logo's width.
