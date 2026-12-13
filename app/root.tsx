@@ -8,7 +8,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { API_URL, APP_NAME, APP_STORE_URL, PLAY_STORE_URL, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
+import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import { useVisitCounter } from "./lib/visits";
 import { useBehaviourTracking } from "./lib/behaviour";
@@ -61,28 +61,10 @@ const jsonLd = {
   ],
 };
 
-const firstVisitStoreRedirect = `try{
-var p=location.pathname.replace(/\\/+$/,'');
-if(!/^\\/(privacy|terms|support|community-guidelines|account-deletion)$/.test(p)&&!localStorage.getItem('qwilo-first-visit')){
-localStorage.setItem('qwilo-first-visit','1');
-var ua=navigator.userAgent;
-if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(ua)){
-var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1&&!!window.matchMedia&&matchMedia('(any-pointer: coarse)').matches);
-var store=ios?${JSON.stringify(APP_STORE_URL)}:/Android/i.test(ua)?${JSON.stringify(PLAY_STORE_URL)}:'';
-if(store){
-if(location.origin===${JSON.stringify(SITE_URL)}&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){try{fetch(${JSON.stringify(`${API_URL}/site-visits`)},{method:'POST',keepalive:true,credentials:'omit'})}catch(e){}}
-location.replace(store);
-}}}}catch(e){}`;
-
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-ZA" data-theme="dark" suppressHydrationWarning>
       <head>
-        {/* A visitor's first visit from a phone goes straight to the app store: App Store on iPhone and iPad, Google
-            Play on Android. Later visits, computers and search engines see the site. The policy and support pages
-            never redirect, because the stores and Google check those links. The visit is counted before leaving
-            (lib/visits.ts would not get the chance). */}
-        <script dangerouslySetInnerHTML={{ __html: firstVisitStoreRedirect }} />
         {/* Dark for everyone unless this visitor chose Light in the footer (components/ThemeSwitch.tsx). */}
         <script
           dangerouslySetInnerHTML={{
