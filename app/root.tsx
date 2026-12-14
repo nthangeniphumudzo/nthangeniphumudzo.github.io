@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import { ARRIVE_SCRIPT } from "./lib/arrive";
+import { THEME_SCRIPT } from "./lib/theme";
 
 const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap";
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
@@ -72,12 +73,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         {/* First: count the arrival before anything else loads (lib/arrive.ts). */}
         <script dangerouslySetInnerHTML={{ __html: ARRIVE_SCRIPT }} />
-        {/* Dark for everyone unless this visitor chose Light in the footer (components/ThemeSwitch.tsx). */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('qwilo-theme')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}",
-          }}
-        />
+        {/* The device's own light or dark setting, unless this visitor picked one in the footer
+            (components/ThemeSwitch.tsx). Runs before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* The gear splash shows once per visit: after the first page, mark it seen so it stays hidden. Never inside
             TikTok, Instagram or Facebook: visitors from a post leave if the first thing they see is a 2-second splash. */}
         <script

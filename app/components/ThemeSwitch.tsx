@@ -1,26 +1,32 @@
 import { useEffect, useState } from "react";
+import { deviceTheme, savedTheme, THEME_KEY, type Theme } from "../lib/theme";
 
 /*
- * Dark or light, in the footer. The site starts dark for everyone (root.tsx sets data-theme="dark" and a small
- * script in <head> applies a saved "light" before the first paint); the device's own setting is not followed.
- * The choice is kept in localStorage on this browser only.
+ * Dark or light, in the footer. Until the visitor picks one, the site follows the device's setting (lib/theme.ts,
+ * applied in <head> before the first paint). A pick is kept in localStorage on this browser only.
  */
-type Theme = "dark" | "light";
-const KEY = "qwilo-theme";
-
 export default function ThemeSwitch() {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    // No pick yet: keep following the device if its setting changes while the page is open.
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    function follow() {
+      if (savedTheme()) return;
+      const next = deviceTheme();
+      document.documentElement.setAttribute("data-theme", next);
+      setTheme(next);
+    }
+    media.addEventListener("change", follow);
+    return () => media.removeEventListener("change", follow);
   }, []);
 
   function choose(next: Theme) {
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
-      if (next === "light") localStorage.setItem(KEY, "light");
-      else localStorage.removeItem(KEY);
+      localStorage.setItem(THEME_KEY, next);
     } catch {
       // Private browsing without storage: the choice lasts for this page only.
     }

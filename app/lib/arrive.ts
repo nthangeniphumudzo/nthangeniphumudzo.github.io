@@ -15,7 +15,7 @@ var id;try{id=sessionStorage.getItem("qwilo-behaviour-id");if(!id||!/^[a-z0-9]{8
 var w=innerWidth,os=/android/i.test(ua)?"android":/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&n.maxTouchPoints>1)?"ios":"other";
 var app=/tiktok|musical_ly|bytedancewebview/i.test(ua)?"tiktok":/instagram/i.test(ua)?"instagram":/fban|fbav|fb_iab/i.test(ua)?"facebook":/snapchat/i.test(ua)?"snapchat":/linkedinapp/i.test(ua)?"linkedin":/twitter/i.test(ua)?"x":null;
 var p=location.pathname.toLowerCase().replace(/[^a-z0-9/_-]/g,"").replace(/\\/+$/,"").slice(0,100);if(p.charAt(0)!=="/")p="/"+p;
-var theme="dark";try{if(localStorage.getItem("qwilo-theme")==="light")theme="light"}catch(e){}
+var theme="dark";try{var t=localStorage.getItem("qwilo-theme");theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){}
 var body=JSON.stringify({sessionId:id,path:p,ctx:{device:w<768?"mobile":w<1024?"tablet":"desktop",os:os,inApp:app,ref:null,theme:theme},events:[{type:"arrive"}]});
 var sent=false;function send(){if(sent||d.visibilityState!=="visible")return;sent=true;var u=${JSON.stringify(`${API_URL}/website-behaviour/events`)};try{if(n.sendBeacon&&n.sendBeacon(u,body))return}catch(e){}fetch(u,{method:"POST",body:body,keepalive:true,credentials:"omit",headers:{"Content-Type":"text/plain"}}).catch(function(){})}
 send();if(!sent)d.addEventListener("visibilitychange",send);
