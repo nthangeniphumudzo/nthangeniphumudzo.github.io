@@ -24,4 +24,5 @@ export const WEB_APP_URL = "https://learn.qwilo.co.za";
 export const SOCIAL_LINKS = [
   { name: "TikTok", handle: "@qwiloapp", url: "https://www.tiktok.com/@qwiloapp" },
   { name: "Instagram", handle: "@qwilo_app", url: "https://www.instagram.com/qwilo_app/" },
+  { name: "Facebook", handle: "Qwilo", url: "https://www.facebook.com/profile.php?id=61577818375642" },
 ] as const;
