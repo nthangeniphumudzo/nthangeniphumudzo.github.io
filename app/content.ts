@@ -307,6 +307,7 @@ export const FOOTER_LINKS = [
   { href: "/child-safety", label: "Learn together" },
   { href: "/faq", label: "FAQ" },
   { href: "/support", label: "Support" },
+  { href: "/competition", label: "Share & win" },
 ];
 
 export const LEGAL_LINKS = [

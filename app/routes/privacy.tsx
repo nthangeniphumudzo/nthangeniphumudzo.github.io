@@ -80,6 +80,17 @@ export default function Privacy() {
         </p>
       </section>
 
+      <section id="competition">
+        <h2>The share-and-win competition</h2>
+        <p>
+          If you enter the competition on this website, we keep your name and cellphone number, encrypted, only to make your
+          personal link and to contact you if you win. We do not add them to any marketing list or share them. Ask us at any time and we
+          will remove them. When someone opens this website through an entrant's link, we count it for that entrant. To count each
+          person once, your browser keeps a random code, and we keep only scrambled codes made from it and from your IP address, which
+          cannot be turned back into them. If your browser asks not to be tracked, visits through a link are not counted.
+        </p>
+      </section>
+
       <section id="website-visits">
         <h2>Visits to this website</h2>
         <p>

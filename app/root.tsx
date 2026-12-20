@@ -16,6 +16,7 @@ import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import { useVisitCounter } from "./lib/visits";
 import { useBehaviourTracking } from "./lib/behaviour";
+import { useCompetitionReferral } from "./lib/competition";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -110,6 +111,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   useVisitCounter();
   useBehaviourTracking();
+  useCompetitionReferral();
   return <Outlet />;
 }
 
