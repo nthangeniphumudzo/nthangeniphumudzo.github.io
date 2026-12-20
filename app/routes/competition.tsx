@@ -105,7 +105,6 @@ export default function Competition() {
                 <li>Your score is the number of different people who open qwilo.co.za through your link. Each person counts once.</li>
                 <li>Scores keep adding up for the whole competition. They don't start again each week.</li>
                 <li>Every Friday we pick the entrant with the highest score who hasn't won yet. Each person can win once.</li>
-                <li>Opening your own link, link previews and automated visits don't count, and only a few people a day count from the same network for one link. Visits from browsers that ask not to be tracked aren't counted.</li>
               </ul>
             </div>
             <div>
@@ -117,8 +116,6 @@ export default function Competition() {
                 <li>We contact the winner by call or SMS on the number entered and arrange delivery. If we can't reach the winner within 7 days, we may pick the next entrant.</li>
                 <li>Fake visits, scripts, paid traffic or any other cheating disqualifies an entry.</li>
                 <li>Qwilo's directors, employees and suppliers, and their families, can't enter.</li>
-                <li>The competition runs until we close it. We'll say so on this page.</li>
-                <li>We don't publish winners' names.</li>
               </ul>
             </div>
           </section>
