@@ -18,8 +18,8 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-[0.2em]">
           <Logo className="h-8 w-8 text-[var(--text)]" />
-          {/* On narrow phones the head logo stands alone, so the "Get the app" button has room. */}
-          <span className="max-[399px]:sr-only">{APP_NAME.toUpperCase()}</span>
+          {/* On phones the head logo stands alone, so "Competition" and "Get the app" have room. */}
+          <span className="max-[439px]:sr-only">{APP_NAME.toUpperCase()}</span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -35,6 +35,15 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* The share-and-win competition, beside the main call to action. */}
+          <a
+            href="/competition"
+            data-track="nav:competition"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-[var(--border)] px-3 text-sm font-semibold hover:bg-[var(--surface-muted)] sm:px-4"
+          >
+            <span className="max-[359px]:hidden">Competition</span>
+            <span className="min-[360px]:hidden">Win</span>
+          </a>
           {/* The one call to action: a phone's own store, or "Get the app" at the foot of the home page (GetAppLink). */}
           <GetAppLink
             where="nav"
