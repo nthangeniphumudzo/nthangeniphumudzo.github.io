@@ -10,6 +10,9 @@ const links = [
   { href: "/our-story", label: "Our story" },
 ];
 
+/* The phone menu also lists the competition, which the wide menu shows as a button. */
+const mobileLinks = [{ href: "/competition", label: "Competition" }, ...links];
+
 /* Works without JavaScript: the menu is a <details> element on phones, and "Get the app" goes to the foot of the
    home page until the script picks the phone's store. */
 export default function Navbar() {
@@ -55,7 +58,7 @@ export default function Navbar() {
             </summary>
             <nav aria-label="Mobile" className="absolute right-0 top-14 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg">
               <ul>
-                {links.map(l => (
+                {mobileLinks.map(l => (
                   <li key={l.href}>
                     <a href={l.href} className="flex min-h-11 items-center rounded-xl px-3 font-medium hover:bg-[var(--surface-muted)]">
                       {l.label}
