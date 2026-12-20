@@ -15,11 +15,19 @@ export function meta(_: Route.MetaArgs) {
   });
 }
 
-const PRIZES = [
-  { src: "/prizes/tee-front.webp", alt: "Front of the black Qwilo T-shirt with the small chest logo", label: "Tee (front)" },
-  { src: "/prizes/tee-back.webp", alt: "Back of the black Qwilo T-shirt with the large logo print", label: "Tee (back)" },
-  { src: "/prizes/water-bottle.webp", alt: "White and mocha Qwilo water bottle with the engraved logo", label: "Water bottle" },
-  { src: "/prizes/pencil-pouch.webp", alt: "Denim Qwilo pencil pouch with a red zip", label: "Pencil pouch" },
+/* The prize, photographed together as one package (tee back and front, water bottle, pencil pouch). */
+const COLLECTION = {
+  src: "/prizes/collection.webp",
+  srcSet: "/prizes/collection-760.webp 760w, /prizes/collection.webp 1439w",
+  width: 1439,
+  height: 1080,
+  alt: "The Qwilo collection: a black Qwilo T-shirt (back with the large head logo, front with the small chest logo), a white and mocha Qwilo water bottle, and a denim Qwilo pencil pouch with a red zip.",
+};
+
+const STEPS = [
+  ["1. Get your link", "Enter your name and cellphone number below."],
+  ["2. Share it", "Send it on WhatsApp, TikTok, Instagram, Facebook or anywhere."],
+  ["3. Win on Friday", "Everyone who opens qwilo.co.za through your link counts."],
 ];
 
 const SHARE_TEXT = "I'm learning with Qwilo: short CAPS lessons, quizzes and past papers for high school, on your phone. Have a look:";
@@ -55,34 +63,46 @@ export default function Competition() {
       <div className="relative isolate">
         <Board spots={[{ sketch: "atom", at: "lt" }, { sketch: "wave", at: "rt", className: "max-sm:hidden lg:top-[34rem]" }]} />
         <main data-track-section="competition" className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
-          <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">Qwilo competition</p>
-              <h1 className="mt-3 text-5xl font-bold leading-[1.02] sm:text-6xl">Sharing is caring.</h1>
-              <p className="mt-5 max-w-xl text-lg text-[var(--text-muted)]">
-                Share your own Qwilo link with friends and classmates. <strong className="text-[var(--text)]">Every Friday, the person whose link brought the most people wins the Qwilo collection:</strong> a tee, a water bottle and a pencil pouch.
-              </p>
-              <ol className="mt-8 grid gap-4 sm:grid-cols-3">
-                {[
-                  ["1. Get your link", "Enter your name and cellphone number below."],
-                  ["2. Share it", "Send it on WhatsApp, TikTok, Instagram, Facebook or anywhere."],
-                  ["3. Win on Friday", "Everyone who opens qwilo.co.za through your link counts."],
-                ].map(([title, body]) => (
-                  <li key={title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                    <p className="font-heading font-semibold">{title}</p>
-                    <p className="mt-1 text-sm text-[var(--text-muted)]">{body}</p>
-                  </li>
-                ))}
-              </ol>
+          {/* The banner: the competition poster as one card, the whole prize shown as one package. */}
+          <section aria-labelledby="competition-title" className="overflow-hidden rounded-[2rem] bg-[#ECE7DF] text-[#14161C] shadow-sm">
+            <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-6 lg:p-12">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5A524C]">Qwilo competition</p>
+                <h1 id="competition-title" className="mt-3 text-5xl font-bold leading-[1.02] sm:text-6xl">Sharing is caring.</h1>
+                <p className="mt-5 max-w-xl text-lg text-[#3D3833]">
+                  Share your own Qwilo link with friends and classmates. <strong className="text-[#14161C]">Every Friday, the person whose link brought the most people wins the full Qwilo collection.</strong>
+                </p>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#5A524C]">Tee · Water bottle · Pencil pouch</p>
+                <a href="#enter" data-track="competition:banner-enter" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-[#14161C] px-6 text-sm font-semibold text-white hover:opacity-90">
+                  Get my link
+                </a>
+              </div>
+              <figure className="relative">
+                <img
+                  src={COLLECTION.src}
+                  srcSet={COLLECTION.srcSet}
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  width={COLLECTION.width}
+                  height={COLLECTION.height}
+                  alt={COLLECTION.alt}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-auto w-full"
+                />
+                <div aria-hidden="true" className="absolute bottom-0 left-0 flex h-28 w-28 -rotate-[8deg] flex-col items-center justify-center rounded-full bg-[#C9302C] text-white shadow-lg sm:h-36 sm:w-36">
+                  <span className="font-heading text-3xl font-bold leading-none sm:text-4xl">WIN</span>
+                  <span className="mt-1 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] sm:text-xs">the full<br />collection</span>
+                </div>
+              </figure>
             </div>
-            <ul className="grid grid-cols-2 gap-3" aria-label="The prize">
-              {PRIZES.map(p => (
-                <li key={p.src} className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-[#ECE7DF] p-3 dark:bg-[var(--surface-muted)]">
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className="h-44 w-full object-contain sm:h-56" />
-                  <span className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#3d3833] dark:text-[var(--text-muted)]">{p.label}</span>
+            <ol className="grid gap-5 bg-[#14161C] px-6 py-7 text-[#F4F1EC] sm:grid-cols-3 sm:px-10 lg:px-12">
+              {STEPS.map(([title, body]) => (
+                <li key={title}>
+                  <p className="font-heading text-lg font-semibold">{title}</p>
+                  <p className="mt-1 text-sm text-[#C9C3BB]">{body}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
 
           <section id="enter" className="mt-16 scroll-mt-24 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10">
