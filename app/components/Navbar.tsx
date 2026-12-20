@@ -60,7 +60,11 @@ export default function Navbar() {
               <ul>
                 {mobileLinks.map(l => (
                   <li key={l.href}>
-                    <a href={l.href} className="flex min-h-11 items-center rounded-xl px-3 font-medium hover:bg-[var(--surface-muted)]">
+                    <a
+                      href={l.href}
+                      data-track={l.href === "/competition" ? "menu:competition" : undefined}
+                      className="flex min-h-11 items-center rounded-xl px-3 font-medium hover:bg-[var(--surface-muted)]"
+                    >
                       {l.label}
                     </a>
                   </li>

@@ -65,7 +65,13 @@ export default function Footer() {
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1">
             {FOOTER_LINKS.map(l => (
               <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-11 items-center hover:underline">{l.label}</a>
+                <a
+                  href={l.href}
+                  data-track={l.href === "/competition" ? "footer:competition" : undefined}
+                  className="inline-flex min-h-11 items-center hover:underline"
+                >
+                  {l.label}
+                </a>
               </li>
             ))}
           </ul>
