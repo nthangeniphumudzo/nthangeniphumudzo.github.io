@@ -19,10 +19,10 @@ export const COMPETITION_API = `${API_URL}/competition`;
 
 /** The competition banner, shown when the competition page or an entrant's link is shared (WhatsApp, Facebook, X). */
 export const COMPETITION_SHARE_IMAGE = {
-  path: "/share/competition.jpg",
+  path: "/share/competition-2.jpg",
   width: 1200,
   height: 630,
-  alt: "Sharing is caring: win the full Qwilo collection every Friday. A Qwilo tee, water bottle and pencil pouch.",
+  alt: "Sharing is caring: win the full Qwilo collection every Friday. A Qwilo tee, thermal bottle and pencil pouch.",
 };
 
 export interface CompetitionLink {

@@ -10,19 +10,19 @@ import { COMPETITION_API, COMPETITION_SHARE_IMAGE, saveEntry, savedEntries, visi
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Share and win",
-    description: "Share your Qwilo link with friends and classmates. Every Friday the person whose link brought the most people wins a Qwilo tee, water bottle and pencil pouch.",
+    description: "Share your Qwilo link with friends and classmates. Every Friday the person whose link brought the most people wins a Qwilo tee, thermal bottle and pencil pouch.",
     path: "/competition",
     image: COMPETITION_SHARE_IMAGE,
   });
 }
 
-/* The prize, photographed together as one package (tee back and front, water bottle, pencil pouch). */
+/* The prize, photographed together as one package (tee back and front, thermal bottle, pencil pouch). */
 const COLLECTION = {
   src: "/prizes/collection.webp",
   srcSet: "/prizes/collection-760.webp 760w, /prizes/collection.webp 1439w",
   width: 1439,
   height: 1080,
-  alt: "The Qwilo collection: a black Qwilo T-shirt (back with the large head logo, front with the small chest logo), a white and mocha Qwilo water bottle, and a denim Qwilo pencil pouch with a red zip.",
+  alt: "The Qwilo collection: a black Qwilo T-shirt (back with the large head logo, front with the small chest logo), a white and mocha Qwilo thermal bottle, and a denim Qwilo pencil pouch with a red zip.",
 };
 
 const STEPS = [
@@ -72,7 +72,7 @@ export default function Competition() {
                 <p className="mt-5 max-w-xl text-lg text-[#3D3833]">
                   Share your own Qwilo link with friends and classmates. <strong className="text-[#14161C]">Every Friday, the person whose link brought the most people wins the full Qwilo collection.</strong>
                 </p>
-                <p className="mt-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#5A524C]">Tee · Water bottle · Pencil pouch</p>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#5A524C]">Tee · Thermal bottle · Pencil pouch</p>
                 <a href="#enter" data-track="competition:banner-enter" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-[#14161C] px-6 text-sm font-semibold text-white hover:opacity-90">
                   Get my link
                 </a>
@@ -131,7 +131,7 @@ export default function Competition() {
               <li>One entry per cellphone number. Entering again with the same number gives you the same link.</li>
               <li>Your score is the number of different people who open qwilo.co.za through your link. Each person counts once, and scores keep adding up for the whole competition.</li>
               <li>Every Friday we pick the entrant with the highest score who hasn't won yet. Each person can win once.</li>
-              <li>Each weekly prize is a Qwilo tee, water bottle and pencil pouch. It can't be exchanged for cash.</li>
+              <li>Each weekly prize is a Qwilo tee, thermal bottle and pencil pouch. It can't be exchanged for cash.</li>
               <li>We contact the winner by call or SMS on the number entered and arrange delivery. If we can't reach the winner within 7 days, we may pick the next entrant.</li>
               <li>Fake visits, scripts, paid traffic or any other cheating disqualifies an entry.</li>
               <li>Qwilo's directors, employees and suppliers, and their families, can't enter.</li>
