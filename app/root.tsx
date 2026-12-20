@@ -14,6 +14,7 @@ import { THEME_SCRIPT } from "./lib/theme";
 const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap";
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
+import CompetitionPopup from "./components/CompetitionPopup";
 import { useVisitCounter } from "./lib/visits";
 import { useBehaviourTracking } from "./lib/behaviour";
 import { useCompetitionReferral } from "./lib/competition";
@@ -112,7 +113,12 @@ export default function App() {
   useVisitCounter();
   useBehaviourTracking();
   useCompetitionReferral();
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <CompetitionPopup />
+    </>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

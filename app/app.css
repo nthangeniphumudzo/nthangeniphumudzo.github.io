@@ -189,3 +189,23 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 /* The splash and logo artwork are black on transparent: drawn white on the dark theme. */
 [data-theme="dark"] .qwilo-splash img,
 [data-theme="dark"] .qwilo-logo { filter: invert(1); }
+
+/* The one-time competition pop-up (components/CompetitionPopup.tsx). */
+.competition-popup[open] {
+  animation: competition-popup-in 0.25s ease-out;
+}
+.competition-popup[open]::backdrop {
+  animation: competition-popup-fade 0.25s ease-out;
+}
+@keyframes competition-popup-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes competition-popup-fade {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .competition-popup[open],
+  .competition-popup[open]::backdrop {
+    animation: none;
+  }
+}
