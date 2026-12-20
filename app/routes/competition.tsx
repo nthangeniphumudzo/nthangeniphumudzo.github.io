@@ -118,35 +118,30 @@ export default function Competition() {
             )}
           </section>
 
-          <section id="rules" className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <h2 className="text-2xl font-bold">How the winner is picked</h2>
-              <ul className="mt-4 space-y-3 leading-relaxed [&_li]:ml-5 [&_li]:list-disc">
-                <li>Your score is the number of different people who open qwilo.co.za through your link. Each person counts once.</li>
-                <li>Scores keep adding up for the whole competition. They don't start again each week.</li>
-                <li>Every Friday we pick the entrant with the highest score who hasn't won yet. Each person can win once.</li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold">Rules</h2>
-              <ul className="mt-4 space-y-3 leading-relaxed [&_li]:ml-5 [&_li]:list-disc">
-                <li>The competition is run by {COMPANY_NAME} (Qwilo). Entry is free.</li>
-                <li>One entry per cellphone number. Entering again with the same number gives you the same link.</li>
-                <li>Each weekly prize is a Qwilo tee, water bottle and pencil pouch. It can't be exchanged for cash.</li>
-                <li>We contact the winner by call or SMS on the number entered and arrange delivery. If we can't reach the winner within 7 days, we may pick the next entrant.</li>
-                <li>Fake visits, scripts, paid traffic or any other cheating disqualifies an entry.</li>
-                <li>Qwilo's directors, employees and suppliers, and their families, can't enter.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section id="privacy" className="mt-12 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">
-            <h2 className="text-base font-semibold text-[var(--text)]">Your name and number</h2>
-            <p className="mt-2">
-              We keep them encrypted and use them only for this competition: to make your link, and to contact you if you win. We don't add them to any marketing list or share them. To have them removed, email{" "}
-              <a className="font-medium text-[var(--accent)] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. More in our <a className="font-medium text-[var(--accent)] underline" href="/privacy#competition">privacy policy</a>.
-            </p>
-          </section>
+          {/* The fine print: closed by default, small, below everything else. */}
+          <details id="terms" className="group mt-14 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-[var(--text)] [&::-webkit-details-marker]:hidden">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition group-open:rotate-90" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+              Terms and conditions
+            </summary>
+            <ul className="mt-3 space-y-2 pl-6 [&_li]:list-disc">
+              <li>The competition is run by {COMPANY_NAME} (Qwilo). Entry is free.</li>
+              <li>One entry per cellphone number. Entering again with the same number gives you the same link.</li>
+              <li>Your score is the number of different people who open qwilo.co.za through your link. Each person counts once, and scores keep adding up for the whole competition.</li>
+              <li>Every Friday we pick the entrant with the highest score who hasn't won yet. Each person can win once.</li>
+              <li>Each weekly prize is a Qwilo tee, water bottle and pencil pouch. It can't be exchanged for cash.</li>
+              <li>We contact the winner by call or SMS on the number entered and arrange delivery. If we can't reach the winner within 7 days, we may pick the next entrant.</li>
+              <li>Fake visits, scripts, paid traffic or any other cheating disqualifies an entry.</li>
+              <li>Qwilo's directors, employees and suppliers, and their families, can't enter.</li>
+              <li>
+                Your name and number are kept encrypted and used only for this competition: to make your link, and to contact you if you win. We don't add them to any marketing list or share them. To have them removed, email{" "}
+                <a className="font-medium text-[var(--accent)] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. More in our{" "}
+                <a className="font-medium text-[var(--accent)] underline" href="/privacy#competition">privacy policy</a>.
+              </li>
+            </ul>
+          </details>
         </main>
       </div>
       <Footer />
@@ -208,6 +203,20 @@ function EnterForm({ status, onEntered }: { status: Status; onEntered: (entry: C
           <button type="submit" data-track="competition:enter" className={primary} disabled={busy || status === "loading"}>
             {busy ? "Making your link…" : "Get my link"}
           </button>
+          <p className="mt-3 text-xs text-[var(--text-muted)]">
+            By entering you agree to the{" "}
+            <a
+              href="#terms"
+              className="underline"
+              onClick={() => {
+                const terms = document.getElementById("terms") as HTMLDetailsElement | null;
+                if (terms) terms.open = true;
+              }}
+            >
+              terms and conditions
+            </a>
+            .
+          </p>
         </div>
       </div>
     </form>
