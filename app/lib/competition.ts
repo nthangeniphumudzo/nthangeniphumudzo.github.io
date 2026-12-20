@@ -17,6 +17,14 @@ const CODE = /^[a-hjkmnp-z2-9]{8}$/;
 
 export const COMPETITION_API = `${API_URL}/competition`;
 
+/** The competition banner, shown when the competition page or an entrant's link is shared (WhatsApp, Facebook, X). */
+export const COMPETITION_SHARE_IMAGE = {
+  path: "/share/competition.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Sharing is caring: win the full Qwilo collection every Friday. A Qwilo tee, water bottle and pencil pouch.",
+};
+
 export interface CompetitionLink {
   code: string;
   link: string;
@@ -68,6 +76,8 @@ export function saveEntry(code: string): void {
 export function useCompetitionReferral(): void {
   useEffect(() => {
     if (window.location.origin !== SITE_URL) return;
+    // /win only carries the share picture and sends the visitor on to the home page, which counts the visit.
+    if (window.location.pathname.replace(/\/$/, "") === "/win") return;
     const code = new URLSearchParams(window.location.search).get("r")?.trim().toLowerCase();
     if (!code || !CODE.test(code) || asksNotToBeTracked()) return;
     if (savedEntries().includes(code)) return;

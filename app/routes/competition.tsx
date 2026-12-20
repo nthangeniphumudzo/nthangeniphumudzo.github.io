@@ -5,13 +5,14 @@ import Footer from "../components/Footer";
 import Board from "../components/Board";
 import { pageMeta } from "../lib/seo";
 import { COMPANY_NAME, SUPPORT_EMAIL } from "../constants";
-import { COMPETITION_API, saveEntry, savedEntries, visitorId, type CompetitionLink } from "../lib/competition";
+import { COMPETITION_API, COMPETITION_SHARE_IMAGE, saveEntry, savedEntries, visitorId, type CompetitionLink } from "../lib/competition";
 
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Share and win",
     description: "Share your Qwilo link with friends and classmates. Every Friday the person whose link brought the most people wins a Qwilo tee, water bottle and pencil pouch.",
     path: "/competition",
+    image: COMPETITION_SHARE_IMAGE,
   });
 }
 
@@ -35,7 +36,6 @@ const SHARE_TEXT = "I'm learning with Qwilo: short CAPS lessons, quizzes and pas
 const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition hover:opacity-90 disabled:opacity-60";
 const primary = `${button} bg-ink text-white dark:bg-white dark:text-ink`;
-const secondary = `${button} border border-[var(--border)] bg-[var(--surface)]`;
 const field = "mt-1 block min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base";
 
 type Status = "loading" | "open" | "closed" | "unknown";
@@ -214,61 +214,143 @@ function EnterForm({ status, onEntered }: { status: Status; onEntered: (entry: C
   );
 }
 
+/* Round share buttons with a label underneath, as phones show them. */
+const circle = "flex h-16 w-16 items-center justify-center rounded-full transition group-hover:opacity-90 group-active:scale-95";
+
+function ShareIcon({ name }: { name: "share" | "link" | "whatsapp" | "instagram" | "x" }) {
+  const common = { "aria-hidden": true as const, viewBox: "0 0 24 24", className: "h-7 w-7" };
+  if (name === "share")
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" />
+        <path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16" />
+      </svg>
+    );
+  if (name === "link")
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" />
+        <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />
+      </svg>
+    );
+  if (name === "whatsapp")
+    return (
+      <svg {...common} className="h-8 w-8" fill="currentColor">
+        <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.31a8.2 8.2 0 1 1 6.97 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c.58.25 1.04.4 1.4.51.58.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.57.2-1.07.15-1.17-.06-.1-.22-.16-.47-.28Z" />
+      </svg>
+    );
+  if (name === "instagram")
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  return (
+    <svg {...common} className="h-6 w-6" fill="currentColor">
+      <path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.09 14.44Z" />
+    </svg>
+  );
+}
+
+/** The banner as a file, for apps (Instagram) that share pictures rather than links. */
+async function bannerFile(): Promise<File | null> {
+  try {
+    const res = await fetch(COMPETITION_SHARE_IMAGE.path);
+    return new File([await res.blob()], "qwilo-competition.jpg", { type: "image/jpeg" });
+  } catch {
+    return null;
+  }
+}
+
 function YourLink({ entry, onAnother }: { entry: CompetitionLink; onAnother: () => void }) {
-  const [copied, setCopied] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [canShare, setCanShare] = useState(false);
   const message = `${SHARE_TEXT} ${entry.link}`;
   const encoded = encodeURIComponent(message);
 
   useEffect(() => setCanShare(typeof navigator.share === "function"), []);
 
-  async function copy() {
+  function tell(text: string) {
+    setNotice(text);
+    window.setTimeout(() => setNotice(current => (current === text ? null : current)), 4000);
+  }
+
+  async function copyLink(): Promise<boolean> {
     try {
       await navigator.clipboard.writeText(entry.link);
+      return true;
     } catch {
       const input = document.getElementById("competition-link") as HTMLInputElement | null;
       input?.select();
-      document.execCommand("copy");
+      return document.execCommand("copy");
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2500);
   }
 
-  const targets = [
-    { name: "WhatsApp", href: `https://wa.me/?text=${encoded}` },
-    { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(entry.link)}` },
-    { name: "X", href: `https://x.com/intent/post?text=${encoded}` },
-    { name: "Telegram", href: `https://t.me/share/url?url=${encodeURIComponent(entry.link)}&text=${encodeURIComponent(SHARE_TEXT)}` },
-    { name: "SMS", href: `sms:?&body=${encoded}` },
+  async function copy() {
+    if (await copyLink()) tell("Link copied");
+  }
+
+  async function shareVia() {
+    await navigator.share({ text: SHARE_TEXT, url: entry.link }).catch(() => undefined);
+  }
+
+  /* Instagram has no web link for sharing. On a phone, share the banner picture (with the link in the text) so
+     Instagram appears in the share sheet; the link is copied too, to paste as a link sticker or in a message. */
+  async function instagram() {
+    const copied = await copyLink();
+    const file = await bannerFile();
+    if (file && navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], text: message }).catch(() => undefined);
+      if (copied) tell("Link copied: add it to your story with a link sticker");
+      return;
+    }
+    tell(copied ? "Link copied: paste it in your Instagram bio, story or a message" : "Copy your link above and paste it in Instagram");
+  }
+
+  const items: { key: string; label: string; icon: Parameters<typeof ShareIcon>[0]["name"]; tone: string; href?: string; onClick?: () => void }[] = [
+    ...(canShare ? [{ key: "share", label: "Share via", icon: "share" as const, tone: "bg-[#F2F1EE] text-[#3D3833] dark:bg-[var(--surface-muted)] dark:text-[var(--text)]", onClick: () => void shareVia() }] : []),
+    { key: "copy", label: "Copy link", icon: "link", tone: "bg-[#F2F1EE] text-[#3D3833] dark:bg-[var(--surface-muted)] dark:text-[var(--text)]", onClick: () => void copy() },
+    { key: "whatsapp", label: "WhatsApp", icon: "whatsapp", tone: "bg-[#25D366] text-white", href: `https://wa.me/?text=${encoded}` },
+    { key: "instagram", label: "Instagram", icon: "instagram", tone: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] text-white", onClick: () => void instagram() },
+    { key: "x", label: "X", icon: "x", tone: "bg-black text-white ring-1 ring-[var(--border)]", href: `https://x.com/intent/post?text=${encoded}` },
   ];
 
   return (
     <div>
       <h2 className="text-3xl font-bold">Your link is ready</h2>
-      <p className="mt-3 text-[var(--text-muted)]">
-        Share it everywhere. For TikTok and Instagram, copy it into your bio, a story or a message.
-      </p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <label htmlFor="competition-link" className="sr-only">Your link</label>
-        <input id="competition-link" readOnly value={entry.link} onFocus={e => e.currentTarget.select()} className={`${field} mt-0 font-medium`} data-track-private />
-        <button type="button" onClick={copy} data-track="competition:copy" className={`${primary} shrink-0`}>
-          {copied ? "Copied" : "Copy link"}
-        </button>
-      </div>
-      <p aria-live="polite" className="sr-only">{copied ? "Link copied" : ""}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {canShare && (
-          <button type="button" data-track="competition:share" className={secondary} onClick={() => navigator.share({ text: SHARE_TEXT, url: entry.link }).catch(() => undefined)}>
-            Share…
-          </button>
-        )}
-        {targets.map(t => (
-          <a key={t.name} href={t.href} target="_blank" rel="noopener noreferrer" data-track={`competition:${t.name.toLowerCase()}`} className={secondary}>
-            {t.name}
-          </a>
-        ))}
-      </div>
-      <p className="mt-8 font-heading text-2xl font-semibold">
+      <p className="mt-3 text-[var(--text-muted)]">Share it with friends and classmates, in chats, statuses and stories.</p>
+      <label htmlFor="competition-link" className="sr-only">Your link</label>
+      <input id="competition-link" readOnly value={entry.link} onFocus={e => e.currentTarget.select()} className={`${field} mt-6 font-medium`} data-track-private />
+      <ul className="mt-6 flex flex-wrap justify-start gap-x-5 gap-y-4 sm:gap-x-8" aria-label="Share your link">
+        {items.map(item => {
+          const inner = (
+            <>
+              <span className={`${circle} ${item.tone}`}>
+                <ShareIcon name={item.icon} />
+              </span>
+              <span className="mt-2 text-sm text-[var(--text-muted)] group-hover:text-[var(--text)]">{item.label}</span>
+            </>
+          );
+          const cls = "group flex w-[4.5rem] flex-col items-center text-center";
+          return (
+            <li key={item.key}>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer" data-track={`competition:${item.key}`} className={cls}>
+                  {inner}
+                </a>
+              ) : (
+                <button type="button" onClick={item.onClick} data-track={`competition:${item.key}`} className={cls}>
+                  {inner}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p aria-live="polite" className="mt-3 min-h-6 text-sm font-medium text-[var(--accent)]">{notice ?? ""}</p>
+      <p className="mt-6 font-heading text-2xl font-semibold">
         {entry.visitors === 1 ? "1 person has" : `${entry.visitors.toLocaleString("en-ZA")} people have`} visited through your link
       </p>
       <p className="mt-1 text-sm text-[var(--text-muted)]">This page remembers your link on this device. Come back any time to see your count.</p>

@@ -9,6 +9,7 @@ export default [
   route("faq", "routes/faq.tsx"),
   route("support", "routes/support.tsx"),
   route("competition", "routes/competition.tsx"),
+  route("win", "routes/win.tsx"),
   route("privacy", "routes/privacy.tsx"),
   route("terms", "routes/terms.tsx"),
   route("community-guidelines", "routes/community-guidelines.tsx"),
