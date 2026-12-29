@@ -3,7 +3,7 @@ import data from "../data/curriculum.json";
 
 /*
  * Every published topic, by grade and subject, term by term (app/data/curriculum.json, exported read-only from the
- * live curriculum by scripts/export-curriculum.mjs). Pick a grade and a subject to see its list. All twelve lists are
+ * live curriculum by scripts/export-curriculum.mjs). Pick a grade and a subject to see its list. All the lists are
  * in the page's HTML (search engines and screen readers get every topic); only the chosen one shows.
  * A link can open a list directly: /curriculum#g10-mathematics.
  */
@@ -12,8 +12,10 @@ type Grade = (typeof data.grades)[number];
 type Subject = Grade["subjects"][number];
 
 /** The site's subject order (Mathematics first), not alphabetical. */
-const ORDER = ["mathematics", "physical-sciences", "life-sciences", "geography"];
-const sortSubjects = (s: Subject[]) => [...s].sort((a, b) => ORDER.indexOf(a.code) - ORDER.indexOf(b.code));
+const ORDER = ["mathematics", "mathematical-literacy", "physical-sciences", "life-sciences", "geography", "english-first-additional-language"];
+/** A subject missing from ORDER still shows, after the others. */
+const rank = (code: string) => (ORDER.includes(code) ? ORDER.indexOf(code) : ORDER.length);
+export const sortSubjects = (s: Subject[]) => [...s].sort((a, b) => rank(a.code) - rank(b.code));
 
 export const topicAnchor = (grade: number, subjectCode: string) => `g${grade}-${subjectCode}`;
 

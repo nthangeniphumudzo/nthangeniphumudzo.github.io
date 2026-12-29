@@ -6,12 +6,13 @@
 
    Accuracy rule: only describe what the app does or is being built to do. Voice narration
    is not live yet, so the copy says "subtitles" and never promises a narrator. The AI tutor
-   needs a connection. Subjects and grades follow the curriculum drafts (Grades 10–12,
-   Mathematics, Physical Sciences, Life Sciences and Geography); confirm before launch. */
+   needs a connection. Subjects and grades follow the curriculum drafts (Grades 10–12
+   Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography, and Grade 10 English First
+   Additional Language); update them here when a course is published. */
 
 export const HERO = {
   headline: "Watch your lesson come to life with illustrations.",
-  sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Physical Sciences, Life Sciences and Geography. Try real lessons from the app below.",
+  sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography for Grades 10 to 12, and English First Additional Language for Grade 10. Try real lessons from the app below.",
 };
 
 /* The home page (routes/home.tsx) tells one story, top to bottom: what the app does, then the steps a learner takes
@@ -21,7 +22,7 @@ export const HERO = {
 export const HOME = {
   hero: {
     title: "CAPS lessons, one idea at a time.",
-    body: "Short animated lessons, quizzes and past papers for Mathematics, Physical Sciences, Life Sciences and Geography. Topics follow the school teaching plan, term by term.",
+    body: "Short animated lessons, quizzes and past papers for Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography, plus English First Additional Language in Grade 10. Topics follow the school teaching plan, term by term.",
   },
   how: {
     eyebrow: "How it works",
@@ -223,9 +224,9 @@ export const CURRICULUM = {
   intro:
     "QWILO follows the Department of Basic Education's CAPS curriculum and the annual teaching plan for each grade. Content is loaded by the QWILO team, and each topic appears in the term it is taught.",
   grades: [
-    { grade: "Grade 10", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
-    { grade: "Grade 11", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
-    { grade: "Grade 12", subjects: ["Mathematics", "Physical Sciences", "Life Sciences", "Geography"] },
+    { grade: "Grade 10", subjects: ["Mathematics", "Mathematical Literacy", "Physical Sciences", "Life Sciences", "Geography", "English First Additional Language"] },
+    { grade: "Grade 11", subjects: ["Mathematics", "Mathematical Literacy", "Physical Sciences", "Life Sciences", "Geography"] },
+    { grade: "Grade 12", subjects: ["Mathematics", "Mathematical Literacy", "Physical Sciences", "Life Sciences", "Geography"] },
   ],
   example: {
     title: "Example: Grade 10 Physical Sciences, Waves",
@@ -260,7 +261,7 @@ export const FAQS = [
   },
   {
     q: "Which grades and subjects does it cover?",
-    a: "Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, following CAPS. More subjects and grades are added as the content is ready.",
+    a: "Grades 10 to 12 Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography, and Grade 10 English First Additional Language, all following CAPS. More subjects and grades are added as the content is ready.",
   },
   {
     q: "Is QWILO only for matric?",
@@ -268,7 +269,7 @@ export const FAQS = [
   },
   {
     q: "Can I study without data, or during load shedding?",
-    a: "Yes, on the phone app. Download a term over Wi-Fi, and its lessons, quizzes and your progress then work without data or a connection. Past papers you save also open offline. Ask Qwilo, new downloads and community posts need a connection, and anything you do offline syncs when you are back online.",
+    a: "Yes. Download a term over Wi-Fi, and its lessons, quizzes and your progress then work without data or a connection. Past papers you save also open offline. Ask Qwilo, new downloads and community posts need a connection, and anything you do offline syncs when you are back online.",
   },
   {
     q: "How much data does it use?",
@@ -296,7 +297,7 @@ export const FAQS = [
   },
   {
     q: "Which devices does it work on?",
-    a: "iPhone, iPad and Android phones, and any web browser at learn.qwilo.co.za on a phone, tablet or computer, with the same account. Downloading a term to study offline is done in the app; the web version needs a connection.",
+    a: "iPhone, iPad and Android phones. Sign in with the same account on each one, and your progress follows you.",
   },
 ];
 

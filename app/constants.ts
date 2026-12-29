@@ -17,8 +17,10 @@ export const COMPANY_NAME = "PH Creations Software (Pty) Ltd";
 
 export const APP_STORE_URL = "https://apps.apple.com/app/qwilo/id6835755392";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phcreations.qwilo";
-/* The learner web app: the same account and progress as the phone app, in any browser. */
-export const WEB_APP_URL = "https://learn.qwilo.co.za";
+/* The learner web app: the same account and progress as the phone app, in any browser.
+   Switched off since 2026-12-30: while this is empty, the site shows no link to it. To bring it back, set it to
+   "https://learn.qwilo.co.za" and add the web version back to the "Which devices" answer in content.ts. */
+export const WEB_APP_URL: string = "";
 
 /* Qwilo's own social accounts, shown in the footer and given to search engines. */
 export const SOCIAL_LINKS = [

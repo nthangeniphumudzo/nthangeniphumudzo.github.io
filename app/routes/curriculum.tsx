@@ -7,7 +7,7 @@ import { CURRICULUM } from "../content";
 export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: "Curriculum",
-    description: "Every CAPS topic in Qwilo for Grades 10 to 12 Mathematics, Physical Sciences, Life Sciences and Geography, term by term, in the order of the school teaching plan.",
+    description: "Every CAPS topic in Qwilo for Grades 10 to 12 Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography, and Grade 10 English First Additional Language, term by term, in the order of the school teaching plan.",
     path: "/curriculum",
   });
 }
