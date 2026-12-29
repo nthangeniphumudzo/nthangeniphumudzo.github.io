@@ -8,7 +8,7 @@ const SCENE_MS = 9000;
 
 /*
  * The home page's live demo: three real lessons from the app, one per subject.
- * Pick a subject and the phone opens that lesson; the five scenes are listed beside it, and
+ * Pick a subject and the phone opens that lesson; its scenes are listed beside it, and
  * tapping one (or the phone's arrows) moves the lesson there. Until the visitor touches it,
  * the demo plays by itself while it is on screen, scene by scene and then on to the next
  * subject. It stays still for visitors who ask their device to limit motion.
@@ -97,7 +97,7 @@ export default function LessonDemo() {
 
       <div className="lg:col-start-1 lg:row-start-2">
 
-        {/* The five scenes: the lesson's own headings, in order */}
+        {/* The scenes: the lesson's own headings, in order */}
         <ol className="mt-6 space-y-2" aria-label="Scenes in this lesson">
           {lesson.scenes.map((s, i) => {
             const on = i === scene;
@@ -126,7 +126,7 @@ export default function LessonDemo() {
         </ol>
 
         <p className="mt-6 max-w-md text-sm text-[var(--text-muted)]">
-          These are real lessons from the app. Each topic is five short scenes: the diagram draws itself at the
+          These are real lessons from the app. Each topic is a set of short animated scenes: the diagram draws itself at the
           top, and you read what it shows underneath. Use the arrows on the phone, or tap a scene.
         </p>
       </div>

@@ -12,7 +12,7 @@
 
 export const HERO = {
   headline: "Watch your lesson come to life with illustrations.",
-  sub: "QWILO turns each CAPS topic into five short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography for Grades 10 to 12, and English First Additional Language for Grade 10. Try real lessons from the app below.",
+  sub: "QWILO turns each CAPS topic into short animated scenes, with quizzes and an AI tutor alongside. It covers Mathematics, Mathematical Literacy, Physical Sciences, Life Sciences and Geography for Grades 10 to 12, and English First Additional Language for Grade 10. Try real lessons from the app below.",
 };
 
 /* The home page (routes/home.tsx) tells one story, top to bottom: what the app does, then the steps a learner takes
@@ -31,7 +31,7 @@ export const HOME = {
   },
   lessons: {
     eyebrow: "1 · Learn a topic",
-    title: "Each topic is five short scenes.",
+    title: "Each topic is a set of short animated scenes.",
     body: "Choose your grade and subject, and the topics come in the order your class teaches them. In each scene a diagram builds itself on screen, and a few sentences underneath explain it. Try three real lessons here.",
   },
   ask: {
@@ -99,8 +99,8 @@ export const LESSON_PARTS = {
   intro: "Every topic in the term is taught the same way, so a learner always knows where to look.",
   parts: [
     {
-      title: "Five short scenes",
-      body: "A topic is split into five scenes, each one idea. A scene's diagram builds up in small steps: parts appear, arrows move and labels arrive in order.",
+      title: "Short animated scenes",
+      body: "A topic is split into short scenes, each one idea. A scene's diagram builds up in small steps: parts appear, arrows move and labels arrive in order.",
     },
     {
       title: "Narration under the drawing",

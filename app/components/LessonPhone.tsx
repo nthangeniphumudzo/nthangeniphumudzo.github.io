@@ -8,7 +8,7 @@ import type { DemoLesson } from "../lessonDemos";
  * above the app's tab bar (Community, Planner, Exams, Learn, Me).
  *
  * The drawing is the app's own lesson page (public/lessons/<id>.html), unchanged. Each page holds
- * all five scenes and shows one at a time with radio buttons, so moving on just ticks the next one,
+ * all its scenes and shows one at a time with radio buttons, so moving on just ticks the next one,
  * which also replays that scene's animation, as in the app. The page has no scripts; the frame is
  * sandboxed so it can never run any.
  */
