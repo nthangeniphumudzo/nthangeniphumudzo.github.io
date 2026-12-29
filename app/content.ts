@@ -173,7 +173,7 @@ export const FEATURES = [
   {
     icon: "quiz",
     title: "Topic quizzes",
-    body: "Five multiple-choice questions with four options each, at easy, medium or advanced level. The options are shown in a different order each time, and every answer shows its working.",
+    body: "Five multiple-choice questions with four options each, at easy or advanced level. The options are shown in a different order each time, and every answer shows its working.",
   },
   {
     icon: "exams",
@@ -209,7 +209,7 @@ export const SCREENS = [
   {
     id: "quiz",
     label: "Topic quiz",
-    caption: "Five questions at three levels, with an instant score.",
+    caption: "Five questions at two levels, with an instant score.",
     src: "/screens/quiz.png",
   },
   {
