@@ -15,6 +15,7 @@ const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;6
 import { APP_NAME, SITE_URL, SOCIAL_LINKS, TAGLINE } from "./constants";
 import SplashScreen from "./components/SplashScreen";
 import CompetitionPopup from "./components/CompetitionPopup";
+import FloatingGetApp from "./components/FloatingGetApp";
 import { useVisitCounter } from "./lib/visits";
 import { useBehaviourTracking } from "./lib/behaviour";
 import { useCompetitionReferral } from "./lib/competition";
@@ -116,6 +117,7 @@ export default function App() {
   return (
     <>
       <Outlet />
+      <FloatingGetApp />
       <CompetitionPopup />
     </>
   );

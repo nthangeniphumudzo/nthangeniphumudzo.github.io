@@ -190,6 +190,10 @@ html[data-splash-seen] .qwilo-splash { display: none; }
 [data-theme="dark"] .qwilo-splash img,
 [data-theme="dark"] .qwilo-logo { filter: invert(1); }
 
+/* The header's "Get the app" steps aside while the floating card shows (components/FloatingGetApp.tsx). */
+.nav-get-app { transition: opacity 0.2s, visibility 0.2s; }
+[data-floating-app] .nav-get-app { opacity: 0; visibility: hidden; }
+
 /* The one-time competition pop-up (components/CompetitionPopup.tsx). */
 .competition-popup[open] {
   animation: competition-popup-in 0.25s ease-out;

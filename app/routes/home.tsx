@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import LessonDemo from "../components/LessonDemo";
 import NotesShowcase from "../components/NotesShowcase";
+import GetAppLink from "../components/GetAppLink";
 import PhoneShot from "../components/PhoneShot";
 import InAppBrowserHint from "../components/InAppBrowserHint";
 import Reveal from "../components/Reveal";
@@ -94,7 +95,8 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
+            {/* People tap the picture, so it goes straight to the device's store. */}
+            <GetAppLink where="hero-picture" direct label="Get the Qwilo app" className="relative mx-auto mt-14 block max-w-5xl rounded-[2rem] transition-transform duration-200 active:scale-[0.99] motion-reduce:transition-none sm:mt-20">
               <div className="rounded-[2rem] bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(17,17,17,0.5)] sm:p-3.5 dark:ring-1 dark:ring-white/15">
                 <img
                   src="/screens/app/tablet10-heart-1600.webp"
@@ -111,7 +113,7 @@ export default function Home() {
               <div className="absolute -bottom-10 right-2 w-[28%] max-w-[15rem] sm:-bottom-14 sm:right-6">
                 <PhoneShot src="/screens/app/parabola.jpg" alt="A QWILO Mathematics lesson on a phone: sketching a parabola" className="!max-w-none" sizes="(min-width: 640px) 15rem, 28vw" priority />
               </div>
-            </div>
+            </GetAppLink>
           </div>
         </section>
 

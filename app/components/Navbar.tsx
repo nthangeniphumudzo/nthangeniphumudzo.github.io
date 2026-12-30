@@ -10,9 +10,6 @@ const links = [
   { href: "/our-story", label: "Our story" },
 ];
 
-/* The phone menu also lists the competition, which the wide menu shows as a button. */
-const mobileLinks = [{ href: "/competition", label: "Competition" }, ...links];
-
 /* Works without JavaScript: the menu is a <details> element on phones, and "Get the app" goes to the foot of the
    home page until the script picks the phone's store. */
 export default function Navbar() {
@@ -21,8 +18,8 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-[0.2em]">
           <Logo className="h-8 w-8 text-[var(--text)]" />
-          {/* On phones the head logo stands alone, so "Competition" and "Get the app" have room. */}
-          <span className="max-[439px]:sr-only">{APP_NAME.toUpperCase()}</span>
+          {/* On the narrowest phones the head logo stands alone, so "Get the app" has room. */}
+          <span className="max-[359px]:sr-only">{APP_NAME.toUpperCase()}</span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -38,19 +35,11 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* The share-and-win competition, beside the main call to action. */}
-          <a
-            href="/competition"
-            data-track="nav:competition"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-[var(--border)] px-3 text-sm font-semibold hover:bg-[var(--surface-muted)] sm:px-4"
-          >
-            <span className="max-[359px]:hidden">Competition</span>
-            <span className="min-[360px]:hidden">Win</span>
-          </a>
-          {/* The one call to action: a phone's own store, or "Get the app" at the foot of the home page (GetAppLink). */}
+          {/* The one call to action: a phone's own store, or "Get the app" at the foot of the home page (GetAppLink).
+              Hidden while the floating card shows (FloatingGetApp, app.css). */}
           <GetAppLink
             where="nav"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5"
+            className="nav-get-app inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-white hover:opacity-90 dark:bg-white dark:text-ink sm:px-5"
           />
           <details className="group relative md:hidden">
             <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--border)]" aria-label="Open menu">
@@ -58,11 +47,10 @@ export default function Navbar() {
             </summary>
             <nav aria-label="Mobile" className="absolute right-0 top-14 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg">
               <ul>
-                {mobileLinks.map(l => (
+                {links.map(l => (
                   <li key={l.href}>
                     <a
                       href={l.href}
-                      data-track={l.href === "/competition" ? "menu:competition" : undefined}
                       className="flex min-h-11 items-center rounded-xl px-3 font-medium hover:bg-[var(--surface-muted)]"
                     >
                       {l.label}
