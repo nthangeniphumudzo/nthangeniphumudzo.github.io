@@ -55,7 +55,7 @@ export default function LessonDemo() {
   }
 
   return (
-    <div ref={root} className="grid items-start gap-8 lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
+    <div ref={root} className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
       {/* Phones: subject, phone, scenes. Desktop: subject and scenes on the left, the phone on the right. */}
       <div className="lg:col-start-1 lg:row-start-1">
         {/* Subjects */}
