@@ -91,6 +91,16 @@ export default function Privacy() {
         </p>
       </section>
 
+      <section id="partner-links">
+        <h2>Links from people who promote Qwilo</h2>
+        <p>
+          Some people share Qwilo with a link of their own. When you open this website through one, we count the visit for that
+          person, and whether you went on to an app store. We do not tell them who you are, and we do not know it ourselves. To count
+          each person once we use the same random code and scrambled codes as for the competition above. If your browser asks not to
+          be tracked, nothing is counted.
+        </p>
+      </section>
+
       <section id="website-visits">
         <h2>Visits to this website</h2>
         <p>

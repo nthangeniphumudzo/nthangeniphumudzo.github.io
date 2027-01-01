@@ -39,7 +39,7 @@ function storage(): Storage | null {
   }
 }
 
-function asksNotToBeTracked(): boolean {
+export function asksNotToBeTracked(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   return Boolean(nav.globalPrivacyControl) || nav.doNotTrack === "1";
 }

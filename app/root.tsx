@@ -19,6 +19,7 @@ import FloatingGetApp from "./components/FloatingGetApp";
 import { useVisitCounter } from "./lib/visits";
 import { useBehaviourTracking } from "./lib/behaviour";
 import { useCompetitionReferral } from "./lib/competition";
+import { useInfluencerReferral } from "./lib/influencer";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -114,6 +115,7 @@ export default function App() {
   useVisitCounter();
   useBehaviourTracking();
   useCompetitionReferral();
+  useInfluencerReferral();
   return (
     <>
       <Outlet />
